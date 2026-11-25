@@ -930,6 +930,8 @@ private struct ProxyPortBadge: View {
             .foregroundStyle(failed ? .red : .green)
             .padding(.horizontal, 5).padding(.vertical, 1)
             .background((failed ? Color.red : Color.green).opacity(0.15), in: .capsule)
+            // Never cut short: the name gives way first when the column is narrow.
+            .fixedSize()
             .help(failed ? String(localized: "Proxy server failed") : String(localized: "Proxy server on \(proxy.address)"))
     }
 }
