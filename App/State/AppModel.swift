@@ -203,6 +203,7 @@ final class AppModel {
             editorHook()
             windowRequestHook()
             backupHook()
+            proxyServersHook()
             wireControls()
             if UserDefaults.standard.bool(forKey: "debugFakeUpdates") { updates.fakeUpdates() }
             AppDelegate.model = self
@@ -1142,10 +1143,8 @@ final class AppModel {
     }
 
     /// `-debugAddSubscription <url> -debugActivateFirst YES` for scripted verification.
-    private func runDebugHooks() {
-        setvbuf(stdout, nil, _IOLBF, 0)
+    private func proxyServersHook() {
         let defaults = UserDefaults.standard
-        snapshotHook()
         // `-debugProxyServers <n>`: the first 80 servers tested, then a proxy server
         // for each of the n fastest; prints their states.
         let proxyCount = defaults.integer(forKey: "debugProxyServers")
@@ -1153,15 +1152,24 @@ final class AppModel {
             Task {
                 try? await Task.sleep(for: .seconds(2))
                 let all: [Profile] = (try? container.mainContext.fetch(FetchDescriptor<Profile>())) ?? []
-                latency.testReal(all.prefix(80).map(\.id))
+                let demo = defaults.bool(forKey: "debugDemoData")
+                if !demo { latency.testReal(all.prefix(80).map(\.id)) }
                 while latency.isRunning { try? await Task.sleep(for: .seconds(1)) }
-                let fastest = all.filter { $0.delayState == .ok }.sorted { ($0.delayMs ?? .max) < ($1.delayMs ?? .max) }
+                // Made-up servers never answer: they get proxies as listed, which start but carry nothing.
+                let fastest = demo ? all : all.filter { $0.delayState == .ok }.sorted { ($0.delayMs ?? .max) < ($1.delayMs ?? .max) }
                 let servers = fastest.prefix(proxyCount).compactMap(ActiveServer.init)
                 proxyServers.create(Array(servers), options: .init(firstPort: 20800, allowLAN: false, username: "", password: ""))
                 try? await Task.sleep(for: .seconds(3))
                 for proxy in proxyServers.proxies { print("[v2mac-debug] proxy \(proxy.port) \(proxy.state)") }
             }
         }
+    }
+
+    private func runDebugHooks() {
+        setvbuf(stdout, nil, _IOLBF, 0)
+        let defaults = UserDefaults.standard
+        snapshotHook()
+        proxyServersHook()
         // `-debugIntent servers|test|fastest|exit`: runs that Shortcuts action and prints what it found.
         if let name = defaults.string(forKey: "debugIntent") {
             Task {

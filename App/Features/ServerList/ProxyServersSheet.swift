@@ -124,18 +124,18 @@ struct ProxyServersButton: View {
     @State private var isShown = false
 
     var body: some View {
+        let failed = service.proxies.contains { if case .failed = $0.state { true } else { false } }
+        // The count sits inside the button: an overlay is clipped by the toolbar's glass.
         Button { isShown.toggle() } label: {
-            Label("Proxy Servers", systemImage: "server.rack")
+            HStack(spacing: 5) {
+                Image(systemName: "server.rack")
+                Text(verbatim: "\(service.proxies.count)")
+                    .font(.callout.weight(.semibold)).monospacedDigit()
+                    .foregroundStyle(failed ? .red : .green)
+            }
+            .padding(.horizontal, 4)
         }
-        .overlay(alignment: .topTrailing) {
-            Text(verbatim: "\(service.proxies.count)")
-                .font(.system(size: 9, weight: .bold)).monospacedDigit()
-                .foregroundStyle(.white)
-                .padding(.horizontal, 4).frame(minWidth: 14, minHeight: 14)
-                .background(service.proxies.contains { if case .failed = $0.state { true } else { false } } ? .red : .green, in: .capsule)
-                .offset(x: 6, y: -4)
-                .allowsHitTesting(false)
-        }
+        .accessibilityLabel("Proxy Servers")
         .help("Proxy servers running beside the main connection")
         .popover(isPresented: $isShown, arrowEdge: .bottom) {
             VStack(alignment: .leading, spacing: 8) {
