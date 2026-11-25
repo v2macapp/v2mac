@@ -2084,7 +2084,8 @@ restored at launch, and stop when V2Mac quits.
 
 Running proxies show as a port badge on their server's row (green running, red failed), as a
 toolbar button with their count that opens the list (copy address, stop, Copy All, Stop All), and
-as a **Proxy Servers** card in the menu bar panel.
+as a **Proxy Servers** card in the menu bar panel. The **Servers** menu always has **Create Proxy Servers…** (⇧⌘P, for the selected
+servers) and a **Proxy Servers** submenu listing running ones (copy address, stop, Stop All).
 
 ## 13. Settings
 

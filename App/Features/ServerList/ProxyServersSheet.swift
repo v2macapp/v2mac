@@ -125,7 +125,7 @@ struct ProxyServersButton: View {
 
     var body: some View {
         Button { isShown.toggle() } label: {
-            Label("Proxy Servers", systemImage: "point.3.connected.trianglepath.dotted")
+            Label("Proxy Servers", systemImage: "server.rack")
         }
         .overlay(alignment: .topTrailing) {
             Text(verbatim: "\(service.proxies.count)")

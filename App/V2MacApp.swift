@@ -124,6 +124,33 @@ struct AppCommands: Commands {
                 .keyboardShortcut("t", modifiers: [.command, .shift])
             Button("Stop Testing") { model.latency.cancel() }
                 .disabled(!model.latency.isRunning)
+            Divider()
+            Button("Create Proxy Servers…") {
+                let ids = model.visibleProfileIDs.filter(model.selectedProfileIDs.contains)
+                model.proxyServersRequest = ProxyServersRequest(profileIDs: ids)
+            }
+            .keyboardShortcut("p", modifiers: [.command, .shift])
+            .disabled(model.selectedProfileIDs.isEmpty)
+            Menu("Proxy Servers") {
+                if model.proxyServers.proxies.isEmpty {
+                    Text("No Proxy Servers Running")
+                }
+                ForEach(model.proxyServers.proxies) { proxy in
+                    Menu {
+                        Button("Copy address") {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(proxy.address, forType: .string)
+                        }
+                        Button("Stop") { model.proxyServers.stop(proxy.id) }
+                    } label: {
+                        Text(verbatim: "\(proxy.name)  :\(proxy.port)")
+                    }
+                }
+                if !model.proxyServers.proxies.isEmpty {
+                    Divider()
+                    Button("Stop All") { Task { await model.proxyServers.stopAll() } }
+                }
+            }
         }
         CommandGroup(after: .windowArrangement) {
             Button("Show Logs") { model.openLogs(openWindow) }
