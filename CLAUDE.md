@@ -107,6 +107,9 @@ comments cite it as "spec 6.4" etc.; read the section before changing the behavi
     the file twice and prints what came back.
   - `-debugTunCancelled YES` makes every TUN start act as if the password prompt was closed, without
     showing it, so the Give Access button can be checked (add `-tunEnabled YES`).
+  - `-debugSudoHelper YES` starts the root helper through `sudo -n` instead of the password prompt,
+    for a test VM (Tart) or CI where sudo needs no password. Never on this Mac: it would change
+    system-wide pf, routes and DNS here.
   - `-debugAddCustom YES` adds four made-up servers (VLESS, Trojan, Shadowsocks) to Custom Configs
     in the dev build's own data. They do not connect; they are for trying the lists by hand.
   - `-debugDemoData YES` uses an in-memory store filled with made-up servers. Use it for UI checks
