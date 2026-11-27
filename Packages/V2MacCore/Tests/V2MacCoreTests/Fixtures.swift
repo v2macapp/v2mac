@@ -127,6 +127,12 @@ enum Fixtures {
         "vless://\(uuid)@srv.example.com:443?type=grpc&security=tls&serviceName=svc&mode=multi&sni=a.example.com#gRPC"
     static let vlessXHTTP =
         "vless://\(uuid)@srv.example.com:443?type=xhttp&security=reality&sni=www.microsoft.com&fp=firefox&pbk=\(realityKey)&sid=&path=%2Fx&host=h.example.com&mode=auto&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D#XHTTP"
+    /// XHTTP that uploads to srv.example.com and downloads from dl.example.com (`extra.downloadSettings`).
+    static let vlessXHTTPSplitDownload: String = {
+        let extra = #"{"downloadSettings":{"address":"dl.example.com","port":443,"network":"xhttp","security":"reality","xhttpSettings":{"path":"/d"}}}"#
+        let encoded = extra.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
+        return "vless://\(uuid)@srv.example.com:443?type=xhttp&security=reality&sni=www.microsoft.com&fp=firefox&pbk=\(realityKey)&sid=&path=%2Fx&mode=packet-up&extra=\(encoded)#Split download"
+    }()
     static let vlessSplitHTTP =
         "vless://\(uuid)@srv.example.com:443?type=splithttp&security=tls&sni=a.example.com&path=%2Fs#Split"
     static let vlessHTTPUpgrade =

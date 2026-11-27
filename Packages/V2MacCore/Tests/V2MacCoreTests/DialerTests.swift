@@ -24,6 +24,18 @@ import Testing
         #expect(NoiseSettings(packet: "-", delay: "1-2").packet == NoiseSettings.defaultPacket)
     }
 
+    @Test func downloadStreamDialsThroughTheDialerToo() throws {
+        let split = try ShareLinkParser.parse(Fixtures.vlessXHTTPSplitDownload).config
+        let c = try ConfigBuilder.buildGlobal(outbound: split, options: options(dialer: both))
+        let stream = c["outbounds"]?[0]?["streamSettings"]
+        #expect(stream?["sockopt"]?["dialerProxy"]?.stringValue == "v2mac-dialer")
+        #expect(stream?["xhttpSettings"]?["extra"]?["downloadSettings"]?["sockopt"]?["dialerProxy"]?.stringValue == "v2mac-dialer")
+
+        // A server that chains through another outbound keeps its chain, downloads included.
+        let chained = split.setting("streamSettings", to: (split["streamSettings"] ?? [:]).setting("sockopt", to: ["dialerProxy": "hop"]))
+        #expect(ConfigBuilder.dialing(chained, through: both) == chained)
+    }
+
     @Test func offByDefault() throws {
         let c = try ConfigBuilder.buildGlobal(outbound: vless(), options: options())
         #expect(c["outbounds"]?.arrayValue?.count == 3)
