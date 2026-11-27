@@ -26,6 +26,11 @@ final class KillSwitchController {
     /// Bumped by every arm and lift, so a slower earlier one does not set the state.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var watch: Task<Void, Never>?
+    /// The connection's servers (spec 9.8): looked up again while the block is up, because a
+    /// name's address can change while connected and the core then dials the new one.
+    @ObservationIgnored private var connectionHosts: [String] = []
+    @ObservationIgnored private var refresh: Task<Void, Never>?
+    static let refreshInterval: Duration = .seconds(30)
     /// Spec 9.8: the block covers the local network too. Takes effect at once while it is up.
     var blocksLAN = false {
         didSet {
@@ -62,10 +67,16 @@ final class KillSwitchController {
     func arm(allowing hosts: [String], resolvers: [String]) async -> Bool {
         generation += 1
         let current = generation
+        connectionHosts = hosts
         await add(hosts)
         session.requestResolvers(resolvers)
         try? (resolvers.joined(separator: "\n") + "\n").write(to: resolverFile, atomically: true, encoding: .utf8)
-        if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) { return true }
+        if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) {
+            // The new generation ended the old watches; follow this one.
+            watchStatus(current)
+            refreshAddresses(current)
+            return true
+        }
         state = .arming
         // A block left from before is replaced; the helper's read-back of the new one is newer than this.
         let start = Date()
@@ -81,6 +92,7 @@ final class KillSwitchController {
             if let status = status(), status.date >= start, status.text == "armed" {
                 state = .armed
                 watchStatus(current)
+                refreshAddresses(current)
                 return true
             }
             // The helper takes the request back when the rules cannot be loaded.
@@ -107,10 +119,12 @@ final class KillSwitchController {
         generation += 1
         let current = generation
         watch?.cancel()
+        refresh?.cancel()
         try? FileManager.default.removeItem(at: flag)
         try? FileManager.default.removeItem(at: allowFile)
         try? FileManager.default.removeItem(at: resolverFile)
         allowed = []
+        connectionHosts = []
         session.requestKillSwitch(false)
         session.requestAllowedAddresses([])
         session.requestResolvers([])
@@ -140,6 +154,26 @@ final class KillSwitchController {
         try? (allowed.sorted().joined(separator: "\n") + "\n").write(to: allowFile, atomically: true, encoding: .utf8)
     }
 
+    /// Spec 9.8: looks the connection's servers up again every `refreshInterval` while the block
+    /// is up, also while `.failed` (the request stands), and adds addresses that are new.
+    private func refreshAddresses(_ current: Int) {
+        refresh?.cancel()
+        refresh = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: Self.refreshInterval)
+                guard let self, current == self.generation, !Task.isCancelled else { return }
+                await self.add(self.connectionHosts)
+            }
+        }
+    }
+
+    /// At once, when traffic stopped passing (the exit check found nothing): the server's
+    /// address may have changed since the last lookup.
+    func refreshNow() async {
+        guard FileManager.default.fileExists(atPath: flag.path), !connectionHosts.isEmpty else { return }
+        await add(connectionHosts)
+    }
+
     /// Follows the helper's read-back while the block is up: the helper checks pf every few
     /// seconds and puts the rules back when they were changed, so `.failed` can turn back into `.armed`.
     private func watchStatus(_ current: Int) {
@@ -162,6 +196,7 @@ final class KillSwitchController {
     private func fail(_ message: String, _ current: Int) -> Bool {
         guard current == generation else { return false }
         watch?.cancel()
+        refresh?.cancel()
         try? FileManager.default.removeItem(at: flag)
         session.requestKillSwitch(false)
         state = .failed(message)

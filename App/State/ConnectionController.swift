@@ -437,6 +437,7 @@ final class ConnectionController {
             }
             self?.exit = .failed
             self?.logs.append("[v2mac] Nothing answered through the server: traffic is not passing")
+            if let killSwitch = self?.killSwitch { Task { await killSwitch.refreshNow() } }
             #if DEBUG
             print("[v2mac-debug] exit: failed")
             #endif
