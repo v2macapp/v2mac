@@ -664,10 +664,15 @@ final class ConnectionController {
         let outboundInterface = chosenInterface()
         // Before anything connects, so nothing leaves around the connection meanwhile (spec 9.8).
         if Prefs.killSwitch {
-            let armed = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + custom.viaHosts,
-                                             resolvers: KillSwitch.resolvers(on: outboundInterface))
-            guard commandGeneration == generation, userWantsRunning else { return }
-            guard armed else {
+            var armed: Bool?
+            // Nil: turning the setting on again or off took over while this one ran. Off, the
+            // connection goes ahead without the block; on, this connection's servers are added again.
+            repeat {
+                armed = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + custom.viaHosts,
+                                              resolvers: KillSwitch.resolvers(on: outboundInterface))
+                guard commandGeneration == generation, userWantsRunning else { return }
+            } while armed == nil && Prefs.killSwitch
+            guard armed != false else {
                 stopForKillSwitchFailure()
                 return
             }

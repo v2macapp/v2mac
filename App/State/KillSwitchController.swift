@@ -63,12 +63,14 @@ final class KillSwitchController {
     }
 
     /// Puts the block up with `hosts` reachable and port 53 open only to `resolvers`; true once
-    /// the helper reads it back from pf. Already up, it only adds the hosts.
-    func arm(allowing hosts: [String], resolvers: [String]) async -> Bool {
+    /// the helper reads it back from pf. Already up, it only adds the hosts. Nil when a lift or a
+    /// newer arm took over meanwhile: the outcome is theirs.
+    func arm(allowing hosts: [String], resolvers: [String]) async -> Bool? {
         generation += 1
         let current = generation
         connectionHosts = hosts
-        await add(hosts)
+        // A later arm or a lift while the lookup ran owns the block now.
+        guard await add(hosts, current) else { return nil }
         session.requestResolvers(resolvers)
         try? (resolvers.joined(separator: "\n") + "\n").write(to: resolverFile, atomically: true, encoding: .utf8)
         if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) {
@@ -103,14 +105,14 @@ final class KillSwitchController {
             }
             try? await Task.sleep(for: .milliseconds(100))
         }
-        return current == generation ? fail(String(localized: "The firewall did not answer."), current) : false
+        return fail(String(localized: "The firewall did not answer."), current)
     }
 
     /// Lets the core reach these servers while the block is up, for tests and new servers.
     func allow(_ hosts: [String]) async {
         // Also while `.failed` from the watch: the request stands and the helper re-arms.
         guard FileManager.default.fileExists(atPath: flag.path) else { return }
-        await add(hosts)
+        await add(hosts, generation)
     }
 
     /// Lifts the block. A helper is needed for that: when the one that put it up is gone, a new
@@ -146,12 +148,19 @@ final class KillSwitchController {
         state = FileManager.default.fileExists(atPath: marker.path) ? .leftOver : .off
     }
 
-    private func add(_ hosts: [String]) async {
-        let new = Set(await KillSwitch.addresses(of: hosts)).subtracting(allowed)
-        guard !new.isEmpty else { return }
+    /// Adds what `hosts` resolve to now, unless the block changed hands while they were looked
+    /// up (`current` is the generation the caller started in): a lift or a newer arm then owns
+    /// `allowed`, and the old servers' addresses must not come back. False when it did.
+    @discardableResult
+    private func add(_ hosts: [String], _ current: Int) async -> Bool {
+        let found = await KillSwitch.addresses(of: hosts)
+        guard current == generation else { return false }
+        let new = Set(found).subtracting(allowed)
+        guard !new.isEmpty else { return true }
         allowed.formUnion(new)
         session.requestAllowedAddresses(allowed.sorted())
         try? (allowed.sorted().joined(separator: "\n") + "\n").write(to: allowFile, atomically: true, encoding: .utf8)
+        return true
     }
 
     /// Spec 9.8: looks the connection's servers up again every `refreshInterval` while the block
@@ -162,7 +171,7 @@ final class KillSwitchController {
             while !Task.isCancelled {
                 try? await Task.sleep(for: Self.refreshInterval)
                 guard let self, current == self.generation, !Task.isCancelled else { return }
-                await self.add(self.connectionHosts)
+                await self.add(self.connectionHosts, current)
             }
         }
     }
@@ -171,7 +180,7 @@ final class KillSwitchController {
     /// address may have changed since the last lookup.
     func refreshNow() async {
         guard FileManager.default.fileExists(atPath: flag.path), !connectionHosts.isEmpty else { return }
-        await add(connectionHosts)
+        await add(connectionHosts, generation)
     }
 
     /// Follows the helper's read-back while the block is up: the helper checks pf every few
@@ -193,8 +202,8 @@ final class KillSwitchController {
         }
     }
 
-    private func fail(_ message: String, _ current: Int) -> Bool {
-        guard current == generation else { return false }
+    private func fail(_ message: String, _ current: Int) -> Bool? {
+        guard current == generation else { return nil }
         watch?.cancel()
         refresh?.cancel()
         try? FileManager.default.removeItem(at: flag)
