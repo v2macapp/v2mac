@@ -56,10 +56,49 @@ extension ConfigBuilder {
         default: break
         }
         if let address = serverAddress(of: outbound), isLoopback(address) { return outbound }
-        let stream = outbound["streamSettings"] ?? [:]
-        let sockopt = stream["sockopt"] ?? [:]
-        if let existing = sockopt["interface"]?.stringValue, !existing.isEmpty { return outbound }
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("interface", to: .string(interface))))
+        return updatingSockopts(outbound) { sockopt in
+            if let existing = sockopt["interface"]?.stringValue, !existing.isEmpty { return nil }
+            return sockopt.setting("interface", to: .string(interface))
+        }
+    }
+
+    static let xhttpKeys = ["xhttpSettings", "splithttpSettings"]
+
+    /// An XHTTP stream can download over a connection of its own, to another address, with its
+    /// own `sockopt`: `downloadSettings`, also inside `extra`. Xray gives it the main stream's
+    /// `sockopt` only when that says `penetrate`, so what the app sets there is set here too.
+    static func downloadStreams(of outbound: JSONValue) -> [JSONValue] {
+        guard let stream = outbound["streamSettings"] else { return [] }
+        return xhttpKeys.compactMap { stream[$0] }.flatMap { xhttp in
+            [xhttp["downloadSettings"], xhttp["extra"]?["downloadSettings"]].compactMap { download -> JSONValue? in
+                guard case .object = download else { return nil }
+                return download
+            }
+        }
+    }
+
+    /// Applies `change` to the `sockopt` of the outbound's stream and of every download stream;
+    /// `change` returns nil to leave one as it is. An outbound nothing changed in comes back as it was.
+    static func updatingSockopts(_ outbound: JSONValue, _ change: (JSONValue) -> JSONValue?) -> JSONValue {
+        var changed = false
+        var stream = outbound["streamSettings"] ?? [:]
+        if let sockopt = change(stream["sockopt"] ?? [:]) {
+            stream = stream.setting("sockopt", to: sockopt)
+            changed = true
+        }
+        func download(in container: JSONValue) -> JSONValue {
+            guard let settings = container["downloadSettings"], case .object = settings,
+                  let sockopt = change(settings["sockopt"] ?? [:]) else { return container }
+            changed = true
+            return container.setting("downloadSettings", to: settings.setting("sockopt", to: sockopt))
+        }
+        for key in xhttpKeys {
+            guard var xhttp = stream[key], case .object = xhttp else { continue }
+            xhttp = download(in: xhttp)
+            if let extra = xhttp["extra"], case .object = extra { xhttp = xhttp.setting("extra", to: download(in: extra)) }
+            stream = stream.setting(key, to: xhttp)
+        }
+        return changed ? outbound.setting("streamSettings", to: stream) : outbound
     }
 
     /// `binding` applied to every outbound of a full config.
@@ -198,14 +237,16 @@ extension ConfigBuilder {
                 return host
             }
         }
+        // XHTTP may download from another address (spec 9.8: the kill switch must let it through).
+        hosts += downloadStreams(of: outbound).map { $0["address"]?.stringValue }
         return hosts.compactMap { $0 }.filter { !$0.isEmpty && !isLoopback($0) }
     }
 
     /// Makes an outbound resolve the names it dials with the core's resolver (IPv4 first).
     static func resolvingWithCore(_ outbound: JSONValue) -> JSONValue {
-        let stream = outbound["streamSettings"] ?? [:]
-        let sockopt = stream["sockopt"] ?? [:]
-        if let existing = sockopt["domainStrategy"]?.stringValue, existing != "AsIs" { return outbound }
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("domainStrategy", to: "UseIPv4v6")))
+        updatingSockopts(outbound) { sockopt in
+            if let existing = sockopt["domainStrategy"]?.stringValue, existing != "AsIs" { return nil }
+            return sockopt.setting("domainStrategy", to: "UseIPv4v6")
+        }
     }
 }

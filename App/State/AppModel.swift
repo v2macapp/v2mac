@@ -117,7 +117,15 @@ final class AppModel {
         }
         #if DEBUG
         // `-debugTunCancelled YES`: every TUN start acts as if the password prompt was closed.
-        let tun = UserDefaults.standard.bool(forKey: "debugTunCancelled") ? TunController(logs: logs, authorize: { _ in .cancelled }) : nil
+        // `-debugSudoHelper YES`: the helper starts through `sudo -n` instead of the password prompt,
+        // for test machines (a VM, CI) where sudo needs no password.
+        let tun: TunController? = if UserDefaults.standard.bool(forKey: "debugTunCancelled") {
+            TunController(logs: logs, authorize: { _ in .cancelled })
+        } else if UserDefaults.standard.bool(forKey: "debugSudoHelper") {
+            TunController(logs: logs, authorize: { command in await TunController.runWithSudo(command) })
+        } else {
+            nil
+        }
         connection = ConnectionController(logs: logs, tun: tun)
         #else
         connection = ConnectionController(logs: logs)

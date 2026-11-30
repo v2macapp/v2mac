@@ -210,6 +210,50 @@ import Testing
         #expect(bound["streamSettings"]?["sockopt"]?["interface"]?.stringValue == "en7")
     }
 
+    // MARK: XHTTP downloading from another address (`downloadSettings`)
+
+    func splitDownload() throws -> JSONValue { try ShareLinkParser.parse(Fixtures.vlessXHTTPSplitDownload).config }
+
+    /// Both places Xray reads it from: `xhttpSettings.downloadSettings` and inside `extra`.
+    let directDownload: JSONValue = ["protocol": "vless", "settings": ["address": "up.example.com", "port": 443], "streamSettings": [
+        "network": "xhttp",
+        "xhttpSettings": ["path": "/", "downloadSettings": ["address": "203.0.113.20", "port": 443, "sockopt": ["mark": 3]]],
+    ]]
+
+    @Test func killSwitchAllowsTheDownloadAddress() throws {
+        #expect(KillSwitch.hosts(in: try splitDownload(), kind: .outbound) == ["dl.example.com", "srv.example.com"])
+        #expect(KillSwitch.hosts(in: directDownload, kind: .outbound) == ["203.0.113.20", "up.example.com"])
+        #expect(KillSwitch.hosts(in: ["outbounds": [directDownload]], kind: .custom) == ["203.0.113.20", "up.example.com"])
+    }
+
+    @Test func bindingCoversTheDownloadStream() throws {
+        let bound = ConfigBuilder.binding(try splitDownload(), to: "en7")
+        let stream = bound["streamSettings"]
+        #expect(stream?["sockopt"]?["interface"]?.stringValue == "en7")
+        #expect(stream?["xhttpSettings"]?["extra"]?["downloadSettings"]?["sockopt"]?["interface"]?.stringValue == "en7")
+        #expect(stream?["xhttpSettings"]?["extra"]?["downloadSettings"]?["xhttpSettings"]?["path"]?.stringValue == "/d")
+        #expect(stream?["xhttpSettings"]?["path"]?.stringValue == "/x")
+
+        let direct = ConfigBuilder.binding(directDownload, to: "en7")["streamSettings"]?["xhttpSettings"]?["downloadSettings"]?["sockopt"]
+        #expect(direct == ["mark": 3, "interface": "en7"])
+    }
+
+    @Test func tunResolvesTheDownloadNameWithTheCore() throws {
+        let c = try ConfigBuilder.build(outbound: try splitDownload(), options: options(tun: tunLink()), routing: .global)
+        let servers = try #require(c["dns"]?["servers"]?.arrayValue)
+        #expect(servers[0]["domains"] == ["full:dl.example.com", "full:srv.example.com"])
+        let proxy = try #require(outbound(c, "proxy"))
+        let download = proxy["streamSettings"]?["xhttpSettings"]?["extra"]?["downloadSettings"]?["sockopt"]
+        #expect(download?["domainStrategy"]?.stringValue == "UseIPv4v6")
+        #expect(download?["interface"]?.stringValue == "en7")
+    }
+
+    @Test func outboundsWithoutDownloadStreamsAreUnchanged() {
+        let plain: JSONValue = ["protocol": "vless", "settings": ["address": "a.example.com"], "streamSettings": ["network": "xhttp", "xhttpSettings": ["path": "/"]]]
+        #expect(ConfigBuilder.updatingSockopts(plain) { _ in nil } == plain)
+        #expect(ConfigBuilder.downloadStreams(of: plain).isEmpty)
+    }
+
     @Test func bindingLeavesOutboundsThatMustNotBeBound() {
         let chosen: JSONValue = ["protocol": "freedom", "streamSettings": ["sockopt": ["interface": "en3"]]]
         #expect(ConfigBuilder.binding(chosen, to: "en7") == chosen)

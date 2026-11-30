@@ -1248,7 +1248,12 @@ seconds, shows as an error under the toggle.
 **Allowed servers.** Before each connect and switch the app resolves the server
 addresses the core dials (every outbound's, for a full config) and writes the
 addresses to `run/killswitch.allow`; latency, speed and TCP tests and automatic
-selection add the servers they test. The list only grows during a session. The
+selection add the servers they test. These include the separate download address an
+XHTTP stream may name (`downloadSettings`, also inside `extra`). While the block is up
+the app looks the connection's servers up again every 30 seconds, and at once when the
+exit check (9.6) finds no traffic, and adds new addresses: the core resolves the name
+on every new connection, so an address that changed while connected would otherwise
+be refused until the next connect. The list only grows during a session. The
 helper copies only lines that look like an address into a root-only file and replaces
 the table with it. A server behind a CDN may answer the core with an address the app
 did not see; that connection is then refused, not leaked.

@@ -333,6 +333,36 @@ final class TunController {
         return await osascript(TunHelper.appleScript(command: command, prompt: prompt))
     }
 
+    #if DEBUG
+    /// `-debugSudoHelper YES`: runs the helper command as root through `sudo -n`, for test machines
+    /// where sudo needs no password. The command goes through standard input, as with osascript.
+    static func runWithSudo(_ command: String) async -> LaunchResult {
+        await withCheckedContinuation { continuation in
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/sudo")
+            process.arguments = ["-n", "/bin/sh", "-s"]
+            let errors = Pipe()
+            let input = Pipe()
+            process.standardError = errors
+            process.standardOutput = FileHandle.nullDevice
+            process.standardInput = input
+            process.terminationHandler = { finished in
+                let text = String(decoding: errors.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+                let detail = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                continuation.resume(returning: finished.terminationStatus == 0 ? .started : .failed(detail.isEmpty ? "sudo failed" : detail))
+            }
+            do {
+                try process.run()
+                input.fileHandleForWriting.write(Data((command + "\n").utf8))
+                try? input.fileHandleForWriting.close()
+            } catch {
+                process.terminationHandler = nil
+                continuation.resume(returning: .failed(error.localizedDescription))
+            }
+        }
+    }
+    #endif
+
     /// Pass the helper command through standard input rather than process arguments.
     static func osascript(_ source: String) async -> LaunchResult {
         await withCheckedContinuation { continuation in

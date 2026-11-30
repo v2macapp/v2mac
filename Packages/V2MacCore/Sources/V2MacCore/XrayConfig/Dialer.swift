@@ -144,10 +144,12 @@ extension ConfigBuilder {
         guard !settings.isEmpty, dialedProtocols.contains(outbound["protocol"]?.stringValue ?? "") else { return outbound }
         if let address = serverAddress(of: outbound), isLoopback(address) { return outbound }
         if let tag = outbound["proxySettings"]?["tag"]?.stringValue, !tag.isEmpty { return outbound }
-        let stream = outbound["streamSettings"] ?? [:]
-        let sockopt = stream["sockopt"] ?? [:]
-        if let existing = sockopt["dialerProxy"]?.stringValue, !existing.isEmpty { return outbound }
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("dialerProxy", to: .string(dialerTag))))
+        // A server that already chains through another outbound keeps its chain, downloads included.
+        if let existing = outbound["streamSettings"]?["sockopt"]?["dialerProxy"]?.stringValue, !existing.isEmpty { return outbound }
+        return updatingSockopts(outbound) { sockopt in
+            if let existing = sockopt["dialerProxy"]?.stringValue, !existing.isEmpty { return nil }
+            return sockopt.setting("dialerProxy", to: .string(dialerTag))
+        }
     }
 
     /// A server's outbound as it runs: tagged `proxy`, dialled as the settings say, and bound to
