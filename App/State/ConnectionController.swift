@@ -109,6 +109,8 @@ final class ConnectionController {
     var viaServers: @MainActor (Set<Rule.Via.Target>) -> [Rule.Via.Target: [ViaServer]] = { _ in [:] }
     /// How rule set lists are fetched (spec 8.6): through the running core when there is one.
     var ruleSetRoutes: () -> [FetchRoute] = { [.direct] }
+    /// Spec 8.6, Scenes: the routing mode for the network the Mac is on now; nil keeps the mode.
+    var sceneMode: @MainActor () -> RoutingMode? = { nil }
     var viaServerNames: @MainActor (Rule.Via.Target) -> [String] = { _ in [] }
     let systemProxy: SystemProxyController
     private let runner: CoreRunner
@@ -310,6 +312,7 @@ final class ConnectionController {
 
     func connectActive() {
         guard let server = activeServer else { return }
+        adoptScene()
         requestConnect(server, selection: .initial)
     }
 
@@ -352,11 +355,25 @@ final class ConnectionController {
     }
 
     /// Wake from sleep or a network change: restart a live connection if the setting is on.
+    /// Takes the scene's mode, if it differs; true when it changed.
+    @discardableResult
+    private func adoptScene() -> Bool {
+        guard let mode = sceneMode(), mode != routingMode else { return false }
+        logs.append("[v2mac] Scene: routing mode \(mode.rawValue)")
+        routingMode = mode
+        Prefs.routingMode = mode
+        return true
+    }
+
     private func systemEvent(_ reason: String) {
         let lostNetwork = Prefs.outboundInterface != nil && chosenInterface() == nil
+        let sceneChanged = adoptScene()
         // In TUN mode, or on a chosen network that went away, the core is bound to an interface,
         // so a network change always needs a restart.
-        guard Prefs.restartOnWakeOrNetwork || tun.isEnabled || lostNetwork, userWantsRunning, activeServer != nil else { return }
+        guard Prefs.restartOnWakeOrNetwork || tun.isEnabled || lostNetwork, userWantsRunning, activeServer != nil else {
+            if sceneChanged { reconnectIfRunning() }
+            return
+        }
         switch coreState {
         case .running, .failed:
             logs.append("[v2mac] Restarting core after \(reason)")

@@ -1,0 +1,160 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocationUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ V2Mac اسم شبكة Wi-Fi لاختيار وضع التوجيه الذي حددته لها في المشاهد. لا يُستخدم موقعك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac liest den Namen des WLANs, um den Routing-Modus zu wählen, den du dafür in Szenen festgelegt hast. Dein Standort wird nicht verwendet."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac نام شبکهٔ Wi-Fi را می‌خواند تا حالت مسیریابی‌ای را که در صحنه‌ها برایش تعیین کرده‌اید انتخاب کند. از موقعیت مکانی شما استفاده نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac lit le nom du réseau Wi-Fi pour choisir le mode de routage que vous lui avez attribué dans Scènes. Votre position n'est pas utilisée."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scenes တွင် သတ်မှတ်ထားသော routing mode ကို ရွေးရန် V2Mac သည် Wi-Fi ကွန်ရက်အမည်ကို ဖတ်သည်။ သင့်တည်နေရာကို အသုံးမပြုပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O V2Mac lê o nome da rede Wi-Fi para escolher o modo de roteamento que você definiu para ela em Cenas. Sua localização não é usada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac считывает имя сети Wi-Fi, чтобы выбрать режим маршрутизации, заданный для неё в сценах. Ваше местоположение не используется."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac, Sahneler'de ağ için seçtiğiniz yönlendirme modunu seçmek üzere Wi-Fi ağının adını okur. Konumunuz kullanılmaz."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac سینز میں آپ کے مقرر کردہ روٹنگ موڈ کو منتخب کرنے کے لیے Wi-Fi نیٹ ورک کا نام پڑھتا ہے۔ آپ کا مقام استعمال نہیں ہوتا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac đọc tên mạng Wi-Fi để chọn chế độ định tuyến bạn đặt cho mạng đó trong Cảnh. Vị trí của bạn không được dùng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac 读取 Wi-Fi 网络名称，以选用你在“场景”中为它设置的路由模式。不会使用你的位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac 讀取 Wi-Fi 網路名稱，以選用你在「場景」中為它設定的路由模式。不會使用你的位置。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ V2Mac اسم شبكة Wi-Fi لاختيار وضع التوجيه الذي حددته لها في المشاهد. لا يُستخدم موقعك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac liest den Namen des WLANs, um den Routing-Modus zu wählen, den du dafür in Szenen festgelegt hast. Dein Standort wird nicht verwendet."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac نام شبکهٔ Wi-Fi را می‌خواند تا حالت مسیریابی‌ای را که در صحنه‌ها برایش تعیین کرده‌اید انتخاب کند. از موقعیت مکانی شما استفاده نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac lit le nom du réseau Wi-Fi pour choisir le mode de routage que vous lui avez attribué dans Scènes. Votre position n'est pas utilisée."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scenes တွင် သတ်မှတ်ထားသော routing mode ကို ရွေးရန် V2Mac သည် Wi-Fi ကွန်ရက်အမည်ကို ဖတ်သည်။ သင့်တည်နေရာကို အသုံးမပြုပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O V2Mac lê o nome da rede Wi-Fi para escolher o modo de roteamento que você definiu para ela em Cenas. Sua localização não é usada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac считывает имя сети Wi-Fi, чтобы выбрать режим маршрутизации, заданный для неё в сценах. Ваше местоположение не используется."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac, Sahneler'de ağ için seçtiğiniz yönlendirme modunu seçmek üzere Wi-Fi ağının adını okur. Konumunuz kullanılmaz."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac سینز میں آپ کے مقرر کردہ روٹنگ موڈ کو منتخب کرنے کے لیے Wi-Fi نیٹ ورک کا نام پڑھتا ہے۔ آپ کا مقام استعمال نہیں ہوتا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac đọc tên mạng Wi-Fi để chọn chế độ định tuyến bạn đặt cho mạng đó trong Cảnh. Vị trí của bạn không được dùng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac 读取 Wi-Fi 网络名称，以选用你在“场景”中为它设置的路由模式。不会使用你的位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac 讀取 Wi-Fi 網路名稱，以選用你在「場景」中為它設定的路由模式。不會使用你的位置。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

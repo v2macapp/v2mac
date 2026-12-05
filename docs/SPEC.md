@@ -767,6 +767,16 @@ back). The kill switch allows the Via servers' addresses. `StatsClient` reads
 the observatory; when a target's members all fail the rule shows a warning and
 the menu bar panel says so.
 
+**Scenes** (`Scenes.swift`). Settings → Routing → Scenes maps Wi-Fi network
+names to a routing mode, plus one mode for every other network or "Keep the
+current mode" (`scenes`, JSON, empty by default, reset with the Routing tab).
+`ConnectionController.adoptScene` applies it when connecting and on every
+network change and wake `LifecycleMonitor` reports, reconnecting if the mode
+changed. macOS gives the Wi-Fi name only with Location access
+(`com.apple.security.personal-information.location`, `NSLocationUsageDescription`),
+asked when the first network is added; without it scenes change nothing and the
+section says so, with a button to allow it or open System Settings.
+
 **Rule sets** (`RuleSets.swift`). A host item that is an `https://` URL is a
 list kept on the web: Clash rule providers, Surge `RULE-SET` and `DOMAIN-SET`
 files, plain lists, hosts files and Adblock lists, anything below that
@@ -2199,6 +2209,7 @@ is in one list or the other).
 | | Allow connections from LAN (shows the Mac's LAN address; warning when it is on and there are no credentials) | Off |
 | | Username / Password, shown only with Allow LAN on, optional, asked of other devices only; the password uses the selected secret store (an older plaintext preference moves there on launch, and is removed only after a successful save) | Empty |
 | Routing | Mode: Global / Bypass regions / Direct / Rules only | Global |
+| | Scenes: Wi-Fi name → mode, mode on other networks (section 8.6) | None; keep the current mode |
 | | Bypass regions list: enable, status, Update Now, auto-update interval | None enabled |
 | | Open Rules… (the rules themselves are in the Rules window, section 8.6) | Empty |
 | Subscriptions | Auto-update subscriptions | On |

@@ -124,7 +124,7 @@ enum Prefs {
         switch tab {
         case .general: ["reconnectOnLaunch", "restartOnWakeOrNetwork", "checkAppUpdates", "installAppUpdates", "countTraffic", "logLevel", "logConnections", "logDNS"]
         case .proxy: ["proxyPort", "allowLAN", "proxyUsername", "proxyClientsRoute", "proxyClientsKeepVia", "systemProxy"]
-        case .routing: ["routingMode", "unmatchedRoute"]
+        case .routing: ["routingMode", "unmatchedRoute", "scenes"]
         case .connection:
             ["liveSwitch", "autoSelectServer", "switchOnDelay", "switchDelayMs", "switchOnSlowSpeed", "switchSpeedKBps",
              "switchSpeedMinutes", "tunFailurePolicy", "killSwitch", "killSwitchBlocksLAN", "allowInsecure", "checkExit", "menuBarCountry",
@@ -164,6 +164,7 @@ enum Prefs {
             "proxyClientsRoute": "proxy",
             "proxyClientsKeepVia": false,
             "unmatchedRoute": "mode",
+            "scenes": "",
             "killSwitch": false,
             "killSwitchBlocksLAN": false,
             "outboundInterface": "",
@@ -288,6 +289,12 @@ enum Prefs {
 
     @MainActor static func setProxyPassword(_ password: String) throws {
         try SecretStore.shared.set(password, for: .proxyPassword)
+    }
+
+    /// Spec 8.6, Scenes: the routing mode per Wi-Fi network.
+    static var scenes: Scenes {
+        get { Scenes.decode(defaults.string(forKey: "scenes") ?? "") }
+        set { defaults.set(newValue.encoded, forKey: "scenes") }
     }
 
     /// Spec 8.4, Proxy chain: server or subscription ID → the server it connects through. A server

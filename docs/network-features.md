@@ -31,7 +31,7 @@ Source of the list: the Shadowrocket manual (github.com/LOWERTOP/Shadowrocket), 
 - [x] N3 Proxy chain.
 - [x] N4 Group balancing.
 - [x] N5 Remote rule sets.
-- [ ] N6 Scenes.
+- [x] N6 Scenes.
 - [ ] N7 Subscription DNS.
 
 Each task: package code and tests, app settings and UI, strings in every app language, spec, wiki, one commit.

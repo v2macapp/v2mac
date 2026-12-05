@@ -164,6 +164,12 @@ final class AppModel {
         }
         regionPacks.downloadRoutes = routes
         connection.ruleSetRoutes = routes
+        connection.sceneMode = {
+            let scenes = Prefs.scenes
+            // Without Location access every network would look like "other": scenes wait instead.
+            guard !scenes.isEmpty, WiFiAccess.shared.isAllowed else { return nil }
+            return scenes.mode(wifi: WiFiAccess.shared.currentSSID)
+        }
         regionPacks.onChangeInUse = { connection.reconnectIfRunning() }
         updates.downloadRoutes = routes
         sandbox.downloadRoutes = routes
