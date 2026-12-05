@@ -775,7 +775,8 @@ an enabled rule uses is read from `rulesets/`, and fetched again first when the
 copy is more than a day old (through the core when it runs, 10 MB at most, 15 s);
 a failed fetch keeps the last copy. The list then takes the item's place before
 the rule is compiled, keeping only domain, keyword and address entries: geo and
-`ext:` tags, regular expressions and ranges wider than /8 are dropped, so a list
+`ext:` tags, regular expressions, IPv4 ranges wider than /8, IPv6 ranges wider
+than /16 and IPv6 written from `::` (the IPv4-mapped space) are dropped, so a list
 cannot stop the core from starting or take over all traffic. A list never fetched
 matches nothing, and the rule does not widen. Rules Doctor and the tester do not look inside lists. An older V2Mac reads
 the URL as an item it does not understand and skips it.
