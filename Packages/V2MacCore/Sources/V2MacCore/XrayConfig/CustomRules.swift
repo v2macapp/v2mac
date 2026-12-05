@@ -66,6 +66,12 @@ public struct CustomRules: Sendable, Equatable, Hashable {
     public var installedApps: [InstalledApp]
     /// Refuse QUIC, so browsers fall back to TCP and their host names reach the rules.
     public var blockQUIC: Bool
+    /// Refuse STUN, so WebRTC cannot learn the Mac's own address (spec 8.6).
+    public var blockSTUN: Bool
+    /// Set by `ConfigBuilder` from the DNS settings: the main servers' queries always use the proxy,
+    /// the direct servers' always go direct (spec 8.4).
+    var dnsThroughProxy = false
+    var dnsDirect = false
     /// Where apps that were set to use the proxy port themselves go, without any rule; nil follows
     /// the rules. Off while the system proxy is on, since then every app comes through that port.
     public var proxyClientsRoute: CustomRule.Action?
@@ -83,8 +89,10 @@ public struct CustomRules: Sendable, Equatable, Hashable {
 
     public init(rules: [Rule] = [], installedApps: [InstalledApp] = [], blockQUIC: Bool = false,
                 proxyClientsRoute: CustomRule.Action? = nil, unmatchedRoute: CustomRule.Action? = nil,
-                siteTags: Set<String> = [], viaServers: [Rule.Via.Target: [ViaServer]] = [:], proxyClientsKeepVia: Bool = false) {
+                siteTags: Set<String> = [], viaServers: [Rule.Via.Target: [ViaServer]] = [:], proxyClientsKeepVia: Bool = false,
+                blockSTUN: Bool = false) {
         self.rules = rules
+        self.blockSTUN = blockSTUN
         self.proxyClientsKeepVia = proxyClientsKeepVia
         self.installedApps = installedApps
         self.blockQUIC = blockQUIC

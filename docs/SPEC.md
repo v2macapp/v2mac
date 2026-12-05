@@ -623,6 +623,37 @@ the bypass mode, which it then replaces), and the `direct` outbound gets
 Traffic through the server is still resolved by the server. A custom config that has a `dns`
 section keeps it; one without gets this one.
 
+The other DNS options apply only while "Use custom DNS" is on (`ConfigBuilder.dnsSection`). A
+server that needs no attribute stays a plain string; the others become objects, in this order:
+
+- **Hosts** (`dnsHosts`): one per line. `name = 1.2.3.4[, ::1]` goes into `dns.hosts`;
+  `name = server:<dns>` becomes a server with `domains: [name]` and `skipFallback`. A bare name
+  is `full:`, `*.name` is `domain:`. Other lines are skipped and listed under the field.
+- **Ignore private-address answers** (`dnsRejectPrivate`): every server gets
+  `unexpectedIPs: ["geoip:private"]`, so a poisoned answer (`10.10.34.x`) is dropped and the next
+  server is asked. A copy of the first server without the filter is asked first for local names
+  (`localhost`, `.local`, `.lan`, `.home.arpa`, `.internal`, `.test`, dotless), which keep
+  private answers.
+- **Direct servers** (`dnsDirectServers`): tagged `v2mac-dns-direct`, with `domains` set to the
+  domains of every rule that sends traffic to a `freedom` outbound (user rules, region packs;
+  local names left out) and `skipFallback`, so they answer those domains first and nothing else.
+  A first rule (`v2mac-dns-direct`) sends their queries direct. Left out when no domain goes direct.
+- **Main servers**, tagged `v2mac-dns` when a fallback or the rule below needs it.
+- **Fallback servers** (`dnsFallbackServers`): tagged `v2mac-dns-fallback`. With
+  `enableParallelQuery`, adjacent servers with the same attributes race as one group and a group
+  is asked only when the one before fails, so the tag makes them a later group.
+- **Always send queries through the server** (`dnsThroughProxy`): a first rule
+  (`v2mac-dns-proxy`) sends `v2mac-dns` and `v2mac-dns-fallback` queries to the proxy even when a
+  rule or "Everything else" would send them direct. Not in Direct mode.
+- **Client subnet (ECS)** (`dnsClientSubnet`): `dns.clientIp`, when it is an IPv4 or IPv6 address.
+
+For a full config without its own `dns`, the section is added after the routing, so its direct
+rules count too, and the two rules point at its own direct and proxy outbounds. With the kill
+switch on, direct DNS servers are refused like every direct connection (9.8).
+
+**Log DNS queries** (`logDNS`, Settings → General → Diagnostics, off) sets `log.dnsLog`; the Logs window then
+shows each query the core's resolver makes, its answer and how long it took.
+
 **Outgoing network.** A picker, not a switch: Automatic (the default) or one of the networks
 that can carry traffic now (`NetworkInterfaces.outgoing`: up, running, with an address that is not
 link-local; the default one first, the app's own TUN left out). Each is shown as its kind in the
@@ -744,14 +775,16 @@ and a copy on `tun-in` with `user` in place of `process`. A rule that named only
 `tun-in` keeps only the copy. Host/IP-only rules apply to both inbounds unchanged.
 
 Local names (`localhost`, `.local`, `.test`, `.internal`, `.lan`, `.home.arpa`,
-dotless names) always go direct, ahead of the rules. **Block QUIC (UDP 443)**
-(`blockQUIC`, off by default) adds a first rule sending UDP 443 to Block, so
-browsers fall back to TCP and their host names reach the rules.
-
-Local names and private addresses always go direct, ahead of the rules
+dotless names) and private addresses always go direct, ahead of the rules
 (built-in "Local network"). **Block QUIC (UDP 443)** (`blockQUIC`, off by default)
 adds a first rule sending UDP 443 to Block, so browsers fall back to TCP and their
 host names reach the rules.
+
+**Block STUN (WebRTC)** (`blockSTUN`, Settings → Connection → Privacy, off by default)
+adds a first rule (`v2mac-stun`) sending UDP 3478, 3479, 5349 and 19302–19309 to Block in
+every mode, so WebRTC cannot ask a STUN server for the Mac's public address. It sees only
+traffic that reaches the core: everything in TUN mode, and UDP from apps using the proxy
+port. Off by default because FaceTime, Zoom and other calls use STUN too.
 
 **Import Rules…** reads the file with `RuleImport`, which tells the formats apart:
 Proxifier (below); Clash / Mihomo `rules:` and Shadowrocket / Surge `[Rule]` lines
@@ -2146,10 +2179,13 @@ is in one list or the other).
 | | TLS fragment: split (TLS hello / first packets), piece size, pause | Off; `100-200` bytes, `10-20` ms |
 | | Noise packets: packet size, pause | Off; `10-20` bytes, `10-16` ms |
 | | Use custom DNS: servers, addresses (IPv4 and IPv6 / IPv4 only / IPv6 only) | Off; Cloudflare and Google DoH |
+| | Under custom DNS: Ignore private-address answers, Always send queries through the server, Direct servers, Fallback servers, Client subnet (ECS), Hosts (section 8.4) | Off; empty |
+| | Privacy: Block STUN (WebRTC) (section 8.6) | Off |
 | WARP | Register a WARP device; plan, WARP+ data, device ID, license key; WARP+ license key; Send traffic out through WARP; Add WARP to Servers (section 9.10) | Not registered; exit off |
 | Core | Version, Check for Update, Revert to Bundled | — |
 | Advanced | Log level: error / warning / info / debug | warning |
 | | Log connections | Off |
+| | Log DNS queries | Off |
 | About | Version, Share V2Mac and Copy Link, project links (repository, release notes, new issue), developer links, licences and attributions | — |
 
 Changing Port, LAN, credentials, Mode, Log level, Log connections, fragment, noise

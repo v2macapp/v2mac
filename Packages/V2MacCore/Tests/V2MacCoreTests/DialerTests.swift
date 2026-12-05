@@ -149,10 +149,17 @@ struct LiveSwitchIntegrationTests {
             metricsPort: try PortUtil.freePort(),
             tun: TunLink(port: try PortUtil.freePort(), outboundInterface: "lo0"),
             dialer: DialerSettings(fragment: FragmentSettings(), noise: NoiseSettings()),
-            dns: DNSSettings(queryStrategy: .useIPv4),
+            dns: DNSSettings(queryStrategy: .useIPv4, directServers: ["223.5.5.5"], fallbackServers: ["https://8.8.4.4/dns-query"],
+                             rejectPrivate: true, throughProxy: true, clientSubnet: "5.6.7.0",
+                             hosts: DNSHosts(parsing: "a.test = 1.2.3.4\n*.b.test = server:10.0.0.53")),
             apiSocket: "/tmp/v2mac-test-api.sock"
         )
-        let config = try ConfigBuilder.buildGlobal(outbound: ShareLinkParser.parse(Fixtures.vlessWS).config, options: options)
+        var withDNSLog = options
+        withDNSLog.logDNS = true
+        let direct = Rule(name: "Direct", action: .direct, items: [.host("example.com")])
+        let config = try ConfigBuilder.build(outbound: ShareLinkParser.parse(Fixtures.vlessWS).config, options: withDNSLog, routing: .global,
+                                             custom: CustomRules(rules: [direct], blockSTUN: true))
+        #expect(config["dns"]?["servers"]?.arrayValue?.contains { $0["address"] == "223.5.5.5" } == true)
         let dir = try TestSupport.makeTempDirectory()
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("config.json")

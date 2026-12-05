@@ -120,14 +120,15 @@ enum Prefs {
     /// the registered defaults. `AppModel.resetSettings` also tells the connection.
     static func resetKeys(_ tab: SettingsTab) -> [String] {
         switch tab {
-        case .general: ["reconnectOnLaunch", "restartOnWakeOrNetwork", "checkAppUpdates", "installAppUpdates", "countTraffic", "logLevel", "logConnections"]
+        case .general: ["reconnectOnLaunch", "restartOnWakeOrNetwork", "checkAppUpdates", "installAppUpdates", "countTraffic", "logLevel", "logConnections", "logDNS"]
         case .proxy: ["proxyPort", "allowLAN", "proxyUsername", "proxyClientsRoute", "proxyClientsKeepVia", "systemProxy"]
         case .routing: ["routingMode", "unmatchedRoute"]
         case .connection:
             ["liveSwitch", "autoSelectServer", "switchOnDelay", "switchDelayMs", "switchOnSlowSpeed", "switchSpeedKBps",
              "switchSpeedMinutes", "tunFailurePolicy", "killSwitch", "killSwitchBlocksLAN", "allowInsecure", "checkExit", "menuBarCountry",
              "menuBarSpeed", "fragmentEnabled", "fragmentPackets", "fragmentLength", "fragmentInterval", "noiseEnabled",
-             "noisePacket", "noiseDelay", "dnsEnabled", "dnsServers", "dnsQueryStrategy", "outboundInterface"]
+             "noisePacket", "noiseDelay", "dnsEnabled", "dnsServers", "dnsQueryStrategy", "outboundInterface",
+             "dnsRejectPrivate", "dnsThroughProxy", "dnsDirectServers", "dnsFallbackServers", "dnsClientSubnet", "dnsHosts", "blockSTUN"]
         case .warp: ["warpExit"]
         case .servers:
             ["autoUpdateSubscriptions", "subscriptionUpdateViaProxy", "defaultIntervalHours", "userAgent", "sendDeviceID",
@@ -193,6 +194,14 @@ enum Prefs {
             "dnsEnabled": false,
             "dnsServers": DNSSettings.defaultServers.joined(separator: ", "),
             "dnsQueryStrategy": DNSQueryStrategy.useIP.rawValue,
+            "dnsRejectPrivate": false,
+            "dnsThroughProxy": false,
+            "dnsDirectServers": "",
+            "dnsFallbackServers": "",
+            "dnsClientSubnet": "",
+            "dnsHosts": "",
+            "blockSTUN": false,
+            "logDNS": false,
             "logLevel": XrayLogLevel.warning.rawValue,
             "logConnections": false,
             "countTraffic": true,
@@ -368,9 +377,17 @@ enum Prefs {
         guard defaults.bool(forKey: "dnsEnabled") else { return nil }
         return DNSSettings(
             servers: DNSSettings.servers(from: defaults.string(forKey: "dnsServers") ?? ""),
-            queryStrategy: DNSQueryStrategy(rawValue: defaults.string(forKey: "dnsQueryStrategy") ?? "") ?? .useIP
+            queryStrategy: DNSQueryStrategy(rawValue: defaults.string(forKey: "dnsQueryStrategy") ?? "") ?? .useIP,
+            directServers: DNSSettings.servers(from: defaults.string(forKey: "dnsDirectServers") ?? ""),
+            fallbackServers: DNSSettings.servers(from: defaults.string(forKey: "dnsFallbackServers") ?? ""),
+            rejectPrivate: defaults.bool(forKey: "dnsRejectPrivate"),
+            throughProxy: defaults.bool(forKey: "dnsThroughProxy"),
+            clientSubnet: defaults.string(forKey: "dnsClientSubnet") ?? "",
+            hosts: DNSHosts(parsing: defaults.string(forKey: "dnsHosts") ?? "")
         )
     }
+
+    static var logDNS: Bool { defaults.bool(forKey: "logDNS") }
 
     /// Debug builds listen elsewhere, so they never fight an installed V2Mac for its port.
     #if DEBUG
@@ -420,7 +437,7 @@ enum Prefs {
         CustomRules(rules: rules, blockQUIC: defaults.bool(forKey: "blockQUIC"),
                     proxyClientsRoute: systemProxy ? nil : CustomRule.Action(rawValue: defaults.string(forKey: "proxyClientsRoute") ?? ""),
                     unmatchedRoute: CustomRule.Action(rawValue: defaults.string(forKey: "unmatchedRoute") ?? ""),
-                    proxyClientsKeepVia: defaults.bool(forKey: "proxyClientsKeepVia"))
+                    proxyClientsKeepVia: defaults.bool(forKey: "proxyClientsKeepVia"), blockSTUN: defaults.bool(forKey: "blockSTUN"))
     }
 
     /// Spec 8.6: the active profile's rules, under `rules`. Until they are first saved, the 1.1 list

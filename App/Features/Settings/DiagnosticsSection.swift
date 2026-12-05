@@ -16,6 +16,7 @@ struct DiagnosticsSection: View {
     @Environment(\.openWindow) private var openWindow
     @AppStorage("logLevel") private var level = XrayLogLevel.warning.rawValue
     @AppStorage("logConnections") private var logConnections = false
+    @AppStorage("logDNS") private var logDNS = false
 
     var body: some View {
         Section("Diagnostics") {
@@ -25,6 +26,8 @@ struct DiagnosticsSection: View {
             .onChange(of: level) { model.connection.reconnectIfRunning() }
             Toggle("Log connections", isOn: $logConnections)
                 .onChange(of: logConnections) { model.connection.reconnectIfRunning() }
+            Toggle("Log DNS queries", isOn: $logDNS)
+                .onChange(of: logDNS) { model.connection.reconnectIfRunning() }
             Button("Show Logs") { model.openLogs(openWindow) }
             // macOS writes app and core crashes here as .ips files; users attach them to an issue.
             Button("Show Crash Reports") {

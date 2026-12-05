@@ -1,4 +1,5 @@
 import Foundation
+import Network
 
 /// A range as Xray writes it: `100-200`, or a single number.
 public enum RangeText {
@@ -96,18 +97,78 @@ public struct DNSSettings: Sendable, Hashable {
 
     public var servers: [String]
     public var queryStrategy: DNSQueryStrategy
+    /// Asked first for the domains that go direct (spec 8.4).
+    public var directServers: [String]
+    /// Asked only when every main server fails.
+    public var fallbackServers: [String]
+    /// Drops private-address answers, which poisoned resolvers give for blocked names.
+    public var rejectPrivate: Bool
+    /// The main and fallback servers' queries always leave through the server.
+    public var throughProxy: Bool
+    /// EDNS Client Subnet address (Xray `clientIp`); nil when empty or not an IP address.
+    public var clientSubnet: String?
+    public var hosts: DNSHosts
 
-    public init(servers: [String] = defaultServers, queryStrategy: DNSQueryStrategy = .useIP) {
-        let usable = servers
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty && !$0.contains(where: \.isWhitespace) }
+    public init(servers: [String] = defaultServers, queryStrategy: DNSQueryStrategy = .useIP, directServers: [String] = [],
+                fallbackServers: [String] = [], rejectPrivate: Bool = false, throughProxy: Bool = false,
+                clientSubnet: String = "", hosts: DNSHosts = DNSHosts()) {
+        let usable = Self.usable(servers)
         self.servers = usable.isEmpty ? Self.defaultServers : usable
         self.queryStrategy = queryStrategy
+        self.directServers = Self.usable(directServers)
+        self.fallbackServers = Self.usable(fallbackServers)
+        self.rejectPrivate = rejectPrivate
+        self.throughProxy = throughProxy
+        let subnet = clientSubnet.trimmingCharacters(in: .whitespaces)
+        self.clientSubnet = IPv4Address(subnet) != nil || IPv6Address(subnet) != nil ? subnet : nil
+        self.hosts = hosts
+    }
+
+    private static func usable(_ servers: [String]) -> [String] {
+        servers.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty && !$0.contains(where: \.isWhitespace) }
     }
 
     /// Servers typed as one line or several, separated by commas or line breaks.
     public static func servers(from text: String) -> [String] {
         text.split(whereSeparator: { $0 == "," || $0.isNewline }).map(String.init)
+    }
+}
+
+/// Spec 8.4, Hosts: `name = 1.2.3.4` answers the name with that address, `name = server:<dns>` asks
+/// that server for it. `*.name` covers the name and its subdomains; a bare name is matched exactly.
+public struct DNSHosts: Sendable, Hashable {
+    public var addresses: [String: [String]] = [:]
+    public var servers: [String: String] = [:]
+    /// Lines that are neither, shown under the field.
+    public var invalid: [String] = []
+
+    public init() {}
+
+    public init(parsing text: String) {
+        for raw in text.split(whereSeparator: \.isNewline) {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            if line.isEmpty || line.hasPrefix("#") || line.hasPrefix("//") { continue }
+            let parts = line.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+            guard parts.count == 2, let name = Self.pattern(parts[0]), !parts[1].isEmpty else { invalid.append(line); continue }
+            if parts[1].lowercased().hasPrefix("server:") {
+                let server = String(parts[1].dropFirst(7)).trimmingCharacters(in: .whitespaces)
+                if server.isEmpty || server.contains(where: \.isWhitespace) { invalid.append(line) } else { servers[name] = server }
+            } else {
+                let ips = parts[1].split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+                guard ips.allSatisfy({ IPv4Address($0) != nil || IPv6Address($0) != nil }) else { invalid.append(line); continue }
+                addresses[name, default: []] += ips
+            }
+        }
+    }
+
+    public var isEmpty: Bool { addresses.isEmpty && servers.isEmpty }
+
+    /// Xray's form of a host name: `full:` for a bare name, `domain:` for `*.name`.
+    static func pattern(_ text: String) -> String? {
+        let lower = text.lowercased()
+        let name = lower.hasPrefix("*.") ? String(lower.dropFirst(2)) : lower
+        guard !name.isEmpty, name.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "-" || $0 == "." }) else { return nil }
+        return (lower.hasPrefix("*.") ? "domain:" : "full:") + name
     }
 }
 
@@ -200,12 +261,51 @@ extension ConfigBuilder {
         ["tag": .string(apiTag), "listen": .string("\(socket),0600"), "services": ["HandlerService"]]
     }
 
-    static func dnsSection(_ settings: DNSSettings) -> JSONValue {
-        [
-            "servers": .array(settings.servers.map { .string($0) }),
+    /// DNS query tags (spec 8.4): the main and fallback servers' queries, and the direct servers'.
+    public static let dnsTag = "v2mac-dns", dnsFallbackTag = "v2mac-dns-fallback", dnsDirectTag = "v2mac-dns-direct"
+
+    /// Names that keep private answers when `rejectPrivate` is on.
+    static let localDNSNames: [JSONValue] = ["full:localhost", "domain:local", "domain:lan", "domain:home.arpa", "domain:internal", "domain:test", "dotless:"]
+
+    /// The core's `dns` section. `directDomains` are the domains the routing sends direct.
+    static func dnsSection(_ settings: DNSSettings, directDomains: [JSONValue] = []) -> JSONValue {
+        let filter: JSONValue? = settings.rejectPrivate ? ["geoip:private"] : nil
+        func server(_ address: String, tag: String?, domains: [JSONValue]? = nil, filtered: Bool = true) -> JSONValue {
+            var o: JSONValue = ["address": .string(address)]
+            if let tag { o = o.setting("tag", to: .string(tag)) }
+            if let domains { o = o.setting("domains", to: .array(domains)).setting("skipFallback", to: true) }
+            if filtered, let filter { o = o.setting("unexpectedIPs", to: filter) }
+            return o.objectValue?.count == 1 ? .string(address) : o
+        }
+        // Tagged only when something needs it: a rule that routes them, or a fallback group after them.
+        let mainTag = settings.throughProxy || !settings.fallbackServers.isEmpty ? dnsTag : nil
+        var servers: [JSONValue] = settings.hosts.servers.sorted { $0.key < $1.key }.map { server($0.value, tag: nil, domains: [.string($0.key)], filtered: false) }
+        if settings.rejectPrivate { servers.append(server(settings.servers[0], tag: nil, domains: localDNSNames, filtered: false)) }
+        if !directDomains.isEmpty { servers += settings.directServers.map { server($0, tag: dnsDirectTag, domains: directDomains) } }
+        servers += settings.servers.map { server($0, tag: mainTag) } + settings.fallbackServers.map { server($0, tag: dnsFallbackTag) }
+        var dns: JSONValue = [
+            "servers": .array(servers),
             "queryStrategy": .string(settings.queryStrategy.rawValue),
             "enableParallelQuery": true,
         ]
+        if !settings.hosts.addresses.isEmpty {
+            dns = dns.setting("hosts", to: .object(settings.hosts.addresses.mapValues { .array($0.map { .string($0) }) }))
+        }
+        if let subnet = settings.clientSubnet { dns = dns.setting("clientIp", to: .string(subnet)) }
+        return dns
+    }
+
+    /// Domains of the rules that send traffic to a `freedom` outbound other than the dialer, local names left out.
+    static func directDomains(of config: JSONValue) -> [JSONValue] {
+        let direct = Set((config["outbounds"]?.arrayValue ?? []).compactMap { o -> String? in
+            o["protocol"]?.stringValue == "freedom" && o["tag"]?.stringValue != dialerTag ? o["tag"]?.stringValue : nil
+        })
+        var seen = Set<JSONValue>()
+        return (config["routing"]?["rules"]?.arrayValue ?? []).flatMap { rule -> [JSONValue] in
+            // Local names are this Mac's and the LAN's own, which a public server cannot answer.
+            guard direct.contains(rule["outboundTag"]?.stringValue ?? ""), rule["ruleTag"]?.stringValue != RuleTag.localNames else { return [] }
+            return rule["domain"]?.arrayValue ?? []
+        }.filter { seen.insert($0).inserted }
     }
 
     /// `dialing` applied to a full config, adding the dialer outbound when something uses it.

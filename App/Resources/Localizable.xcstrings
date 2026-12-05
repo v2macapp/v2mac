@@ -80,6 +80,158 @@
         }
       }
     },
+    "Always send queries through the server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال الاستعلامات دائمًا عبر الخادم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfragen immer über den Server senden"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همیشه پرس‌وجوها از طریق سرور ارسال شود"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toujours envoyer les requêtes via le serveur"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မေးမြန်းချက်များကို ဆာဗာမှတစ်ဆင့် အမြဲပို့ရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre enviar consultas pelo servidor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всегда отправлять запросы через сервер"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorguları her zaman sunucu üzerinden gönder"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سوالات ہمیشہ سرور کے ذریعے بھیجیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luôn gửi truy vấn qua máy chủ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终通过服务器发送查询"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一律透過伺服器傳送查詢"
+          }
+        }
+      }
+    },
+    "An IP address, e.g. 5.6.7.0" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان IP، مثل 5.6.7.0"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine IP-Adresse, z. B. 5.6.7.0"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک آدرس IP، مثلاً 5.6.7.0"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une adresse IP, p. ex. 5.6.7.0"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP လိပ်စာ၊ ဥပမာ 5.6.7.0"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um endereço IP, ex. 5.6.7.0"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP-адрес, например 5.6.7.0"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir IP adresi, ör. 5.6.7.0"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایک IP پتہ، مثلاً 5.6.7.0"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một địa chỉ IP, ví dụ 5.6.7.0"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一个 IP 地址，例如 5.6.7.0"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一個 IP 位址，例如 5.6.7.0"
+          }
+        }
+      }
+    },
     "Any app whose name contains “%@”" : {
       "localizations" : {
         "ar" : {
@@ -228,6 +380,234 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名稱包含「%@」的任何網站"
+          }
+        }
+      }
+    },
+    "Block STUN (WebRTC)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حظر STUN ‏(WebRTC)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STUN blockieren (WebRTC)"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسدود کردن STUN ‏(WebRTC)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer STUN (WebRTC)"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STUN ကို ပိတ်ရန် (WebRTC)"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear STUN (WebRTC)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокировать STUN (WebRTC)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STUN'u engelle (WebRTC)"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STUN بلاک کریں (WebRTC)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chặn STUN (WebRTC)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阻止 STUN（WebRTC）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封鎖 STUN（WebRTC）"
+          }
+        }
+      }
+    },
+    "Client subnet (ECS)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشبكة الفرعية للعميل (ECS)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client-Subnetz (ECS)"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زیرشبکه کلاینت (ECS)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous-réseau client (ECS)"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client subnet (ECS)"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sub-rede do cliente (ECS)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подсеть клиента (ECS)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstemci alt ağı (ECS)"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلائنٹ سب نیٹ (ECS)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mạng con máy khách (ECS)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "客户端子网（ECS）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用戶端子網路（ECS）"
+          }
+        }
+      }
+    },
+    "Direct servers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خوادم مباشرة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkte Server"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرورهای مستقیم"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveurs directs"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "တိုက်ရိုက်ဆာဗာများ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidores diretos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямые серверы"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrudan sunucular"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "براہِ راست سرورز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ trực tiếp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直连服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直連伺服器"
           }
         }
       }
@@ -841,6 +1221,310 @@
         }
       }
     },
+    "Fallback servers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خوادم احتياطية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausweichserver"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرورهای پشتیبان"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveurs de secours"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အရန်ဆာဗာများ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidores de reserva"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервные серверы"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek sunucular"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متبادل سرورز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ dự phòng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备用服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備用伺服器"
+          }
+        }
+      }
+    },
+    "For domains that go direct" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للنطاقات التي تذهب مباشرة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Domains, die direkt gehen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای دامنه‌هایی که مستقیم می‌روند"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les domaines en direct"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "တိုက်ရိုက်သွားသော ဒိုမိန်းများအတွက်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para domínios que vão direto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для доменов, идущих напрямую"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrudan giden alan adları için"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "براہِ راست جانے والے ڈومینز کے لیے"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho tên miền đi trực tiếp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于直连的域名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於直連的網域"
+          }
+        }
+      }
+    },
+    "Ignore private-address answers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاهل الإجابات ذات العناوين الخاصة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworten mit privaten Adressen ignorieren"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نادیده گرفتن پاسخ‌های با آدرس خصوصی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorer les réponses à adresse privée"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ကိုယ်ပိုင်လိပ်စာ အဖြေများကို လျစ်လျူရှုရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar respostas com endereço privado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игнорировать ответы с частными адресами"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel adresli yanıtları yok say"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نجی پتے والے جوابات نظر انداز کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ qua câu trả lời có địa chỉ riêng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略私有地址应答"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略私有位址應答"
+          }
+        }
+      }
+    },
+    "Log DNS queries" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل استعلامات DNS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS-Abfragen protokollieren"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبت پرس‌وجوهای DNS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journaliser les requêtes DNS"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS မေးမြန်းချက်များကို မှတ်တမ်းတင်ရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrar consultas DNS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записывать DNS-запросы"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS sorgularını günlüğe kaydet"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS سوالات لاگ کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi nhật ký truy vấn DNS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录 DNS 查询"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記錄 DNS 查詢"
+          }
+        }
+      }
+    },
     "New ID" : {
       "localizations" : {
         "ar" : {
@@ -993,6 +1677,82 @@
         }
       }
     },
+    "Privacy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخصوصية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حریم خصوصی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ကိုယ်ရေးကိုယ်တာ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфиденциальность"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizlilik"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رازداری"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền riêng tư"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱私"
+          }
+        }
+      }
+    },
     "Send device ID (HWID)" : {
       "localizations" : {
         "ar" : {
@@ -1065,6 +1825,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "傳送裝置 ID（HWID）"
+          }
+        }
+      }
+    },
+    "Separate servers with commas. They are used for routing decisions and for traffic that goes direct; traffic through a server is resolved by that server. A full Xray config with its own DNS keeps it. Ignoring private-address answers protects against poisoned lookups (names like .local and .lan keep theirs). Direct servers answer the domains your rules and regions send direct. Hosts: one per line; *.name covers subdomains." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افصل بين الخوادم بفواصل. تُستخدم لقرارات التوجيه ولحركة البيانات المباشرة؛ ويحل الخادم أسماء حركة البيانات المارة عبره. يحتفظ إعداد Xray كامل يتضمن DNS خاصًا به. تجاهل الإجابات ذات العناوين الخاصة يحمي من الاستعلامات المسمومة (الأسماء مثل .local و‎.lan تحتفظ بإجاباتها). الخوادم المباشرة تجيب عن النطاقات التي ترسلها قواعدك ومناطقك مباشرة. Hosts: سطر لكل إدخال؛ ‎*.name يشمل النطاقات الفرعية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trennen Sie Server durch Kommas. Sie werden für Routingentscheidungen und direkten Datenverkehr verwendet. Datenverkehr über einen Server wird von diesem aufgelöst. Vollständige Xray-Konfigurationen behalten ihr eigenes DNS. Antworten mit privaten Adressen zu ignorieren schützt vor vergifteten Abfragen (Namen wie .local und .lan behalten ihre). Direkte Server beantworten die Domains, die Ihre Regeln und Regionen direkt leiten. Hosts: einer pro Zeile; *.name umfasst Subdomains."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرورها را با کاما جدا کنید. از آن‌ها برای تصمیم‌های مسیریابی و ترافیک مستقیم استفاده می‌شود؛ ترافیکی که از سرور می‌گذرد را همان سرور resolve می‌کند. کانفیگ کامل Xray که DNS خودش را دارد، آن را نگه می‌دارد. نادیده گرفتن پاسخ‌های با آدرس خصوصی از شما در برابر جواب‌های مسموم محافظت می‌کند (نام‌هایی مثل ‎.local و ‎.lan پاسخ خود را نگه می‌دارند). سرورهای مستقیم به دامنه‌هایی پاسخ می‌دهند که قوانین و مناطق شما مستقیم می‌فرستند. Hosts: هر مورد در یک خط؛ ‎*.name زیردامنه‌ها را هم در بر می‌گیرد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Séparez les serveurs par des virgules. Ils servent aux décisions de routage et à la résolution DNS du trafic direct ; le trafic passant par un serveur utilise sa résolution DNS. Une configuration Xray complète conserve son propre DNS. Ignorer les réponses à adresse privée protège contre les résolutions empoisonnées (les noms comme .local et .lan gardent les leurs). Les serveurs directs répondent pour les domaines que vos règles et régions envoient en direct. Hosts : une entrée par ligne ; *.nom couvre les sous-domaines."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဆာဗာများကို ကော်မာဖြင့် ခွဲပါ။ လမ်းကြောင်းဆုံးဖြတ်ရန်နှင့် တိုက်ရိုက်ဒေတာအတွက် သုံးသည်။ ဆာဗာမှတစ်ဆင့် ပို့သော ဒေတာ၏ အမည်ဖြေရှင်းမှုကို ထိုဆာဗာက လုပ်သည်။ ကိုယ်ပိုင် DNS ပါသော Xray ဆက်တင်အပြည့်အစုံသည် ၎င်း၏ DNS ကို ဆက်သုံးသည်။ ကိုယ်ပိုင်လိပ်စာ အဖြေများကို လျစ်လျူရှုခြင်းသည် အဆိပ်သင့် DNS အဖြေများမှ ကာကွယ်သည် (.local နှင့် .lan ကဲ့သို့ အမည်များသည် ၎င်းတို့၏အဖြေကို ထိန်းထားသည်)။ တိုက်ရိုက်ဆာဗာများသည် သင့်စည်းမျဉ်းများနှင့် ဒေသများက တိုက်ရိုက်ပို့သော ဒိုမိန်းများကို ဖြေသည်။ Hosts: တစ်ကြောင်းလျှင် တစ်ခု; *.name သည် subdomain များကိုပါ ပါဝင်သည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separe os servidores por vírgulas. São usados nas decisões de encaminhamento e na resolução de nomes do tráfego direto; os nomes do tráfego que passa por um servidor são resolvidos por esse servidor. Uma configuração completa do Xray com DNS próprio mantém esse DNS. Ignorar respostas com endereço privado protege contra consultas envenenadas (nomes como .local e .lan mantêm as suas). Os servidores diretos respondem pelos domínios que suas regras e regiões enviam direto. Hosts: um por linha; *.nome cobre os subdomínios."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разделяйте серверы запятыми. Они используются для решений маршрутизации и для прямого трафика; трафик через сервер разрешается самим сервером. Полная конфигурация Xray со своим DNS сохраняет его. Игнорирование ответов с частными адресами защищает от подменённых ответов (имена вроде .local и .lan сохраняют свои). Прямые серверы отвечают за домены, которые правила и регионы отправляют напрямую. Hosts: по одному на строку; *.имя охватывает поддомены."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucuları virgülle ayırın. Yönlendirme kararlarında ve doğrudan giden trafikte kullanılırlar; sunucu üzerinden giden trafiği o sunucu çözümler. Kendi DNS'i olan tam Xray yapılandırması onu korur. Özel adresli yanıtları yok saymak zehirlenmiş sorgulara karşı korur (.local ve .lan gibi adlar kendi yanıtlarını korur). Doğrudan sunucular, kurallarınızın ve bölgelerinizin doğrudan gönderdiği alan adlarını yanıtlar. Hosts: satır başına bir tane; *.ad alt alan adlarını da kapsar."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرورز کو کوما سے الگ کریں۔ یہ روٹنگ کے فیصلوں اور براہ راست جانے والی ٹریفک کے لیے استعمال ہوتے ہیں؛ سرور کے ذریعے جانے والی ٹریفک کے پتے وہی سرور حل کرتا ہے۔ اپنی DNS رکھنے والی مکمل Xray ترتیب اسے برقرار رکھتی ہے۔ نجی پتے والے جوابات نظر انداز کرنا زہریلے DNS جوابات سے بچاتا ہے (‎.local اور ‎.lan جیسے نام اپنے جواب رکھتے ہیں)۔ براہِ راست سرورز ان ڈومینز کا جواب دیتے ہیں جنہیں آپ کے اصول اور علاقے براہِ راست بھیجتے ہیں۔ Hosts: ہر سطر میں ایک؛ ‎*.name ذیلی ڈومینز بھی شامل کرتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separate máy chủ với commas. They là used cho routing decisions và cho lưu lượng that goes trực tiếp; lưu lượng qua máy chủ là resolved by that máy chủ. full Xray cấu hình với của nó own DNS keeps it. Bỏ qua câu trả lời có địa chỉ riêng giúp chống truy vấn bị đầu độc (các tên như .local và .lan giữ câu trả lời của chúng). Máy chủ trực tiếp trả lời cho các tên miền mà quy tắc và khu vực của bạn gửi trực tiếp. Hosts: mỗi dòng một mục; *.tên bao gồm cả tên miền con."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用逗号分隔服务器。它们用于路由判断和直连流量；经服务器的流量由该服务器解析。自带 DNS 的完整 Xray 配置会保留自己的设置。忽略私有地址应答可防范被污染的解析（.local、.lan 等名称保留其应答）。直连服务器负责解析规则和地区直连的域名。Hosts：每行一条；*.name 包含子域名。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用逗號分隔伺服器。它們用於路由判斷和直連流量；經伺服器的流量由該伺服器解析。自帶 DNS 的完整 Xray 配置會保留自己的設定。忽略私有位址應答可防範被汙染的解析（.local、.lan 等名稱保留其應答）。直連伺服器負責解析規則和地區直連的網域。Hosts：每行一條；*.name 包含子網域。"
           }
         }
       }
@@ -1217,6 +2053,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "部分提供者會限制一個訂閱可使用的裝置數量，並拒絕不標示裝置的 App。開啟後，更新訂閱時會傳送此 ID 以及 macOS 版本和 Mac 機型。此 ID 由 V2Mac 隨機產生，並非取自硬體。新 ID 會被視為新裝置。"
+          }
+        }
+      }
+    },
+    "Stops websites from learning this Mac's real address through WebRTC. It covers everything in TUN mode and UDP from apps using the proxy port. Video calls that rely on STUN may fail while it is on." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمنع المواقع من معرفة العنوان الحقيقي لهذا الـ Mac عبر WebRTC. يشمل كل شيء في وضع TUN وحركة UDP من التطبيقات التي تستخدم منفذ الوكيل. قد تفشل مكالمات الفيديو التي تعتمد على STUN أثناء تفعيله."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verhindert, dass Websites über WebRTC die echte Adresse dieses Mac erfahren. Gilt für alles im TUN-Modus und für UDP von Apps, die den Proxy-Port nutzen. Videoanrufe, die STUN brauchen, können währenddessen fehlschlagen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمی‌گذارد وب‌سایت‌ها از طریق WebRTC آدرس واقعی این Mac را بفهمند. همه‌چیز را در حالت TUN و UDP برنامه‌هایی را که از پورت پراکسی استفاده می‌کنند پوشش می‌دهد. تماس‌های تصویری که به STUN متکی‌اند ممکن است در این حالت کار نکنند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empêche les sites de connaître l’adresse réelle de ce Mac via WebRTC. Couvre tout en mode TUN et l’UDP des apps qui utilisent le port du proxy. Les appels vidéo qui dépendent de STUN peuvent échouer tant que l’option est active."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဝဘ်ဆိုက်များ WebRTC မှတစ်ဆင့် ဤ Mac ၏ အစစ်အမှန်လိပ်စာကို မသိစေရန် တားဆီးသည်။ TUN မုဒ်ရှိ အရာအားလုံးနှင့် proxy port သုံးသော app များ၏ UDP ကို ကာကွယ်သည်။ ဖွင့်ထားစဉ် STUN ကို အားကိုးသော ဗီဒီယိုခေါ်ဆိုမှုများ မအောင်မြင်နိုင်ပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impede que sites descubram o endereço real deste Mac por WebRTC. Cobre tudo no modo TUN e o UDP de apps que usam a porta do proxy. Chamadas de vídeo que dependem de STUN podem falhar enquanto estiver ativado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не даёт сайтам узнать настоящий адрес этого Mac через WebRTC. Действует на всё в режиме TUN и на UDP приложений, использующих порт прокси. Видеозвонки, которым нужен STUN, могут не работать, пока это включено."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web sitelerinin WebRTC üzerinden bu Mac'in gerçek adresini öğrenmesini engeller. TUN modundaki her şeyi ve proxy bağlantı noktasını kullanan uygulamaların UDP trafiğini kapsar. Açıkken STUN'a dayanan görüntülü aramalar başarısız olabilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویب سائٹس کو WebRTC کے ذریعے اس Mac کا اصل پتہ جاننے سے روکتا ہے۔ یہ TUN موڈ میں سب کچھ اور پراکسی پورٹ استعمال کرنے والی ایپس کا UDP شامل کرتا ہے۔ آن ہونے پر STUN پر انحصار کرنے والی ویڈیو کالز ناکام ہو سکتی ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngăn trang web biết địa chỉ thật của máy Mac này qua WebRTC. Áp dụng cho mọi thứ ở chế độ TUN và UDP từ các ứng dụng dùng cổng proxy. Cuộc gọi video dựa vào STUN có thể lỗi khi bật tùy chọn này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阻止网站通过 WebRTC 获取此 Mac 的真实地址。作用于 TUN 模式下的所有流量，以及使用代理端口的应用的 UDP 流量。开启时，依赖 STUN 的视频通话可能失败。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阻止網站透過 WebRTC 取得此 Mac 的真實位址。作用於 TUN 模式下的所有流量，以及使用代理埠的 App 的 UDP 流量。開啟時，依賴 STUN 的視訊通話可能失敗。"
           }
         }
       }
@@ -1756,6 +2668,82 @@
         }
       }
     },
+    "When the servers above fail" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند فشل الخوادم أعلاه"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn die Server oben versagen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی سرورهای بالا جواب ندهند"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand les serveurs ci-dessus échouent"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အထက်ပါဆာဗာများ မအောင်မြင်သောအခါ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando os servidores acima falham"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда серверы выше не отвечают"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarıdaki sunucular başarısız olunca"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جب اوپر والے سرورز ناکام ہوں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi các máy chủ trên thất bại"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上方服务器失败时使用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上方伺服器失敗時使用"
+          }
+        }
+      }
+    },
     "While V2Mac is connected or reconnecting, this Mac can reach only the server, the local network and the network's name servers. Everything else is blocked, also when the connection drops or V2Mac stops unexpectedly, until you disconnect. Direct mode and bypassed regions cannot reach the internet while it is on. It needs administrator access once each time V2Mac opens." : {
       "localizations" : {
         "fa" : {
@@ -1828,6 +2816,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Während V2Mac verbunden ist oder die Verbindung wiederherstellt, kann dieser Mac nur den Server, das lokale Netzwerk und dessen Nameserver erreichen. Alles andere bleibt blockiert, bis du die Verbindung trennst – auch bei einem Verbindungsabbruch oder wenn V2Mac unerwartet beendet wird. Bei aktiviertem Kill Switch haben der Direktmodus und ausgenommene Regionen keinen Internetzugriff. Nach jedem Öffnen von V2Mac sind einmalig Administratorrechte erforderlich."
+          }
+        }
+      }
+    },
+    "name = 1.2.3.4 or name = server:1.1.1.1" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 أو name = server:1.1.1.1"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 oder name = server:1.1.1.1"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 یا name = server:1.1.1.1"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 ou name = server:1.1.1.1"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 သို့မဟုတ် name = server:1.1.1.1"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 ou name = server:1.1.1.1"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 или name = server:1.1.1.1"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 veya name = server:1.1.1.1"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 یا name = server:1.1.1.1"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 hoặc name = server:1.1.1.1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 或 name = server:1.1.1.1"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name = 1.2.3.4 或 name = server:1.1.1.1"
           }
         }
       }
@@ -66951,82 +68015,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird gesendet, wenn ein Latenz- oder Geschwindigkeitstest endet, während V2Mac im Hintergrund ist."
-          }
-        }
-      }
-    },
-    "Separate servers with commas. They are used for routing decisions and for traffic that goes direct; traffic through a server is resolved by that server. A full Xray config with its own DNS keeps it." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سرورها را با کاما جدا کنید. از آن‌ها برای تصمیم‌های مسیریابی و ترافیک مستقیم استفاده می‌شود؛ ترافیکی که از سرور می‌گذرد را همان سرور resolve می‌کند. کانفیگ کامل Xray که DNS خودش را دارد، آن را نگه می‌دارد."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделяйте серверы запятыми. Они используются для решений маршрутизации и для прямого трафика; трафик через сервер разрешается самим сервером. Полная конфигурация Xray со своим DNS сохраняет его."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用逗号分隔服务器。它们用于路由判断和直连流量；经服务器的流量由该服务器解析。自带 DNS 的完整 Xray 配置会保留自己的设置。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افصل بين الخوادم بفواصل. تُستخدم لقرارات التوجيه ولحركة البيانات المباشرة؛ ويحل الخادم أسماء حركة البيانات المارة عبره. يحتفظ إعداد Xray كامل يتضمن DNS خاصًا به."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Separate máy chủ với commas. They là used cho routing decisions và cho lưu lượng that goes trực tiếp; lưu lượng qua máy chủ là resolved by that máy chủ. full Xray cấu hình với của nó own DNS keeps it."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用逗號分隔伺服器。它們用於路由判斷和直連流量；經伺服器的流量由該伺服器解析。自帶 DNS 的完整 Xray 配置會保留自己的設定。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ဆာဗာများကို ကော်မာဖြင့် ခွဲပါ။ လမ်းကြောင်းဆုံးဖြတ်ရန်နှင့် တိုက်ရိုက်ဒေတာအတွက် သုံးသည်။ ဆာဗာမှတစ်ဆင့် ပို့သော ဒေတာ၏ အမည်ဖြေရှင်းမှုကို ထိုဆာဗာက လုပ်သည်။ ကိုယ်ပိုင် DNS ပါသော Xray ဆက်တင်အပြည့်အစုံသည် ၎င်း၏ DNS ကို ဆက်သုံးသည်။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sunucuları virgülle ayırın. Yönlendirme kararlarında ve doğrudan giden trafikte kullanılırlar; sunucu üzerinden giden trafiği o sunucu çözümler. Kendi DNS'i olan tam Xray yapılandırması onu korur."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Séparez les serveurs par des virgules. Ils servent aux décisions de routage et à la résolution DNS du trafic direct ; le trafic passant par un serveur utilise sa résolution DNS. Une configuration Xray complète conserve son propre DNS."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سرورز کو کوما سے الگ کریں۔ یہ روٹنگ کے فیصلوں اور براہ راست جانے والی ٹریفک کے لیے استعمال ہوتے ہیں؛ سرور کے ذریعے جانے والی ٹریفک کے پتے وہی سرور حل کرتا ہے۔ اپنی DNS رکھنے والی مکمل Xray ترتیب اسے برقرار رکھتی ہے۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Separe os servidores por vírgulas. São usados nas decisões de encaminhamento e na resolução de nomes do tráfego direto; os nomes do tráfego que passa por um servidor são resolvidos por esse servidor. Uma configuração completa do Xray com DNS próprio mantém esse DNS."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trennen Sie Server durch Kommas. Sie werden für Routingentscheidungen und direkten Datenverkehr verwendet. Datenverkehr über einen Server wird von diesem aufgelöst. Vollständige Xray-Konfigurationen behalten ihr eigenes DNS."
           }
         }
       }

@@ -683,7 +683,7 @@ final class ConnectionController {
         let inbound = Prefs.inbound
         let plan = routingPlan
         func options(metrics: Int, api: String?) -> RunOptions {
-            RunOptions(inbound: inbound, logLevel: Prefs.logLevel, logConnections: true, metricsPort: metrics,
+            RunOptions(inbound: inbound, logLevel: Prefs.logLevel, logConnections: true, logDNS: Prefs.logDNS, metricsPort: metrics,
                        tun: tunLink, dialer: Prefs.dialer, dns: Prefs.dns, apiSocket: api, warpExit: Prefs.warpExit,
                        outboundInterface: outboundInterface)
         }

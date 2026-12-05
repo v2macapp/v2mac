@@ -28,6 +28,13 @@ struct ConnectionSettings: View {
     @AppStorage("dnsEnabled") private var dnsEnabled = false
     @AppStorage("dnsServers") private var dnsServers = DNSSettings.defaultServers.joined(separator: ", ")
     @AppStorage("dnsQueryStrategy") private var dnsQueryStrategy = DNSQueryStrategy.useIP.rawValue
+    @AppStorage("dnsRejectPrivate") private var dnsRejectPrivate = false
+    @AppStorage("dnsThroughProxy") private var dnsThroughProxy = false
+    @AppStorage("dnsDirectServers") private var dnsDirectServers = ""
+    @AppStorage("dnsFallbackServers") private var dnsFallbackServers = ""
+    @AppStorage("dnsClientSubnet") private var dnsClientSubnet = ""
+    @AppStorage("dnsHosts") private var dnsHosts = ""
+    @AppStorage("blockSTUN") private var blockSTUN = false
     @AppStorage("outboundInterface") private var outboundInterface = ""
     @State private var networks: [OutgoingNetwork] = []
     @State private var automaticName: String?
@@ -37,7 +44,8 @@ struct ConnectionSettings: View {
     /// Everything here that needs a new core config.
     private var coreSettings: [String] {
         ["\(allowInsecure)", "\(fragmentEnabled)", fragmentPackets, fragmentLength, fragmentInterval,
-         "\(noiseEnabled)", noisePacket, noiseDelay, "\(dnsEnabled)", dnsServers, dnsQueryStrategy]
+         "\(noiseEnabled)", noisePacket, noiseDelay, "\(dnsEnabled)", dnsServers, dnsQueryStrategy,
+         "\(dnsRejectPrivate)", "\(dnsThroughProxy)", dnsDirectServers, dnsFallbackServers, dnsClientSubnet, dnsHosts, "\(blockSTUN)"]
     }
 
     var body: some View {
@@ -169,11 +177,31 @@ struct ConnectionSettings: View {
                     Picker("Addresses", selection: $dnsQueryStrategy) {
                         ForEach(DNSQueryStrategy.allCases) { Text($0.title).tag($0.rawValue) }
                     }
+                    Toggle("Ignore private-address answers", isOn: $dnsRejectPrivate)
+                    Toggle("Always send queries through the server", isOn: $dnsThroughProxy)
+                    TextField("Direct servers", text: $dnsDirectServers, prompt: Text("For domains that go direct"))
+                    TextField("Fallback servers", text: $dnsFallbackServers, prompt: Text("When the servers above fail"))
+                    TextField("Client subnet (ECS)", text: $dnsClientSubnet, prompt: Text("An IP address, e.g. 5.6.7.0"))
+                    TextField("Hosts", text: $dnsHosts, prompt: Text("name = 1.2.3.4 or name = server:1.1.1.1"), axis: .vertical)
+                        .lineLimit(2...6)
+                        .flashTarget("dnsHosts")
+                    let invalid = DNSHosts(parsing: dnsHosts).invalid
+                    if !invalid.isEmpty {
+                        note("Skipped: \(invalid.joined(separator: ", "))")
+                    }
                 }
             } header: {
                 Text("DNS")
             } footer: {
-                note("Separate servers with commas. They are used for routing decisions and for traffic that goes direct; traffic through a server is resolved by that server. A full Xray config with its own DNS keeps it.")
+                note("Separate servers with commas. They are used for routing decisions and for traffic that goes direct; traffic through a server is resolved by that server. A full Xray config with its own DNS keeps it. Ignoring private-address answers protects against poisoned lookups (names like .local and .lan keep theirs). Direct servers answer the domains your rules and regions send direct. Hosts: one per line; *.name covers subdomains.")
+            }
+            Section {
+                Toggle("Block STUN (WebRTC)", isOn: $blockSTUN)
+                    .flashTarget("blockSTUN")
+            } header: {
+                Text("Privacy")
+            } footer: {
+                note("Stops websites from learning this Mac's real address through WebRTC. It covers everything in TUN mode and UDP from apps using the proxy port. Video calls that rely on STUN may fail while it is on.")
             }
             ResetSettingsSection(tab: .connection)
         }
@@ -187,6 +215,7 @@ struct ConnectionSettings: View {
         .onChange(of: tunFailurePolicy) { model.connection.tunFailurePolicyChanged() }
         .animation(.default, value: noiseEnabled)
         .animation(.default, value: dnsEnabled)
+        .animation(.default, value: dnsHosts.isEmpty)
         .onChange(of: coreSettings) { restartSoon() }
         .sheet(isPresented: $isTuning) { FragmentTunerSheet() }
         #if DEBUG

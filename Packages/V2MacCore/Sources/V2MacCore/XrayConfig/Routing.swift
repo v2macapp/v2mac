@@ -38,6 +38,8 @@ extension ConfigBuilder {
     /// Two resolvers queried in parallel: a single blocked or filtered DoH endpoint
     /// (Cloudflare's stalls on some networks) would otherwise add ~4 s to every new domain.
     static let dohServers = ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"]
+    /// STUN and TURN: the standard ports and Google's, which WebRTC uses to learn the public address.
+    static let stunPorts = "3478,3479,5349,19302-19309"
 
     static func routingSections(for plan: RoutingPlan, custom: CustomRules = CustomRules()) -> (routing: JSONValue, dns: JSONValue?) {
         let privateRule: JSONValue = ["type": "field", "ruleTag": .string(RuleTag.privateIPs), "ip": ["geoip:private"], "outboundTag": .string(directTag)]
@@ -72,6 +74,14 @@ extension ConfigBuilder {
         }
         if plan != .direct || !customRules.isEmpty { customRules.insert(contentsOf: [localNames, privateRule], at: 0) }
         if custom.blockQUIC { customRules.insert(["type": "field", "ruleTag": .string(RuleTag.quic), "network": "udp", "port": "443", "outboundTag": .string(blockTag)], at: 0) }
+        if custom.blockSTUN { customRules.insert(["type": "field", "ruleTag": .string(RuleTag.stun), "network": "udp", "port": .string(stunPorts), "outboundTag": .string(blockTag)], at: 0) }
+        // The core's own DNS queries, ahead of every rule (spec 8.4).
+        var dnsRules: [JSONValue] = []
+        if custom.dnsDirect { dnsRules.append(["type": "field", "ruleTag": .string(RuleTag.dnsDirect), "inboundTag": [.string(dnsDirectTag)], "outboundTag": .string(directTag)]) }
+        if custom.dnsThroughProxy, plan != .direct {
+            dnsRules.append(["type": "field", "ruleTag": .string(RuleTag.dnsProxy), "inboundTag": [.string(dnsTag), .string(dnsFallbackTag)], "outboundTag": .string(proxyTag)])
+        }
+        customRules.insert(contentsOf: dnsRules, at: 0)
 
         var tail: [JSONValue] = []
         var hasIPRules = hasCustomIPs
@@ -112,6 +122,8 @@ extension ConfigBuilder {
     public static func build(outbound: JSONValue, options: RunOptions, routing plan: RoutingPlan, custom: CustomRules = CustomRules()) throws -> JSONValue {
         guard case .object = outbound else { throw ConfigBuilderError.outboundNotAnObject }
         var custom = custom
+        custom.dnsThroughProxy = options.dns?.throughProxy ?? false
+        custom.dnsDirect = !(options.dns?.directServers.isEmpty ?? true)
         let via = viaSections(plan: plan, custom: custom, options: options)
         custom.via = via.routes
         let sections = routingSections(for: plan, custom: custom)
@@ -138,7 +150,7 @@ extension ConfigBuilder {
             "routing": via.balancers.isEmpty ? sections.routing : sections.routing.setting("balancers", to: .array(via.balancers)),
         ]
         if let observatory = via.observatory { config = config.setting("observatory", to: observatory) }
-        if let dns = options.dns.map(dnsSection) ?? sections.dns { config = config.setting("dns", to: dns) }
+        if let dns = options.dns.map({ dnsSection($0, directDomains: directDomains(of: config)) }) ?? sections.dns { config = config.setting("dns", to: dns) }
         if let socket = options.apiSocket { config = config.setting("api", to: apiSection(socket: socket)) }
         if let tun = options.tun { config = tunDNS(config, tun: tun) }
         return blockingLoopback(of: config, when: options.inbound.allowLAN)
@@ -187,7 +199,11 @@ extension ConfigBuilder {
             out = out.setting("outbounds", to: .array((out["outbounds"]?.arrayValue ?? []) + via.outbounds))
         }
         out = dialingOutbounds(of: out, through: options.dialer)
-        if let dns = options.dns, config["dns"] == nil { out = out.setting("dns", to: dnsSection(dns)) }
+        // The config's own DNS wins; ours goes in after the routing, which names the direct domains.
+        var custom = custom
+        let ownDNS = config["dns"] == nil ? options.dns : nil
+        custom.dnsThroughProxy = ownDNS?.throughProxy ?? false
+        custom.dnsDirect = !(ownDNS?.directServers.isEmpty ?? true)
         if let interface = options.boundInterface { out = bindingOutbounds(of: out, to: interface) }
 
         if let routing = config["routing"], case .array(let rules)? = routing["rules"] {
@@ -215,6 +231,7 @@ extension ConfigBuilder {
         if let plan {
             out = try applyingRouting(to: out, plan: plan, custom: custom, via: via, options: options)
         }
+        if let dns = ownDNS { out = out.setting("dns", to: dnsSection(dns, directDomains: directDomains(of: out))) }
         if let tun = options.tun { out = tunDNS(out, tun: tun) }
         return blockingLoopback(of: out, when: options.inbound.allowLAN)
     }
@@ -278,6 +295,9 @@ public enum RuleTag {
     public static let localNames = "v2mac-local-names"
     public static let privateIPs = "v2mac-private"
     public static let quic = "v2mac-quic"
+    public static let stun = "v2mac-stun"
+    public static let dnsProxy = "v2mac-dns-proxy"
+    public static let dnsDirect = "v2mac-dns-direct"
     public static let proxyPort = "v2mac-proxy-port"
     public static let unmatched = "v2mac-unmatched"
     public static let modePrefix = "v2mac-mode-"

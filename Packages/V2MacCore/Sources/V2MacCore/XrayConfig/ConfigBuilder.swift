@@ -28,6 +28,8 @@ public struct RunOptions: Sendable, Hashable {
     public var inbound: InboundSettings
     public var logLevel: XrayLogLevel
     public var logConnections: Bool
+    /// Xray `log.dnsLog`: every query the core's resolver makes, in the log.
+    public var logDNS: Bool
     public var metricsPort: Int
     /// Set while TUN mode is on.
     public var tun: TunLink?
@@ -50,6 +52,7 @@ public struct RunOptions: Sendable, Hashable {
         inbound: InboundSettings = InboundSettings(),
         logLevel: XrayLogLevel = .warning,
         logConnections: Bool = false,
+        logDNS: Bool = false,
         metricsPort: Int,
         tun: TunLink? = nil,
         dialer: DialerSettings = DialerSettings(),
@@ -61,6 +64,7 @@ public struct RunOptions: Sendable, Hashable {
         self.inbound = inbound
         self.logLevel = logLevel
         self.logConnections = logConnections
+        self.logDNS = logDNS
         self.metricsPort = metricsPort
         self.tun = tun
         self.dialer = dialer
@@ -123,6 +127,7 @@ public enum ConfigBuilder {
     static func logSection(_ o: RunOptions) -> JSONValue {
         var log: JSONValue = ["loglevel": .string(o.logLevel.rawValue)]
         if !o.logConnections { log = log.setting("access", to: "none") }
+        if o.logDNS { log = log.setting("dnsLog", to: true) }
         return log
     }
 
