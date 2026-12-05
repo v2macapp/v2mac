@@ -130,7 +130,7 @@ enum Prefs {
              "noisePacket", "noiseDelay", "dnsEnabled", "dnsServers", "dnsQueryStrategy", "outboundInterface"]
         case .warp: ["warpExit"]
         case .servers:
-            ["autoUpdateSubscriptions", "subscriptionUpdateViaProxy", "defaultIntervalHours", "userAgent",
+            ["autoUpdateSubscriptions", "subscriptionUpdateViaProxy", "defaultIntervalHours", "userAgent", "sendDeviceID",
              "latencyURL", "latencyTimeout", "latencyConcurrency", "speedTestURL"]
         case .sandbox: ["sandboxRAMCapMB"]
         case .notifications: NotificationKind.allCases.map(\.key)
@@ -166,6 +166,7 @@ enum Prefs {
             "autoUpdateSubscriptions": true,
             "subscriptionUpdateViaProxy": false,
             "defaultIntervalHours": 12,
+            "sendDeviceID": false,
             "latencyURL": "https://www.wikipedia.org",
             "latencyTimeout": 8.0,
             "latencyConcurrency": 32,
@@ -510,6 +511,25 @@ enum Prefs {
     static var userAgent: String {
         get { defaults.string(forKey: "userAgent") ?? "v2mac/\(appVersion)" }
         set { defaults.set(newValue, forKey: "userAgent") }
+    }
+
+    /// Spec 6.1: the random device ID sent as `x-hwid` when the user opts in. Made on first use and
+    /// kept on this Mac only: backups and "Reset to Defaults" leave it out.
+    static var deviceID: String {
+        if let id = defaults.string(forKey: "deviceID") { return id }
+        return newDeviceID()
+    }
+
+    @discardableResult static func newDeviceID() -> String {
+        let id = UUID().uuidString.lowercased()
+        defaults.set(id, forKey: "deviceID")
+        return id
+    }
+
+    /// The device headers for subscription fetches, empty unless the user turned them on.
+    static var deviceHeaders: [String: String] {
+        guard defaults.bool(forKey: "sendDeviceID") else { return [:] }
+        return DeviceHeaders.make(id: deviceID, osVersion: ProcessInfo.processInfo.operatingSystemVersion, model: DeviceHeaders.currentModel)
     }
 }
 

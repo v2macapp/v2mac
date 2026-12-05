@@ -6,6 +6,8 @@ struct SubscriptionSettings: View {
     @AppStorage("subscriptionUpdateViaProxy") private var viaProxy = false
     @AppStorage("defaultIntervalHours") private var hours = 12
     @AppStorage("userAgent") private var userAgent = ""
+    @AppStorage("sendDeviceID") private var sendDeviceID = false
+    @AppStorage("deviceID") private var deviceID = ""
     @AppStorage("latencyURL") private var url = "https://www.wikipedia.org"
     @AppStorage("latencyTimeout") private var timeout = 8.0
     @AppStorage("latencyConcurrency") private var concurrency = 32
@@ -28,6 +30,20 @@ struct SubscriptionSettings: View {
             } footer: {
                 Text("The default interval is used when the provider doesn't send one.")
             }
+
+            Section {
+                Toggle("Send device ID (HWID)", isOn: $sendDeviceID)
+                LabeledContent("Device ID") {
+                    HStack {
+                        Text(deviceID).textSelection(.enabled).foregroundStyle(.secondary)
+                        Button("New ID") { deviceID = Prefs.newDeviceID() }
+                    }
+                }
+                .disabled(!sendDeviceID)
+            } footer: {
+                Text("Some providers limit how many devices can use a subscription and refuse apps that don't identify the device. When this is on, subscription updates send this ID with the macOS version and Mac model. V2Mac makes the ID at random; it is not taken from the hardware. A new ID counts as a new device.")
+            }
+            .onAppear { if deviceID.isEmpty { deviceID = Prefs.deviceID } }
 
             Section {
                 TextField("Test URL", text: $url)

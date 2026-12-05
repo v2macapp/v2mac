@@ -351,6 +351,12 @@ different display names share a fingerprint.
 
 - `GET` with `User-Agent: v2mac/<version>` (configurable), 15 s timeout,
   redirects followed, 10 MB body cap, any 2xx accepted.
+- **Device ID (opt-in, off by default).** With "Send device ID (HWID)" on, every
+  subscription request also carries `x-hwid: <id>`, `x-device-os: macOS`,
+  `x-ver-os: <major.minor.patch>` and `x-device-model: <hw.model>`, for providers that
+  limit devices per subscription. The ID is a random UUID made by the app on first use,
+  never the hardware UUID; "New ID" replaces it. It stays on this Mac: backups and
+  "Reset to Defaults" leave it out (the switch itself is reset).
 - Route **without proxy**: default `URLSession`.
 - Route **via proxy**: `URLSessionConfiguration.proxyConfigurations =
   [ProxyConfiguration(socksv5Proxy: 127.0.0.1:<port>)]`, with credentials if
@@ -2123,6 +2129,7 @@ is in one list or the other).
 | | Auto-update route: Without proxy / Via proxy | Without proxy |
 | | Default interval when the provider sends none | 12 h |
 | | User-Agent | `v2mac/<version>` |
+| | Send device ID (HWID) | off |
 | Latency | Test URL | `https://www.wikipedia.org` |
 | | Timeout | 8 s |
 | | Concurrency | 32 |

@@ -16,10 +16,12 @@ final class TestHTTPServer: Sendable {
 
     let port: Int
     private let listener: NWListener
-    private let lastUserAgent = OSAllocatedUnfairLock<String?>(initialState: nil)
+    private let lastHeaders = OSAllocatedUnfairLock<[String: String]>(initialState: [:])
     private let connections = OSAllocatedUnfairLock<[NWConnection]>(initialState: [])
 
-    var userAgent: String? { lastUserAgent.withLock { $0 } }
+    /// Headers of the last request, names lowercased.
+    var requestHeaders: [String: String] { lastHeaders.withLock { $0 } }
+    var userAgent: String? { requestHeaders["user-agent"] }
 
     private init(listener: NWListener, port: Int) {
         self.listener = listener
@@ -29,8 +31,6 @@ final class TestHTTPServer: Sendable {
     static func start(_ responder: @escaping Responder) async throws -> TestHTTPServer {
         let listener = try NWListener(using: .tcp, on: .any)
         let box = OSAllocatedUnfairLock<TestHTTPServer?>(initialState: nil)
-        let agent = OSAllocatedUnfairLock<String?>(initialState: nil)
-        _ = agent
 
         listener.newConnectionHandler = { connection in
             box.withLock { $0 }?.connections.withLock { $0.append(connection) }
@@ -39,10 +39,13 @@ final class TestHTTPServer: Sendable {
                 let request = String(decoding: data ?? Data(), as: UTF8.self)
                 let lines = request.components(separatedBy: "\r\n")
                 let path = lines.first?.split(separator: " ").dropFirst().first.map(String.init) ?? "/"
-                if let ua = lines.first(where: { $0.lowercased().hasPrefix("user-agent:") }) {
-                    let value = ua.dropFirst("user-agent:".count).trimmingCharacters(in: .whitespaces)
-                    box.withLock { $0 }?.lastUserAgent.withLock { $0 = value }
+                var headers: [String: String] = [:]
+                for line in lines.dropFirst() {
+                    guard let colon = line.firstIndex(of: ":") else { continue }
+                    headers[line[..<colon].lowercased()] = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
                 }
+                let captured = headers
+                box.withLock { $0 }?.lastHeaders.withLock { $0 = captured }
                 let r = responder(path)
                 guard !r.withholdResponse else { return }
                 var head = "HTTP/1.1 \(r.status) X\r\nContent-Length: \(r.body.count)\r\nConnection: close\r\n"

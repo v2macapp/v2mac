@@ -841,6 +841,82 @@
         }
       }
     },
+    "New ID" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معرّف جديد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue ID"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شناسهٔ جدید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvel identifiant"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID အသစ်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo ID"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый ID"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni kimlik"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نئی آئی ڈی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID mới"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新 ID"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新 ID"
+          }
+        }
+      }
+    },
     "Off: printers, file shares and other devices on your network stay reachable. On: only joining the network and the name servers stay reachable." : {
       "localizations" : {
         "fa" : {
@@ -917,6 +993,82 @@
         }
       }
     },
+    "Send device ID (HWID)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال معرّف الجهاز (HWID)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräte-ID senden (HWID)"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارسال شناسهٔ دستگاه (HWID)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer l’identifiant de l’appareil (HWID)"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "စက်ပစ္စည်း ID ပို့ရန် (HWID)"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar ID do dispositivo (HWID)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлять ID устройства (HWID)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz kimliğini gönder (HWID)"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ڈیوائس آئی ڈی بھیجیں (HWID)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi ID thiết bị (HWID)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发送设备 ID（HWID）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送裝置 ID（HWID）"
+          }
+        }
+      }
+    },
     "Server names and addresses, subscription links, keys, sites you visit and your account name were removed. Nothing is sent: V2Mac copies this text and opens GitHub, where you paste it. Read it first, and delete anything you don't want to share." : {
       "localizations" : {
         "fa" : {
@@ -989,6 +1141,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servernamen und -adressen, Abonnementlinks, Schlüssel, besuchte Websites und dein Accountname wurden entfernt. Es wird nichts gesendet: V2Mac kopiert diesen Text und öffnet GitHub, wo du ihn einfügst. Lies ihn vorher durch und lösche alles, was du nicht teilen möchtest."
+          }
+        }
+      }
+    },
+    "Some providers limit how many devices can use a subscription and refuse apps that don't identify the device. When this is on, subscription updates send this ID with the macOS version and Mac model. V2Mac makes the ID at random; it is not taken from the hardware. A new ID counts as a new device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحدّ بعض المزودين عدد الأجهزة التي يمكنها استخدام الاشتراك ويرفضون التطبيقات التي لا تعرّف بالجهاز. عند تفعيل هذا الخيار، ترسل تحديثات الاشتراك هذا المعرّف مع إصدار macOS وطراز الـ Mac. ينشئ V2Mac المعرّف عشوائيًا ولا يأخذه من العتاد. المعرّف الجديد يُحتسب جهازًا جديدًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manche Anbieter begrenzen, wie viele Geräte ein Abonnement nutzen dürfen, und lehnen Apps ab, die das Gerät nicht angeben. Ist dies aktiv, senden Abonnement-Updates diese ID zusammen mit der macOS-Version und dem Mac-Modell. V2Mac erzeugt die ID zufällig; sie stammt nicht aus der Hardware. Eine neue ID zählt als neues Gerät."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برخی ارائه‌دهندگان تعداد دستگاه‌هایی را که می‌توانند از یک اشتراک استفاده کنند محدود می‌کنند و برنامه‌هایی را که دستگاه را معرفی نمی‌کنند نمی‌پذیرند. وقتی این گزینه روشن است، به‌روزرسانی اشتراک‌ها این شناسه را همراه با نسخهٔ macOS و مدل Mac می‌فرستد. V2Mac این شناسه را تصادفی می‌سازد و از سخت‌افزار گرفته نمی‌شود. شناسهٔ جدید یک دستگاه جدید حساب می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certains fournisseurs limitent le nombre d’appareils pouvant utiliser un abonnement et refusent les apps qui n’identifient pas l’appareil. Lorsque cette option est activée, les mises à jour d’abonnement envoient cet identifiant avec la version de macOS et le modèle du Mac. V2Mac crée l’identifiant au hasard ; il ne provient pas du matériel. Un nouvel identifiant compte comme un nouvel appareil."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဝန်ဆောင်မှုပေးသူအချို့သည် subscription တစ်ခုကို အသုံးပြုနိုင်သည့် စက်အရေအတွက်ကို ကန့်သတ်ပြီး စက်ကို မဖော်ပြသော app များကို ငြင်းပယ်သည်။ ဤအရာဖွင့်ထားလျှင် subscription အပ်ဒိတ်များသည် ဤ ID ကို macOS ဗားရှင်းနှင့် Mac မော်ဒယ်နှင့်အတူ ပို့သည်။ V2Mac သည် ID ကို ကျပန်းဖန်တီးပြီး hardware မှ မယူပါ။ ID အသစ်ကို စက်အသစ်အဖြစ် ရေတွက်သည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguns provedores limitam quantos dispositivos podem usar uma assinatura e recusam apps que não identificam o dispositivo. Com esta opção ativada, as atualizações de assinatura enviam este ID com a versão do macOS e o modelo do Mac. O V2Mac cria o ID aleatoriamente; ele não vem do hardware. Um novo ID conta como um novo dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некоторые провайдеры ограничивают число устройств на подписку и отклоняют приложения, которые не сообщают об устройстве. Когда это включено, обновления подписок отправляют этот ID вместе с версией macOS и моделью Mac. V2Mac создаёт ID случайно, он не берётся из оборудования. Новый ID считается новым устройством."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazı sağlayıcılar bir aboneliği kaç cihazın kullanabileceğini sınırlar ve cihazı tanıtmayan uygulamaları reddeder. Bu açıkken abonelik güncellemeleri bu kimliği macOS sürümü ve Mac modeliyle birlikte gönderir. V2Mac kimliği rastgele oluşturur; donanımdan alınmaz. Yeni bir kimlik yeni bir cihaz sayılır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کچھ فراہم کنندگان یہ محدود کرتے ہیں کہ ایک سبسکرپشن کتنے ڈیوائسز استعمال کر سکتے ہیں اور ان ایپس کو رد کر دیتے ہیں جو ڈیوائس کی شناخت نہیں کراتیں۔ جب یہ آن ہو تو سبسکرپشن اپڈیٹس یہ آئی ڈی macOS ورژن اور Mac ماڈل کے ساتھ بھیجتی ہیں۔ V2Mac یہ آئی ڈی بے ترتیب بناتا ہے؛ یہ ہارڈویئر سے نہیں لی جاتی۔ نئی آئی ڈی نیا ڈیوائس شمار ہوتی ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một số nhà cung cấp giới hạn số thiết bị được dùng một gói đăng ký và từ chối ứng dụng không cho biết thiết bị. Khi bật tùy chọn này, các lần cập nhật đăng ký sẽ gửi ID này cùng phiên bản macOS và kiểu máy Mac. V2Mac tạo ID ngẫu nhiên, không lấy từ phần cứng. ID mới được tính là một thiết bị mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分提供商会限制一个订阅可使用的设备数量，并拒绝不标识设备的应用。开启后，更新订阅时会发送此 ID 以及 macOS 版本和 Mac 型号。该 ID 由 V2Mac 随机生成，并非取自硬件。新 ID 会被视为新设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分提供者會限制一個訂閱可使用的裝置數量，並拒絕不標示裝置的 App。開啟後，更新訂閱時會傳送此 ID 以及 macOS 版本和 Mac 機型。此 ID 由 V2Mac 隨機產生，並非取自硬體。新 ID 會被視為新裝置。"
           }
         }
       }

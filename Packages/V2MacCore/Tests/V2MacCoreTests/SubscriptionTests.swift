@@ -226,6 +226,23 @@ import Testing
         #expect(server.userAgent == "v2mac/0.1.0-test")
     }
 
+    @Test func deviceHeadersAreSentOnlyWhenGiven() async throws {
+        let payload = Data(body.utf8)
+        let server = try await TestHTTPServer.start { _ in .init(body: payload) }
+        defer { server.stop() }
+        let url = URL(string: "http://127.0.0.1:\(server.port)/sub")!
+        _ = try await SubscriptionFetcher(userAgent: "t").fetch(url: url, route: .direct)
+        #expect(server.requestHeaders["x-hwid"] == nil)
+
+        let device = DeviceHeaders.make(id: "abc-123", osVersion: .init(majorVersion: 15, minorVersion: 1, patchVersion: 0), model: "Mac14,2")
+        _ = try await SubscriptionFetcher(userAgent: "t", extraHeaders: device).fetch(url: url, route: .direct)
+        #expect(server.requestHeaders["x-hwid"] == "abc-123")
+        #expect(server.requestHeaders["x-device-os"] == "macOS")
+        #expect(server.requestHeaders["x-ver-os"] == "15.1.0")
+        #expect(server.requestHeaders["x-device-model"] == "Mac14,2")
+        #expect(server.userAgent == "t")
+    }
+
     @Test func httpErrorIsReported() async throws {
         let server = try await TestHTTPServer.start { _ in .init(status: 404) }
         defer { server.stop() }
