@@ -118,6 +118,7 @@ struct SidebarView: View {
             get: { group.autoUpdateEnabled },
             set: { group.autoUpdateEnabled = $0; model.save() }
         ))
+        ChainMenu(current: Prefs.serverChains[group.id], excluded: []) { model.setChain(group: group, hop: $0) }
     }
 }
 

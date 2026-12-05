@@ -91,6 +91,23 @@ extension Profile {
     }
     var config: JSONValue? { try? JSONValue.parse(configJSON) }
 
+    /// The server this one connects through (spec 8.4): its own choice, else its subscription's.
+    @MainActor var chainHopID: UUID? {
+        let chains = Prefs.serverChains
+        let hop = chains[id] ?? group.flatMap { chains[$0.id] }
+        return hop == id ? nil : hop
+    }
+
+    /// The config and kind to run or test: a share-link server with a chain becomes a full config
+    /// that dials through the hop. A hop that is gone or is a full config is ignored.
+    @MainActor var runnable: (config: JSONValue, kind: ProfileKind)? {
+        guard let config else { return nil }
+        guard kind == .outbound, let hopID = chainHopID,
+              let hop = try? modelContext?.fetch(FetchDescriptor<Profile>(predicate: #Predicate { $0.id == hopID })).first,
+              hop.kind == .outbound, let hopConfig = hop.config else { return (config, kind) }
+        return (ProxyChain.config(server: config, hop: hopConfig), .custom)
+    }
+
     /// `protocol · transport · security`, leaving out the uninteresting defaults.
     var typeSummary: String {
         let parts = [protocolName, transport, security == "none" ? "" : security]
@@ -158,11 +175,11 @@ struct ActiveServer: Sendable, Equatable {
 
     @MainActor
     init?(_ p: Profile) {
-        guard let config = p.config else { return nil }
+        guard let run = p.runnable else { return nil }
         id = p.id
         name = p.name
         groupName = p.group?.displayName ?? ""
-        kind = p.kind
-        self.config = config
+        kind = run.kind
+        self.config = run.config
     }
 }

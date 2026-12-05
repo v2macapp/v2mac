@@ -665,6 +665,17 @@ it lives in `DialerSettings`, Via servers, full configs, live switches, delay an
 Settings and proxy servers use it too. Servers on this Mac and direct traffic do not. The kill switch
 allows its address. An address that is empty or a port outside 1–65535 leaves it off.
 
+**Proxy chain.** A share-link server's or a subscription's context menu has "Connect Through ▸",
+listing "Directly" and the share-link servers of every subscription. The choice is stored in
+`serverChains` (server or subscription ID → hop server ID, kept on reset, not in backups); a server's
+own choice wins over its subscription's, and "Directly" on a server in a chained subscription is
+stored as the server mapped to itself. `Profile.runnable` turns a chained server into a full config
+(`ProxyChain.config`): the server as `proxy`, dialing through `chain-hop` (`sockopt.dialerProxy`).
+The connection, Via servers, proxy servers, delay and speed tests and Find Settings all run that
+config, so the kill switch, fragment and the upstream proxy (which the hop dials through) apply as
+for any full config. A hop that is gone or is a full config is ignored. Changing the chain of the
+active server or of any server while Via rules exist reconnects.
+
 **Outgoing network.** A picker, not a switch: Automatic (the default) or one of the networks
 that can carry traffic now (`NetworkInterfaces.outgoing`: up, running, with an address that is not
 link-local; the default one first, the app's own TUN left out). Each is shown as its kind in the

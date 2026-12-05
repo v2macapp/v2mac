@@ -63,9 +63,9 @@ struct FragmentTunerSheet: View {
     }
 
     private func run() async {
-        guard let server, let config = server.config else { return }
-        let target = LatencyTarget(id: server.id, config: config, kind: server.kind)
-        await model.latency.beforeTesting(KillSwitch.hosts(in: config, kind: server.kind))
+        guard let server, let run = server.runnable else { return }
+        let target = LatencyTarget(id: server.id, config: run.config, kind: run.kind)
+        await model.latency.beforeTesting(KillSwitch.hosts(in: run.config, kind: run.kind))
         let noise = Prefs.dialer.noise
         let options = Prefs.latencyOptions
         let testers = Dictionary(uniqueKeysWithValues: FragmentTuner.candidates.map { fragment in

@@ -150,7 +150,7 @@ final class AppModel {
             return profiles.filter { $0.config != nil }
         }
         connection.viaServers = { targets in
-            Dictionary(uniqueKeysWithValues: targets.map { t in (t, viaProfiles(t).compactMap { p in p.config.map { ViaServer(config: $0, kind: p.kind) } }) })
+            Dictionary(uniqueKeysWithValues: targets.map { t in (t, viaProfiles(t).compactMap { p in p.runnable.map { ViaServer(config: $0.config, kind: $0.kind) } }) })
         }
         connection.viaServerNames = { target in viaProfiles(target).map(\.name) }
         let latencyStore = LatencyStore(modelContainer: container)
@@ -717,6 +717,35 @@ final class AppModel {
 
     /// Pasted configs are changed in place. A subscription's server would be replaced by the
     /// next update, so the editor saves a copy of it instead.
+    /// Spec 8.4, Proxy chain. `hop` nil connects directly; for a server in a chained subscription
+    /// that is stored as the server itself, so its subscription's choice no longer applies.
+    func setChain(_ ids: [UUID], hop: UUID?) {
+        var chains = Prefs.serverChains
+        for id in ids {
+            let groupHop = profile(id: id)?.group.flatMap { chains[$0.id] }
+            chains[id] = hop ?? (groupHop != nil ? id : nil)
+        }
+        Prefs.serverChains = chains
+        chainsChanged()
+    }
+
+    func setChain(group: ServerGroup, hop: UUID?) {
+        var chains = Prefs.serverChains
+        chains[group.id] = hop
+        Prefs.serverChains = chains
+        chainsChanged()
+    }
+
+    /// The running connection picks up a new chain of its server or of a Via server.
+    private func chainsChanged() {
+        if let id = connection.activeServer?.id, let profile = profile(id: id), let server = ActiveServer(profile), server != connection.activeServer {
+            connection.setActive(server)
+            connection.reconnectIfRunning()
+        } else if Prefs.rules.contains(where: { if case .via = $0.action { true } else { false } }) {
+            connection.reconnectIfRunning()
+        }
+    }
+
     func editServer(_ id: UUID) {
         guard let profile = profile(id: id) else { return }
         serverEditor = ServerEditorRequest(target: profile.group?.isManual == true ? .edit(id) : .copy(id))
@@ -832,7 +861,7 @@ final class AppModel {
     func measureDelays(groupID: UUID?) async -> [(id: UUID, ms: Int)] {
         let profiles = (try? context.fetch(FetchDescriptor<Profile>())) ?? []
         let targets = profiles.filter { !$0.isStale && (groupID == nil || $0.group?.id == groupID) }
-            .compactMap { p in p.config.map { LatencyTarget(id: p.id, config: $0, kind: p.kind) } }
+            .compactMap { p in p.runnable.map { LatencyTarget(id: p.id, config: $0.config, kind: $0.kind) } }
         await latency.beforeTesting(targets.flatMap { KillSwitch.hosts(in: $0.config, kind: $0.kind) })
         let collector = AutomaticLatencyResults()
         await latency.tester(options: Prefs.latencyOptions).run(targets) { await collector.append($0) }

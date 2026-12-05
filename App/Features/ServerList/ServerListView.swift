@@ -634,6 +634,10 @@ private struct ServerTable: View {
                 Button("Find Clean IP…") { model.cleanIPScan = CleanIPRequest(id: only.id) }
             }
         }
+        if !selected.isEmpty, selected.allSatisfy({ $0.kind == .outbound }) {
+            let hops = Set(selected.map(\.chainHopID))
+            ChainMenu(current: hops.first ?? nil, mixed: hops.count > 1, excluded: ids) { model.setChain(Array(ids), hop: $0) }
+        }
         if !selected.isEmpty {
             Button(ids.count == 1 ? "Create Proxy Server…" : "Create Proxy Servers (\(ids.count))…") {
                 model.proxyServersRequest = ProxyServersRequest(profileIDs: rows.map(\.id).filter(ids.contains))

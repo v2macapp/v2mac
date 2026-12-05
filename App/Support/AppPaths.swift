@@ -142,7 +142,7 @@ enum Prefs {
 
     /// Settings no reset touches: the user's rules (edited in the Rule Editor, not on a tab), the
     /// TUN switch (in the connection bar) and each region pack's update interval.
-    static let keptOnReset = Set(["rules", "ruleProfilesV2", "customRuleList", "ruleProfiles", "activeRuleProfile", "blockQUIC", "tunEnabled", "packUpdateIntervals"] + legacyRuleKeys)
+    static let keptOnReset = Set(["rules", "ruleProfilesV2", "customRuleList", "ruleProfiles", "activeRuleProfile", "blockQUIC", "tunEnabled", "packUpdateIntervals", "serverChains"] + legacyRuleKeys)
 
     private static var defaultValues: [String: Any] {
         [
@@ -286,6 +286,17 @@ enum Prefs {
 
     @MainActor static func setProxyPassword(_ password: String) throws {
         try SecretStore.shared.set(password, for: .proxyPassword)
+    }
+
+    /// Spec 8.4, Proxy chain: server or subscription ID → the server it connects through. A server
+    /// mapped to itself connects directly even when its subscription has a chain. Not in backups,
+    /// whose servers get new IDs.
+    static var serverChains: [UUID: UUID] {
+        get {
+            let raw = defaults.dictionary(forKey: "serverChains") as? [String: String] ?? [:]
+            return Dictionary(uniqueKeysWithValues: raw.compactMap { k, v in UUID(uuidString: k).flatMap { key in UUID(uuidString: v).map { (key, $0) } } })
+        }
+        set { defaults.set(Dictionary(uniqueKeysWithValues: newValue.map { ($0.key.uuidString, $0.value.uuidString) }), forKey: "serverChains") }
     }
 
     /// The upstream proxy's password, in the selected secret store (spec 8.4).

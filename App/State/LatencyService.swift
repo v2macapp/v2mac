@@ -57,8 +57,8 @@ final class LatencyService {
         let wanted = Set(ids)
         let all = (try? container.mainContext.fetch(FetchDescriptor<Profile>())) ?? []
         return all.compactMap { p in
-            guard wanted.contains(p.id), let config = p.config else { return nil }
-            return Snapshot(id: p.id, kind: p.kind, config: config, protocolName: p.protocolName,
+            guard wanted.contains(p.id), let run = p.runnable else { return nil }
+            return Snapshot(id: p.id, kind: run.kind, config: run.config, protocolName: p.protocolName,
                             transport: p.transport, address: p.address, port: p.port)
         }
     }
