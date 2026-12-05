@@ -1,7 +1,7 @@
 # Pinned Xray-core release. Update version and sha256 together.
-VERSION=v26.10.21
+VERSION=v26.11.9
 ASSET=Xray-macos-arm64-v8a.zip
-SHA256=926cc55fda2a8757dabe4f22dc98772f218ace025f101bd0b68aee232e59d5dc
+SHA256=233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26
 # Core versions the app also runs (an in-app core update, spec 11.1). Raise MIN when the app starts relying
 # on a newer core; outside the range the bundled core is used.
 MIN=26.10.21
@@ -9,4 +9,4 @@ MAX_EXCLUSIVE=27.0.0
 
 # Intel build of the same pinned release (verified against its .dgst).
 ASSET_X86_64=Xray-macos-64.zip
-SHA256_X86_64=8e5169b429e76ce5f550c8294db465bc259f30c158ba900aa40802b76ad2f66e
+SHA256_X86_64=488963e676e06f5e48547f9dd38116aaca8de4234959b4272ae8f284e658dfd0

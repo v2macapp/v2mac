@@ -2,7 +2,7 @@
 
 Status: agreed design, ready for implementation
 Date: 2026-10-09
-Target: macOS 14+, Apple Silicon and Intel, Swift 6 / SwiftUI, Xray-core v26.10.21
+Target: macOS 14+, Apple Silicon and Intel, Swift 6 / SwiftUI, Xray-core v26.11.9
 
 v2mac is a small, native macOS menu bar app that acts as a shell around
 [Xray-core](https://github.com/XTLS/Xray-core). It imports subscription links,
