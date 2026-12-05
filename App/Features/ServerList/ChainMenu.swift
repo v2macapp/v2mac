@@ -17,6 +17,10 @@ struct ChainMenu: View {
     var body: some View {
         Menu("Connect Through") {
             item(String(localized: "Directly"), selected: !mixed && current == nil) { onPick(nil) }
+            if !mixed, let current, !groups.contains(where: { $0.profiles.contains { $0.id == current && $0.kind == .outbound } }) {
+                // Traffic is stopped (spec 8.4) until another choice is made.
+                item(String(localized: "A server that was removed (traffic stopped)"), selected: true) {}.disabled(true)
+            }
             Divider()
             ForEach(groups) { group in
                 let hops = group.profiles.filter { $0.kind == .outbound && !$0.isStale && !excluded.contains($0.id) }

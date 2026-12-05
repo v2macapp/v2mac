@@ -6,6 +6,8 @@ import Foundation
 public enum ProxyChain {
     public static let serverTag = "proxy"
     public static let hopTag = "chain-hop"
+    /// Stands in for a hop that no longer exists, so the server is never reached directly.
+    public static let missingHop: JSONValue = ["protocol": "blackhole"]
 
     /// `server` dialling through `hop`: `Client → hop → server → site`.
     public static func config(server: JSONValue, hop: JSONValue) -> JSONValue {

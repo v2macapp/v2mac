@@ -99,13 +99,14 @@ extension Profile {
     }
 
     /// The config and kind to run or test: a share-link server with a chain becomes a full config
-    /// that dials through the hop. A hop that is gone or is a full config is ignored.
+    /// that dials through the hop. A hop that is gone fails closed: the user chose not to reach this
+    /// server directly, so its traffic stops instead.
     @MainActor var runnable: (config: JSONValue, kind: ProfileKind)? {
         guard let config else { return nil }
-        guard kind == .outbound, let hopID = chainHopID,
-              let hop = try? modelContext?.fetch(FetchDescriptor<Profile>(predicate: #Predicate { $0.id == hopID })).first,
-              hop.kind == .outbound, let hopConfig = hop.config else { return (config, kind) }
-        return (ProxyChain.config(server: config, hop: hopConfig), .custom)
+        guard kind == .outbound, let hopID = chainHopID else { return (config, kind) }
+        let hop = try? modelContext?.fetch(FetchDescriptor<Profile>(predicate: #Predicate { $0.id == hopID })).first
+        let hopConfig = hop?.kind == .outbound ? hop?.config : nil
+        return (ProxyChain.config(server: config, hop: hopConfig ?? ProxyChain.missingHop), .custom)
     }
 
     /// `protocol · transport · security`, leaving out the uninteresting defaults.

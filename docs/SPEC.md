@@ -673,7 +673,8 @@ stored as the server mapped to itself. `Profile.runnable` turns a chained server
 (`ProxyChain.config`): the server as `proxy`, dialing through `chain-hop` (`sockopt.dialerProxy`).
 The connection, Via servers, proxy servers, delay and speed tests and Find Settings all run that
 config, so the kill switch, fragment and the upstream proxy (which the hop dials through) apply as
-for any full config. A hop that is gone or is a full config is ignored. Changing the chain of the
+for any full config. A hop that is gone (or is now a full config) fails closed: the server dials through a
+`blackhole` hop, so nothing reaches it directly and the exit check reports no answer. Changing the chain of the
 active server or of any server while Via rules exist reconnects.
 
 **Outgoing network.** A picker, not a switch: Automatic (the default) or one of the networks

@@ -29,6 +29,12 @@ import Testing
         #expect(via[0]["streamSettings"]?["sockopt"]?["dialerProxy"] == "via-hop-0-0-chain-hop")
     }
 
+    @Test func aMissingHopStopsTraffic() throws {
+        let c = ProxyChain.config(server: try server(), hop: ProxyChain.missingHop)
+        #expect(c["outbounds"]?[1]?["protocol"] == "blackhole")
+        #expect(c["outbounds"]?[0]?["streamSettings"]?["sockopt"]?["dialerProxy"] == "chain-hop")
+    }
+
     @Test func passesXrayTest() throws {
         guard TestSupport.coreAvailable else { return }
         let chained = ProxyChain.config(server: try server(), hop: try hop())
