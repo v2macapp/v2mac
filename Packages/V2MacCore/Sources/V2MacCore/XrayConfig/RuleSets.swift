@@ -60,14 +60,19 @@ public enum RuleSets {
     /// A list's entries that cannot stop the core or take over all traffic: domains, keywords and
     /// addresses only. Geo and `ext:` tags the Mac may not have and regular expressions (which the
     /// core refuses when malformed) are left out, and so are wide ranges: IPv4 shorter than /8,
-    /// IPv6 shorter than /16, and IPv6 written from `::`, which includes the IPv4-mapped space.
+    /// IPv6 shorter than /16, and IPv6 whose first 80 bits are zero (IPv4-mapped and -compatible).
     static func safeEntries(_ text: String) -> String {
         let m = RuleMatchers(parsing: text)
         let domains = m.domains.filter { d in ["domain:", "full:", "keyword:"].contains { d.hasPrefix($0) } }
         let ips = m.ips.filter { ip in
             guard RuleMatchers.isIP(ip) else { return false }
             let v6 = ip.contains(":")
-            if v6, ip.hasPrefix("::") { return false }
+            if v6 {
+                var addr = in6_addr()
+                guard inet_pton(AF_INET6, String(ip.split(separator: "/")[0]), &addr) == 1 else { return false }
+                let leading = withUnsafeBytes(of: &addr) { Array($0.prefix(10)) }
+                if leading.allSatisfy({ $0 == 0 }) { return false }
+            }
             return ip.split(separator: "/").dropFirst().first.flatMap { Int($0) }.map { $0 >= (v6 ? 16 : 8) } ?? true
         }
         return (domains + ips).joined(separator: "\n")

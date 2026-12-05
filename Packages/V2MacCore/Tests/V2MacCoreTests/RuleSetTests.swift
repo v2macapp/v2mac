@@ -24,7 +24,7 @@ import Testing
     }
 
     @Test func listsCannotBreakTheCoreOrTakeEverything() {
-        let list = "DOMAIN-SUFFIX,ok.example\ngeosite:nonexistent\next:missing.dat:tag\nregexp:([\nGEOIP,zz\n0.0.0.0/0\n::/0\n::ffff:0:0/96\n::ffff:0.0.0.0/96\n2000::/3\n2001:db8::/32\n10.0.0.0/8\n1.2.3.4"
+        let list = "DOMAIN-SUFFIX,ok.example\ngeosite:nonexistent\next:missing.dat:tag\nregexp:([\nGEOIP,zz\n0.0.0.0/0\n::/0\n::ffff:0:0/96\n::ffff:0.0.0.0/96\n0:0:0:0:0:ffff:0:0/96\n0000::ffff:0:0/96\n2000::/3\n2001:db8::/32\n10.0.0.0/8\n1.2.3.4"
         let rule = Rule(name: "L", action: .direct, items: [.host(Self.url)])
         let json = RuleSets.expanding([rule], lists: [Self.url: list])[0].xrayRules(apps: [], siteTags: [], target: (key: "outboundTag", tag: "direct"))
         #expect(json[0]["domain"] == ["domain:ok.example"])
