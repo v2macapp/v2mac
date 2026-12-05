@@ -293,6 +293,17 @@ enum GeoFixture {
         #expect(c["observatory"]?["subjectSelector"] == ["via-g", "via-s"])
     }
 
+    @Test func groupBalancingPicksTheStrategy() throws {
+        var custom = Self.custom()
+        custom.rules[0].action = .via(.init(target: .group(Self.group), name: "Work", balance: .roundRobin))
+        let c = try ConfigBuilder.build(outbound: Self.trojan.config, options: RunOptions(metricsPort: 1), routing: .global, custom: custom)
+        // Both balancers of the group follow the first rule that sends to it.
+        #expect(c["routing"]?["balancers"]?.arrayValue?.map { $0["strategy"]?["type"]?.stringValue } == ["roundRobin", "roundRobin"])
+        // Rules saved before balancing existed still decode, as Fastest.
+        let old = try JSONDecoder().decode(Rule.Via.self, from: Data(#"{"target":{"group":{"_0":"\#(UUID().uuidString)"}},"name":"W","fallsBack":false}"#.utf8))
+        #expect(old.balance == nil)
+    }
+
     @Test func fullConfigsBringTheirChainOnly() throws {
         let c = try build(.global)
         let outbounds = c["outbounds"]!.arrayValue!

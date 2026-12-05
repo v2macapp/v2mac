@@ -753,7 +753,12 @@ to `ruleProfilesV2`. Backups carry both keys.
 
 **Via** (`Via.swift`). Each Via target gets its own outbounds: a server's
 outbound (with its own dialer chain), or one per live member of a group plus an
-Xray balancer `via-g<n>` with `leastPing` and an observatory probing every 30 s.
+Xray balancer `via-g<n>` and an observatory probing every 30 s. A group rule's
+"Use" picks the balancer's strategy (`Rule.Via.balance`, optional so older rules
+decode): Fastest server (`leastPing`, the default), A random server (`random`) or
+Each server in turn (`roundRobin`); the last two also skip servers the observatory
+finds down. Rules sending to one group share its balancer, so the first one's
+choice applies.
 Every balancer has a `fallbackTag`, because without one Xray sends an all-dead
 balancer's traffic to the first outbound. "If its servers fail, use the current
 server" sets it to `proxy`; off (the default) it is `block`, so the traffic

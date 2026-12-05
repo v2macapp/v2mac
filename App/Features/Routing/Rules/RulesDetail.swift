@@ -69,6 +69,16 @@ private struct RuleEditor: View {
                         edit { var v = via; v.fallsBack = on; $0.action = .via(v) }
                     })
                     .help("Off: this rule's traffic fails until a server answers, and never leaves another way.")
+                    if case .group = via.target {
+                        Picker("Use", selection: Binding { via.balance ?? .fastest } set: { value in
+                            edit { var v = via; v.balance = value == .fastest ? nil : value; $0.action = .via(v) }
+                        }) {
+                            Text("Fastest server").tag(Rule.Via.Balance.fastest)
+                            Text("A random server").tag(Rule.Via.Balance.random)
+                            Text("Each server in turn").tag(Rule.Via.Balance.roundRobin)
+                        }
+                        .help("How the group's traffic is spread over its servers. Servers that stop answering are skipped.")
+                    }
                     if let health = model.connection.viaStatus[via.target] {
                         LabeledContent("Servers answering", value: "\(health.alive) of \(health.total)")
                             .foregroundStyle(health.allFailing ? .orange : .secondary)
@@ -144,8 +154,8 @@ private struct RuleEditor: View {
 
     private func setVia(_ target: Rule.Via.Target, _ name: String) {
         edit { rule in
-            let fallsBack = if case .via(let old) = rule.action { old.fallsBack } else { false }
-            rule.action = .via(.init(target: target, name: name, fallsBack: fallsBack))
+            let old: Rule.Via? = if case .via(let old) = rule.action { old } else { nil }
+            rule.action = .via(.init(target: target, name: name, fallsBack: old?.fallsBack ?? false, balance: old?.balance))
         }
     }
 }

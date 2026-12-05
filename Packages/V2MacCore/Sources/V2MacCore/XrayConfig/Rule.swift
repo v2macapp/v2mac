@@ -17,11 +17,27 @@ public struct Rule: Codable, Sendable, Hashable, Identifiable {
         public var name: String
         /// When the target fails, use the connected server instead of failing closed.
         public var fallsBack = false
+        /// How a group spreads traffic over its servers (spec 8.6); nil is Fastest. Optional so
+        /// rules saved before it decode.
+        public var balance: Balance?
 
-        public init(target: Target, name: String, fallsBack: Bool = false) {
+        /// Xray balancer strategies. Random and Round robin skip servers the observatory finds down.
+        public enum Balance: String, Codable, Sendable, CaseIterable {
+            case fastest, random, roundRobin
+            public var strategy: String {
+                switch self {
+                case .fastest: "leastPing"
+                case .random: "random"
+                case .roundRobin: "roundRobin"
+                }
+            }
+        }
+
+        public init(target: Target, name: String, fallsBack: Bool = false, balance: Balance? = nil) {
             self.target = target
             self.name = name
             self.fallsBack = fallsBack
+            self.balance = balance
         }
     }
 

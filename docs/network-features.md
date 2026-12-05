@@ -29,7 +29,7 @@ Source of the list: the Shadowrocket manual (github.com/LOWERTOP/Shadowrocket), 
 - [x] N1 DNS and privacy: Block STUN, reject private answers, direct and fallback DNS, DNS through the server, client subnet, hosts, DNS log.
 - [x] N2 Upstream proxy.
 - [x] N3 Proxy chain.
-- [ ] N4 Group balancing.
+- [x] N4 Group balancing.
 - [ ] N5 Remote rule sets.
 - [ ] N6 Scenes.
 - [ ] N7 Subscription DNS.

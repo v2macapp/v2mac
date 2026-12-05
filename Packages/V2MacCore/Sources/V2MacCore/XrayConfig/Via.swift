@@ -52,10 +52,13 @@ extension ConfigBuilder {
         guard plan != .direct else { return out }
         var targets: [Rule.Via.Target] = []
         var fallsBack = Set<Rule.Via.Target>()
+        // Two rules sending to one group share its balancer: the first rule's choice is used.
+        var balance: [Rule.Via.Target: Rule.Via.Balance] = [:]
         for rule in custom.rules where rule.enabled {
             guard case .via(let via) = rule.action, let servers = custom.viaServers[via.target], !servers.isEmpty else { continue }
             if !targets.contains(via.target) { targets.append(via.target) }
             if via.fallsBack { fallsBack.insert(via.target) }
+            if balance[via.target] == nil { balance[via.target] = via.balance ?? .fastest }
         }
         for (n, target) in targets.enumerated() {
             let isGroup = if case .group = target { true } else { false }
@@ -65,7 +68,7 @@ extension ConfigBuilder {
                 out.members[target, default: []].append("\(base)-m\(i)")
             }
             func balancer(_ tag: String, fallback: String) -> JSONValue {
-                ["tag": .string(tag), "selector": [.string(base + "-m")], "strategy": ["type": "leastPing"], "fallbackTag": .string(fallback)]
+                ["tag": .string(tag), "selector": [.string(base + "-m")], "strategy": ["type": .string((balance[target] ?? .fastest).strategy)], "fallbackTag": .string(fallback)]
             }
             if isGroup { out.balancers.append(balancer(base, fallback: block)) }
             if fallsBack.contains(target) { out.balancers.append(balancer(base + "-fb", fallback: proxy)) }
