@@ -351,6 +351,15 @@ different display names share a fingerprint.
 
 - `GET` with `User-Agent: v2mac/<version>` (configurable), 15 s timeout,
   redirects followed, 10 MB body cap, any 2xx accepted.
+- **Subscription DNS (off by default).** Settings → Servers → "DNS over HTTPS"
+  (`subscriptionDNS`, an `https://` DoH URL, with presets; empty uses the system's
+  DNS). `OwnDNS.apply` sets Network's default privacy context
+  (`requireEncryptedNameResolution(true, fallbackResolver: .https(url))`) at launch
+  and on every change, which covers every `URLSession` in the app: subscriptions,
+  update checks, region packs and rule sets resolve through it, so a poisoned or
+  watched local resolver neither sees nor changes them. The resolver's own name is
+  looked up once with the system's DNS. Requests through the proxy are resolved by
+  the server anyway; the core is a separate process with its own DNS settings.
 - **Device ID (opt-in, off by default).** With "Send device ID (HWID)" on, every
   subscription request also carries `x-hwid: <id>`, `x-device-os: macOS`,
   `x-ver-os: <major.minor.patch>` and `x-device-model: <hw.model>`, for providers that
@@ -2217,6 +2226,7 @@ is in one list or the other).
 | | Default interval when the provider sends none | 12 h |
 | | User-Agent | `v2mac/<version>` |
 | | Send device ID (HWID) | off |
+| | DNS over HTTPS for V2Mac's own requests (section 6.1) | System DNS |
 | Latency | Test URL | `https://www.wikipedia.org` |
 | | Timeout | 8 s |
 | | Concurrency | 32 |

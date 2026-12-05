@@ -992,6 +992,82 @@
         }
       }
     },
+    "DNS over HTTPS" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS عبر HTTPS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS über HTTPS"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS روی HTTPS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS sur HTTPS"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS over HTTPS"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS sobre HTTPS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS через HTTPS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS üzerinden DNS"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS پر DNS"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS qua HTTPS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS over HTTPS"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS over HTTPS"
+          }
+        }
+      }
+    },
     "Direct servers" : {
       "localizations" : {
         "ar" : {
@@ -1825,6 +1901,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "啟用"
+          }
+        }
+      }
+    },
+    "Enter an https:// address, such as %@. Until then the system's DNS is used." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل عنوان https://‎ مثل %@. حتى ذلك الحين يُستخدم DNS النظام."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine https://-Adresse ein, etwa %@. Bis dahin wird das System-DNS verwendet."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک نشانی https://‎ وارد کنید، مثلاً %@. تا آن موقع از DNS سیستم استفاده می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez une adresse https://, par exemple %@. D'ici là, le DNS du système est utilisé."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ကဲ့သို့ https:// လိပ်စာတစ်ခု ထည့်ပါ။ ထိုအချိန်အထိ စနစ် DNS ကို သုံးသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite um endereço https://, como %@. Até lá, o DNS do sistema é usado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите адрес https://, например %@. До тех пор используется системный DNS."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gibi bir https:// adresi girin. O zamana kadar sistem DNS'i kullanılır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کوئی https://‎ پتہ درج کریں، جیسے %@۔ تب تک سسٹم DNS استعمال ہوگا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập một địa chỉ https://, ví dụ %@. Cho đến lúc đó DNS hệ thống được dùng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入 https:// 地址，例如 %@。在此之前使用系统 DNS。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入 https:// 位址，例如 %@。在此之前使用系統 DNS。"
           }
         }
       }
@@ -2893,6 +3045,82 @@
         }
       }
     },
+    "Presets" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعدادات جاهزة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlagen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیش‌تنظیم‌ها"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préréglages"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ကြိုတင်သတ်မှတ်ချက်များ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predefinições"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готовые"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazır ayarlar"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پری سیٹس"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mẫu có sẵn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预设"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設組"
+          }
+        }
+      }
+    },
     "Privacy" : {
       "localizations" : {
         "ar" : {
@@ -3653,6 +3881,82 @@
         }
       }
     },
+    "System DNS" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS النظام"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System-DNS"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS سیستم"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS du système"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "စနစ် DNS"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS do sistema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системный DNS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem DNS'i"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سسٹم DNS"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS hệ thống"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统 DNS"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統 DNS"
+          }
+        }
+      }
+    },
     "The Secure Sandbox (beta) is up to date." : {
       "localizations" : {
         "ar" : {
@@ -3725,6 +4029,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Secure Sandbox（測試版）已是最新版本。"
+          }
+        }
+      }
+    },
+    "The default interval is used when the provider doesn't send one. DNS over HTTPS resolves the addresses of subscriptions, updates, region packs and rule sets privately, so the local network cannot see or change them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُستخدم الفاصل الافتراضي عندما لا يرسل المزود فاصلًا. يحلّ DNS عبر HTTPS عناوين الاشتراكات والتحديثات وحزم المناطق ومجموعات القواعد بشكل خاص، فلا تستطيع الشبكة المحلية رؤيتها أو تغييرها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Standardintervall gilt, wenn der Anbieter keins sendet. DNS über HTTPS löst die Adressen von Abos, Updates, Regionspaketen und Regelsätzen privat auf, sodass das lokale Netzwerk sie weder sehen noch ändern kann."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی ارائه‌دهنده بازه‌ای نفرستد، بازهٔ پیش‌فرض به کار می‌رود. DNS روی HTTPS نشانی اشتراک‌ها، به‌روزرسانی‌ها، بسته‌های منطقه و مجموعه‌قانون‌ها را به‌صورت خصوصی resolve می‌کند تا شبکهٔ محلی نتواند آن‌ها را ببیند یا تغییر دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'intervalle par défaut sert quand le fournisseur n'en envoie pas. Le DNS sur HTTPS résout en privé les adresses des abonnements, mises à jour, packs régionaux et jeux de règles, pour que le réseau local ne puisse ni les voir ni les modifier."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပံ့ပိုးသူက မပို့သည့်အခါ မူလ interval ကို သုံးသည်။ DNS over HTTPS သည် subscription၊ update၊ region pack နှင့် rule set လိပ်စာများကို သီးသန့် ရှာဖွေပေးသဖြင့် local ကွန်ရက်က မမြင်နိုင်၊ မပြောင်းနိုင်ပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O intervalo padrão é usado quando o provedor não envia um. O DNS sobre HTTPS resolve os endereços de assinaturas, atualizações, pacotes regionais e conjuntos de regras de forma privada, para que a rede local não possa vê-los nem alterá-los."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Интервал по умолчанию используется, если провайдер его не сообщает. DNS через HTTPS приватно разрешает адреса подписок, обновлений, региональных пакетов и наборов правил, так что локальная сеть не может их увидеть или подменить."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı bir aralık göndermezse varsayılan aralık kullanılır. HTTPS üzerinden DNS; aboneliklerin, güncellemelerin, bölge paketlerinin ve kural kümelerinin adreslerini gizlice çözer, böylece yerel ağ bunları göremez veya değiştiremez."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جب فراہم کنندہ وقفہ نہ بھیجے تو طے شدہ وقفہ استعمال ہوتا ہے۔ HTTPS پر DNS سبسکرپشنز، اپ ڈیٹس، ریجن پیکس اور رول سیٹس کے پتے نجی طور پر حل کرتا ہے، تاکہ مقامی نیٹ ورک انہیں دیکھ یا بدل نہ سکے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoảng thời gian mặc định được dùng khi nhà cung cấp không gửi. DNS qua HTTPS phân giải riêng tư địa chỉ của gói đăng ký, bản cập nhật, gói vùng và bộ quy tắc, để mạng cục bộ không thể thấy hay thay đổi chúng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供商未发送间隔时使用默认间隔。DNS over HTTPS 以私密方式解析订阅、更新、地区包和规则集的地址，本地网络无法查看或篡改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供者未傳送間隔時使用預設間隔。DNS over HTTPS 以私密方式解析訂閱、更新、地區套件和規則集的位址，本地網路無法查看或竄改。"
           }
         }
       }
@@ -79619,82 +79999,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Kern läuft, aber eine Testanfrage über den Server blieb unbeantwortet."
-          }
-        }
-      }
-    },
-    "The default interval is used when the provider doesn't send one." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وقتی ارائه‌دهنده بازه‌ای نفرستد، بازه پیش‌فرض استفاده می‌شود."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Интервал по умолчанию используется, если провайдер не прислал свой."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供商未发送更新间隔时使用默认间隔。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يُستخدم الفاصل الافتراضي عندما لا يرسل المزود فاصلًا."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng khoảng thời gian mặc định khi nhà cung cấp không gửi giá trị này."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提供商未發送更新間隔時使用預設間隔。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ဝန်ဆောင်မှုပေးသူက အချိန်ခြား မပေးလျှင် မူလအချိန်ခြားကို သုံးသည်။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sağlayıcı aralık göndermediğinde varsayılan aralık kullanılır."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’intervalle par défaut est utilisé si le fournisseur n’en indique aucun."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فراہم کنندہ وقفہ نہ بھیجے تو طے شدہ وقفہ استعمال ہوتا ہے۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O intervalo predefinido é usado quando o fornecedor não envia um."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Standardintervall wird verwendet, wenn der Anbieter keines übermittelt."
           }
         }
       }

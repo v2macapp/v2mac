@@ -134,7 +134,7 @@ enum Prefs {
              "upstreamEnabled", "upstreamKind", "upstreamHost", "upstreamPort", "upstreamUsername"]
         case .warp: ["warpExit"]
         case .servers:
-            ["autoUpdateSubscriptions", "subscriptionUpdateViaProxy", "defaultIntervalHours", "userAgent", "sendDeviceID",
+            ["autoUpdateSubscriptions", "subscriptionUpdateViaProxy", "defaultIntervalHours", "userAgent", "sendDeviceID", "subscriptionDNS",
              "latencyURL", "latencyTimeout", "latencyConcurrency", "speedTestURL"]
         case .sandbox: ["sandboxRAMCapMB"]
         case .notifications: NotificationKind.allCases.map(\.key)
@@ -172,6 +172,7 @@ enum Prefs {
             "subscriptionUpdateViaProxy": false,
             "defaultIntervalHours": 12,
             "sendDeviceID": false,
+            "subscriptionDNS": "",
             "latencyURL": "https://www.wikipedia.org",
             "latencyTimeout": 8.0,
             "latencyConcurrency": 32,
@@ -290,6 +291,9 @@ enum Prefs {
     @MainActor static func setProxyPassword(_ password: String) throws {
         try SecretStore.shared.set(password, for: .proxyPassword)
     }
+
+    /// Spec 6.1: the DoH server for V2Mac's own requests; empty uses the system's DNS.
+    static var subscriptionDNS: String { defaults.string(forKey: "subscriptionDNS") ?? "" }
 
     /// Spec 8.6, Scenes: the routing mode per Wi-Fi network.
     static var scenes: Scenes {

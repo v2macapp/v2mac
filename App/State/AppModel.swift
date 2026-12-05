@@ -104,6 +104,7 @@ final class AppModel {
         // Spec 11.3: an update the last session staged but could not swap in. Nothing has started yet.
         if UpdateService.swapStagedOnLaunch() { exit(0) }
         AppPaths.prepare()
+        OwnDNS.apply()
         #if DEBUG
         let demo = UserDefaults.standard.bool(forKey: "debugDemoData")
         let configuration = demo ? ModelConfiguration(isStoredInMemoryOnly: true) : ModelConfiguration(url: AppPaths.storeURL)

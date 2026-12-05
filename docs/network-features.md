@@ -4,7 +4,7 @@
 Xray already does, so rules, Via, TUN, the kill switch and live switching keep working.
 Source of the list: the Shadowrocket manual (github.com/LOWERTOP/Shadowrocket), compared with spec 8 and 13.
 
-**Status (2026-12-05):** in progress, app only, nothing pushed.
+**Status (2026-12-05):** done, app only, nothing pushed.
 
 ## Decisions
 | Feature | Decision |
@@ -32,7 +32,7 @@ Source of the list: the Shadowrocket manual (github.com/LOWERTOP/Shadowrocket), 
 - [x] N4 Group balancing.
 - [x] N5 Remote rule sets.
 - [x] N6 Scenes.
-- [ ] N7 Subscription DNS.
+- [x] N7 Subscription DNS.
 
 Each task: package code and tests, app settings and UI, strings in every app language, spec, wiki, one commit.
 

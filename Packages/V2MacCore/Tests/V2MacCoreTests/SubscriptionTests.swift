@@ -307,3 +307,13 @@ struct SubscriptionProxyRouteTests {
         await runner.stop()
     }
 }
+
+@Suite struct SubscriptionDNSTests {
+    @Test func acceptsHTTPSOnly() {
+        #expect(SubscriptionDNS.url(" https://dns.example/dns-query ")?.host == "dns.example")
+        #expect(SubscriptionDNS.url("") == nil)
+        #expect(SubscriptionDNS.url("http://dns.example/dns-query") == nil)
+        #expect(SubscriptionDNS.url("1.1.1.1") == nil)
+        #expect(SubscriptionDNS.presets.allSatisfy { SubscriptionDNS.url($0) != nil })
+    }
+}
