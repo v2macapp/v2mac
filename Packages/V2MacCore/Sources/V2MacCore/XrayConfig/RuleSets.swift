@@ -51,9 +51,22 @@ public enum RuleSets {
             var rule = rule
             rule.items = rule.items.map { item in
                 guard case .host(let text) = item, isURL(text) else { return item }
-                return .host(lists[text] ?? "")
+                return .host(lists[text].map(safeEntries) ?? "")
             }
             return rule
         }
+    }
+
+    /// A list's entries that cannot stop the core or take over all traffic: domains, keywords and
+    /// addresses only. Geo and `ext:` tags the Mac may not have and regular expressions (which the
+    /// core refuses when malformed) are left out, and so are ranges with a prefix shorter than /8.
+    static func safeEntries(_ text: String) -> String {
+        let m = RuleMatchers(parsing: text)
+        let domains = m.domains.filter { d in ["domain:", "full:", "keyword:"].contains { d.hasPrefix($0) } }
+        let ips = m.ips.filter { ip in
+            guard RuleMatchers.isIP(ip) else { return false }
+            return ip.split(separator: "/").dropFirst().first.flatMap { Int($0) }.map { $0 >= 8 } ?? true
+        }
+        return (domains + ips).joined(separator: "\n")
     }
 }

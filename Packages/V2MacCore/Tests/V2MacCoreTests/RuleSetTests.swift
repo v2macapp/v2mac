@@ -23,6 +23,14 @@ import Testing
         #expect(json[1]["ip"] == ["10.9.0.0/16"])
     }
 
+    @Test func listsCannotBreakTheCoreOrTakeEverything() {
+        let list = "DOMAIN-SUFFIX,ok.example\ngeosite:nonexistent\next:missing.dat:tag\nregexp:([\nGEOIP,zz\n0.0.0.0/0\n::/0\n10.0.0.0/8\n1.2.3.4"
+        let rule = Rule(name: "L", action: .direct, items: [.host(Self.url)])
+        let json = RuleSets.expanding([rule], lists: [Self.url: list])[0].xrayRules(apps: [], siteTags: [], target: (key: "outboundTag", tag: "direct"))
+        #expect(json[0]["domain"] == ["domain:ok.example"])
+        #expect(json[1]["ip"] == ["10.0.0.0/8", "1.2.3.4"])
+    }
+
     @Test func aListNeverFetchedMatchesNothing() {
         let rule = Rule(name: "Ads", action: .block, items: [.host(Self.url)], only: .init(ports: "443"))
         let expanded = RuleSets.expanding([rule], lists: [:])[0]
