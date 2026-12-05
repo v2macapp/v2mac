@@ -15,6 +15,8 @@ enum AppPaths {
 
     static var assetsDirectory: URL { dataDirectory.appendingPathComponent("assets", isDirectory: true) }
     static var runDirectory: URL { dataDirectory.appendingPathComponent("run", isDirectory: true) }
+    /// Downloaded rule set lists (spec 8.6), one file per URL.
+    static var ruleSetsDirectory: URL { dataDirectory.appendingPathComponent("rulesets", isDirectory: true) }
     static var coreDirectory: URL { dataDirectory.appendingPathComponent("core", isDirectory: true) }
     static var storeURL: URL { dataDirectory.appendingPathComponent("default.store") }
     /// A checked app update waiting for the next quit (spec 11.3).

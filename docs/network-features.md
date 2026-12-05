@@ -21,7 +21,7 @@ Source of the list: the Shadowrocket manual (github.com/LOWERTOP/Shadowrocket), 
 | Upstream proxy | `upstreamProxy*` (off): SOCKS5 or HTTP host and port, optional user and password (secret store). Every server outbound dials through it (`dialerProxy`); it dials through the fragment dialer when that is on. Kill switch allows its host. |
 | Proxy chain | A share-link server or a whole subscription can "Connect through" another share-link server (`serverChains`, ID → hop ID in settings; the server's own setting wins). The hop is an outbound the server dials through; it survives subscription updates. Used for the connection, Via and tests. Full configs neither chain nor serve as hops. |
 | Group balancing | `Rule.Via.balance` (nil = Fastest): Fastest (`leastPing`), Random (`random`), Round robin (`roundRobin`) for Via groups. Optional, so old rules decode. |
-| Remote rule sets | A rule's host item that is an `https://` URL is a list: downloaded (10 MB cap) to `rulesets/`, read with `RuleMatchers` (Clash, Surge `RULE-SET`/`DOMAIN-SET`, plain, hosts, Adblock), refreshed when older than a day, and expanded in place at connect time. An older V2Mac sees a host it cannot read and skips it, so downgrades keep the rest. |
+| Remote rule sets | A rule's host item that is an `https://` URL is a list: downloaded (10 MB cap) to `rulesets/`, read with `RuleMatchers` (Clash, Surge `RULE-SET`/`DOMAIN-SET`, plain, hosts, Adblock), refreshed at connect when older than a day, and expanded in place. An older V2Mac sees a host it cannot read and skips it, so downgrades keep the rest. |
 | Scenes | `scenes` (empty): Wi-Fi name → routing mode, plus a mode for other networks (or "Keep"). Applied at connect and on every network change. Reading the Wi-Fi name needs Location permission, asked when the first scene is added. |
 | Subscription DNS | `subscriptionDNS` (empty = system): a DoH URL. V2Mac's own direct requests (subscriptions, update checks, region packs, rule sets) then resolve through it (`NWParameters.PrivacyContext.default`). Through the proxy, names are resolved by the server anyway. |
 
@@ -30,7 +30,7 @@ Source of the list: the Shadowrocket manual (github.com/LOWERTOP/Shadowrocket), 
 - [x] N2 Upstream proxy.
 - [x] N3 Proxy chain.
 - [x] N4 Group balancing.
-- [ ] N5 Remote rule sets.
+- [x] N5 Remote rule sets.
 - [ ] N6 Scenes.
 - [ ] N7 Subscription DNS.
 

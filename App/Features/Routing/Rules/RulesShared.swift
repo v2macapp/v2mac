@@ -175,7 +175,7 @@ extension Rule.Item.Kind {
         case .domain, .exact, .keyword, .regex: .domains
         case .ip: .ips
         case .country: .countries
-        case .service: .services
+        case .service, .ruleSet: .services
         case .invalid: .invalid
         }
     }
@@ -190,6 +190,7 @@ extension Rule.Item.Kind {
         case .ip: "IP address or range"
         case .country: "Country"
         case .service: "Service list"
+        case .ruleSet: "Rule set (downloaded list)"
         case .invalid: "Not understood"
         }
     }
@@ -204,6 +205,7 @@ extension Rule.Item.Kind {
         case .ip: "number"
         case .country: "flag"
         case .service: "square.stack.3d.up"
+        case .ruleSet: "link"
         case .invalid: "questionmark.circle"
         }
     }

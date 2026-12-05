@@ -163,6 +163,7 @@ final class AppModel {
                                  strict: Prefs.killSwitch || connection.killSwitch.isBlocking)
         }
         regionPacks.downloadRoutes = routes
+        connection.ruleSetRoutes = routes
         regionPacks.onChangeInUse = { connection.reconnectIfRunning() }
         updates.downloadRoutes = routes
         sandbox.downloadRoutes = routes

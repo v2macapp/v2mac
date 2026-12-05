@@ -767,6 +767,17 @@ back). The kill switch allows the Via servers' addresses. `StatsClient` reads
 the observatory; when a target's members all fail the rule shows a warning and
 the menu bar panel says so.
 
+**Rule sets** (`RuleSets.swift`). A host item that is an `https://` URL is a
+list kept on the web: Clash rule providers, Surge `RULE-SET` and `DOMAIN-SET`
+files, plain lists, hosts files and Adblock lists, anything below that
+`RuleMatchers` reads. It shows as a "Rule set" item. At every connect each list
+an enabled rule uses is read from `rulesets/`, and fetched again first when the
+copy is more than a day old (through the core when it runs, 10 MB at most, 15 s);
+a failed fetch keeps the last copy. The list then takes the item's place before
+the rule is compiled. A list never fetched matches nothing, and the rule does not
+widen. Rules Doctor and the tester do not look inside lists. An older V2Mac reads
+the URL as an item it does not understand and skips it.
+
 Hosts are one entry per line (commas, spaces and `;` also separate entries;
 `#`, `//` and `!` start a comment). `RuleMatchers` turns them into Xray
 `domain` and `ip` entries:
@@ -2271,6 +2282,7 @@ and can be retried. These legacy credentials are never reused to authorize the h
 ├─ assets/
 │  ├─ geoip.dat, geosite.dat     symlinks to the bundle, or updated copies
 │  └─ region-<id>-geoip.dat, region-<id>-geosite.dat
+├─ rulesets/<sha256 of URL>.txt  downloaded rule set lists (section 8.6)
 ├─ run/
 │  ├─ config.json                0600, exists only while running
 │  ├─ xray.pid

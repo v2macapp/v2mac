@@ -107,6 +107,8 @@ final class ConnectionController {
     @ObservationIgnored private var viaMembers: [Rule.Via.Target: [String]] = [:]
     /// The servers of Via targets (spec 8.6), from the app's data.
     var viaServers: @MainActor (Set<Rule.Via.Target>) -> [Rule.Via.Target: [ViaServer]] = { _ in [:] }
+    /// How rule set lists are fetched (spec 8.6): through the running core when there is one.
+    var ruleSetRoutes: () -> [FetchRoute] = { [.direct] }
     var viaServerNames: @MainActor (Rule.Via.Target) -> [String] = { _ in [] }
     let systemProxy: SystemProxyController
     private let runner: CoreRunner
@@ -223,6 +225,12 @@ final class ConnectionController {
     /// country items, and each Via target's servers.
     private func currentRules() async -> CustomRules {
         var custom = Prefs.customRules
+        let urls = RuleSets.urls(in: custom.rules)
+        if !urls.isEmpty {
+            let downloader = FileDownloader(routes: ruleSetRoutes(), timeout: 15, maxBytes: RuleSets.maxBytes)
+            let lists = await RuleSets.load(urls, directory: AppPaths.ruleSetsDirectory, downloader: downloader)
+            custom.rules = RuleSets.expanding(custom.rules, lists: lists)
+        }
         if custom.needsApps { custom.installedApps = await InstalledApps.all() }
         if custom.rules.contains(where: { !$0.countryItems.isEmpty }) {
             let file = AppPaths.assetsDirectory.appendingPathComponent("geosite.dat")

@@ -3,7 +3,7 @@ import Foundation
 extension Rule.Item {
     /// What a token shows itself as in the Rules window.
     public enum Kind: String, Sendable, CaseIterable {
-        case app, domain, exact, keyword, regex, ip, country, service, invalid
+        case app, domain, exact, keyword, regex, ip, country, service, ruleSet, invalid
     }
 
     public var kind: Kind {
@@ -18,6 +18,7 @@ extension Rule.Item {
             if lower.hasPrefix("regexp:") { return .regex }
             if lower.hasPrefix("geosite:") || lower.hasPrefix("geoip:") || lower.hasPrefix("ext:") { return .service }
             if RuleMatchers.isIP(text) { return .ip }
+            if RuleSets.isURL(text) { return .ruleSet }
             return .invalid
         }
     }
@@ -50,6 +51,7 @@ extension Rule.Item {
         case .regex: return (try? Regex(t)) == nil ? nil : .host("regexp:" + t)
         case .ip: return RuleMatchers.isIP(t) ? .host(t) : nil
         case .service: return GeoLists.key(t) == nil ? nil : .host(t.lowercased())
+        case .ruleSet: return RuleSets.isURL(t) ? .host(t) : nil
         case .invalid: return nil
         }
     }
@@ -57,8 +59,11 @@ extension Rule.Item {
     /// Typed or pasted text as items, in every form `RuleMatchers` reads (one or many lines, Clash
     /// lines, hosts files, ranges); `skipped` names what could not be read.
     public static func parse(_ text: String) -> (items: [Rule.Item], skipped: [String]) {
-        let m = RuleMatchers(parsing: text)
-        return ((m.domains + m.ips).map(Rule.Item.host), m.invalid)
+        // List URLs are items of their own; the rest is read as entries.
+        let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }
+        let urls = lines.filter(RuleSets.isURL)
+        let m = RuleMatchers(parsing: lines.filter { !RuleSets.isURL($0) }.joined(separator: "\n"))
+        return (urls.map(Rule.Item.host) + (m.domains + m.ips).map(Rule.Item.host), m.invalid)
     }
 }
 

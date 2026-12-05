@@ -163,7 +163,7 @@ struct SmartField: View {
             let section: Suggestion.Section = switch item.kind {
             case .app: .apps
             case .country: .countries
-            case .service: .services
+            case .service, .ruleSet: .services
             default: .sites
             }
             out.append(Suggestion(section: section, item: item, title: item.text, detail: String(localized: "Add as \(String(localized: item.kind.titleResource))")))
@@ -264,6 +264,7 @@ extension Rule.Item.Kind {
         case .ip: "IP address or range"
         case .country: "Country"
         case .service: "Service list"
+        case .ruleSet: "Rule set (downloaded list)"
         case .invalid: "Not understood"
         }
     }
