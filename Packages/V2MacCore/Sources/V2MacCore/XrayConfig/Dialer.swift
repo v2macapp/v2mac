@@ -65,17 +65,50 @@ public struct NoiseSettings: Sendable, Hashable {
     }
 }
 
-/// How servers are dialled; both parts are off unless the user turns them on.
+/// A SOCKS5 or HTTP proxy every server connection goes through first (spec 8.4, Upstream proxy).
+public struct UpstreamProxy: Sendable, Hashable {
+    public enum Kind: String, Sendable, CaseIterable, Identifiable {
+        case socks, http
+        public var id: String { rawValue }
+        public var title: String { self == .socks ? "SOCKS5" : "HTTP" }
+    }
+
+    public var kind: Kind
+    public var host: String
+    public var port: Int
+    public var username: String?
+    public var password: String?
+
+    /// Nil when the host is empty or the port is not 1–65535. Credentials are sent only when both are set.
+    public init?(kind: Kind, host: String, port: Int, username: String = "", password: String = "") {
+        let host = host.trimmingCharacters(in: .whitespaces)
+        guard !host.isEmpty, !host.contains(where: \.isWhitespace), (1...65535).contains(port) else { return nil }
+        self.kind = kind
+        self.host = host.hasPrefix("[") && host.hasSuffix("]") ? String(host.dropFirst().dropLast()) : host
+        self.port = port
+        let hasBoth = !username.isEmpty && !password.isEmpty
+        self.username = hasBoth ? username : nil
+        self.password = hasBoth ? password : nil
+    }
+}
+
+/// How servers are dialled; every part is off unless the user turns it on.
 public struct DialerSettings: Sendable, Hashable {
     public var fragment: FragmentSettings?
     public var noise: NoiseSettings?
+    public var upstream: UpstreamProxy?
 
-    public init(fragment: FragmentSettings? = nil, noise: NoiseSettings? = nil) {
+    public init(fragment: FragmentSettings? = nil, noise: NoiseSettings? = nil, upstream: UpstreamProxy? = nil) {
         self.fragment = fragment
         self.noise = noise
+        self.upstream = upstream
     }
 
-    public var isEmpty: Bool { fragment == nil && noise == nil }
+    public var isEmpty: Bool { fragment == nil && noise == nil && upstream == nil }
+    /// Fragment or noise: what the `freedom` dialer carries.
+    var shapesPackets: Bool { fragment != nil || noise != nil }
+    /// Addresses the core connects to on the servers' behalf, for the kill switch (spec 9.8).
+    public var hosts: [String] { upstream.map { [$0.host] } ?? [] }
 }
 
 public enum DNSQueryStrategy: String, Sendable, CaseIterable, Identifiable {
@@ -174,6 +207,7 @@ public struct DNSHosts: Sendable, Hashable {
 
 extension ConfigBuilder {
     public static let dialerTag = "v2mac-dialer"
+    public static let upstreamTag = "v2mac-upstream"
     public static let apiTag = "api"
     /// The server's tag when WARP is the exit; `proxy` is then the WARP outbound.
     public static let warpUpstreamTag = "warp-upstream"
@@ -182,33 +216,49 @@ extension ConfigBuilder {
     /// the rest never leave this Mac or are the dialer's own kind.
     private static let dialedProtocols: Set<String> = ["vless", "vmess", "trojan", "shadowsocks", "socks", "http", "hysteria", "masque"]
 
-    /// The `freedom` outbound that carries the fragment and noise settings, or nil when both are off.
-    static func dialerOutbound(_ settings: DialerSettings) -> JSONValue? {
-        guard !settings.isEmpty else { return nil }
-        var body: JSONValue = [:]
-        if let fragment = settings.fragment {
-            body = body.setting("fragment", to: [
-                "packets": .string(fragment.packets.rawValue),
-                "length": .string(fragment.length),
-                "interval": .string(fragment.interval),
-            ])
+    /// The outbounds servers dial through: the `freedom` one that carries fragment and noise, and the
+    /// upstream proxy, which dials through the first when both are on. Empty when everything is off.
+    static func dialerOutbounds(_ settings: DialerSettings) -> [JSONValue] {
+        var out: [JSONValue] = []
+        if settings.shapesPackets {
+            var body: JSONValue = [:]
+            if let fragment = settings.fragment {
+                body = body.setting("fragment", to: [
+                    "packets": .string(fragment.packets.rawValue),
+                    "length": .string(fragment.length),
+                    "interval": .string(fragment.interval),
+                ])
+            }
+            if let noise = settings.noise {
+                body = body.setting("noises", to: [["type": "rand", "packet": .string(noise.packet), "delay": .string(noise.delay)]])
+            }
+            out.append(["tag": .string(dialerTag), "protocol": "freedom", "settings": body])
         }
-        if let noise = settings.noise {
-            body = body.setting("noises", to: [["type": "rand", "packet": .string(noise.packet), "delay": .string(noise.delay)]])
+        if let upstream = settings.upstream {
+            var body: JSONValue = ["address": .string(upstream.host), "port": .number(Double(upstream.port))]
+            if let user = upstream.username, let pass = upstream.password {
+                body = body.setting("user", to: .string(user)).setting("pass", to: .string(pass))
+            }
+            var o: JSONValue = ["tag": .string(upstreamTag), "protocol": .string(upstream.kind.rawValue), "settings": body]
+            if settings.shapesPackets { o = o.setting("streamSettings", to: ["sockopt": ["dialerProxy": .string(dialerTag)]]) }
+            out.append(o)
         }
-        return ["tag": .string(dialerTag), "protocol": "freedom", "settings": body]
+        return out
     }
 
-    /// Makes a proxy outbound connect through the dialer outbound. Left alone: outbounds that
-    /// already chain through another one, servers on this Mac, and protocols that do not dial.
+    /// Makes a proxy outbound connect through the upstream proxy, or else the fragment dialer. Left alone:
+    /// outbounds that already chain through another one, servers on this Mac, protocols that do not
+    /// dial, and the dialers themselves.
     static func dialing(_ outbound: JSONValue, through settings: DialerSettings) -> JSONValue {
         guard !settings.isEmpty, dialedProtocols.contains(outbound["protocol"]?.stringValue ?? "") else { return outbound }
+        if [dialerTag, upstreamTag].contains(outbound["tag"]?.stringValue ?? "") { return outbound }
         if let address = serverAddress(of: outbound), isLoopback(address) { return outbound }
         if let tag = outbound["proxySettings"]?["tag"]?.stringValue, !tag.isEmpty { return outbound }
         let stream = outbound["streamSettings"] ?? [:]
         let sockopt = stream["sockopt"] ?? [:]
         if let existing = sockopt["dialerProxy"]?.stringValue, !existing.isEmpty { return outbound }
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("dialerProxy", to: .string(dialerTag))))
+        let target = settings.upstream == nil ? dialerTag : upstreamTag
+        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("dialerProxy", to: .string(target))))
     }
 
     /// A server's outbound as it runs: tagged `proxy`, dialled as the settings say, and bound to
@@ -308,12 +358,13 @@ extension ConfigBuilder {
         }.filter { seen.insert($0).inserted }
     }
 
-    /// `dialing` applied to a full config, adding the dialer outbound when something uses it.
+    /// `dialing` applied to a full config, adding the dialer outbounds when something uses them.
     static func dialingOutbounds(of config: JSONValue, through settings: DialerSettings) -> JSONValue {
-        guard let dialer = dialerOutbound(settings), case .array(let outbounds)? = config["outbounds"],
-              !outbounds.contains(where: { $0["tag"]?.stringValue == dialerTag }) else { return config }
+        let extras = dialerOutbounds(settings)
+        guard !extras.isEmpty, case .array(let outbounds)? = config["outbounds"],
+              !outbounds.contains(where: { [dialerTag, upstreamTag].contains($0["tag"]?.stringValue ?? "") }) else { return config }
         let wired = outbounds.map { dialing($0, through: settings) }
         guard wired != outbounds else { return config }
-        return config.setting("outbounds", to: .array(wired + [dialer]))
+        return config.setting("outbounds", to: .array(wired + extras))
     }
 }

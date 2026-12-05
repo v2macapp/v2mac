@@ -406,7 +406,9 @@ final class AppModel {
                 connection.setSystemProxyEnabled(false)
                 do { try Prefs.setProxyPassword("") } catch { logs.append("[v2mac] Could not clear the proxy password: \(error.localizedDescription)") }
             case .routing: connection.setRoutingMode(.global)
-            case .connection: connection.setKillSwitchEnabled(false); connection.setKillSwitchBlocksLAN(false)
+            case .connection:
+                connection.setKillSwitchEnabled(false); connection.setKillSwitchBlocksLAN(false)
+                do { try Prefs.setUpstreamPassword("") } catch { logs.append("[v2mac] Could not clear the upstream proxy password: \(error.localizedDescription)") }
             default: break
             }
             for key in Prefs.resetKeys(tab) { UserDefaults.standard.removeObject(forKey: key) }

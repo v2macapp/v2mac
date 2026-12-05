@@ -236,3 +236,54 @@ struct LiveSwitchIntegrationTests {
         for case let f? in FragmentTuner.candidates { #expect(RangeText.isValid(f.length) && RangeText.isValid(f.interval)) }
     }
 }
+
+@Suite struct UpstreamProxyTests {
+    func vless() throws -> JSONValue { try ShareLinkParser.parse(Fixtures.vlessWS).config }
+    let upstream = UpstreamProxy(kind: .http, host: "proxy.corp.test", port: 3128, username: "u", password: "p")
+
+    @Test func invalidSettingsGiveNoProxy() {
+        #expect(UpstreamProxy(kind: .socks, host: " ", port: 1080) == nil)
+        #expect(UpstreamProxy(kind: .socks, host: "h", port: 0) == nil)
+        #expect(UpstreamProxy(kind: .socks, host: "h", port: 1080, username: "only")?.username == nil)
+        #expect(UpstreamProxy(kind: .socks, host: "[::1]", port: 1080)?.host == "::1")
+    }
+
+    @Test func serversDialThroughIt() throws {
+        let c = try ConfigBuilder.buildGlobal(outbound: vless(), options: RunOptions(metricsPort: 1, dialer: DialerSettings(upstream: upstream)))
+        let outbounds = c["outbounds"]?.arrayValue ?? []
+        #expect(outbounds[0]["streamSettings"]?["sockopt"]?["dialerProxy"] == "v2mac-upstream")
+        let up = outbounds.first { $0["tag"] == "v2mac-upstream" }
+        #expect(up?["protocol"] == "http" && up?["settings"]?["address"] == "proxy.corp.test" && up?["settings"]?["port"] == 3128)
+        #expect(up?["settings"]?["user"] == "u" && up?["settings"]?["pass"] == "p")
+        #expect(up?["streamSettings"] == nil)
+        #expect(!outbounds.contains { $0["tag"] == "v2mac-dialer" })
+        #expect(DialerSettings(upstream: upstream).hosts == ["proxy.corp.test"])
+    }
+
+    @Test func itCarriesTheFragmentDialer() throws {
+        let dialer = DialerSettings(fragment: FragmentSettings(), upstream: UpstreamProxy(kind: .socks, host: "10.0.0.2", port: 1080))
+        let c = try ConfigBuilder.buildGlobal(outbound: vless(), options: RunOptions(metricsPort: 1, dialer: dialer))
+        let outbounds = c["outbounds"]?.arrayValue ?? []
+        #expect(outbounds[0]["streamSettings"]?["sockopt"]?["dialerProxy"] == "v2mac-upstream")
+        #expect(outbounds.first { $0["tag"] == "v2mac-upstream" }?["streamSettings"]?["sockopt"]?["dialerProxy"] == "v2mac-dialer")
+        #expect(outbounds.contains { $0["tag"] == "v2mac-dialer" })
+        // Full configs and test batches use it the same way.
+        let custom = try ConfigBuilder.buildCustom(config: ["outbounds": [vless()]], options: RunOptions(metricsPort: 1, dialer: dialer))
+        #expect(custom["outbounds"]?[0]?["streamSettings"]?["sockopt"]?["dialerProxy"] == "v2mac-upstream")
+        #expect(custom["outbounds"]?.arrayValue?.count == 3)
+        let batch = LatencyConfig.batch(outbounds: [try vless()], ports: [1], dialer: dialer)
+        #expect(batch["outbounds"]?[0]?["streamSettings"]?["sockopt"]?["dialerProxy"] == "v2mac-upstream")
+    }
+
+    @Test func passesXrayTest() throws {
+        guard TestSupport.coreAvailable else { return }
+        let dialer = DialerSettings(noise: NoiseSettings(), upstream: upstream)
+        let config = try ConfigBuilder.buildGlobal(outbound: vless(), options: RunOptions(metricsPort: try PortUtil.freePort(), dialer: dialer))
+        let dir = try TestSupport.makeTempDirectory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = dir.appendingPathComponent("config.json")
+        try config.data().write(to: file)
+        let out = TestSupport.run(TestSupport.xray.path, ["run", "-test", "-c", file.path])
+        #expect(out.contains("Configuration OK"), Comment(rawValue: out))
+    }
+}

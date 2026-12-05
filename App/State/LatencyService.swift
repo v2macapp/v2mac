@@ -105,7 +105,7 @@ final class LatencyService {
     }
 
     private static func hosts(of targets: [LatencyTarget]) -> [String] {
-        targets.flatMap { KillSwitch.hosts(in: $0.config, kind: $0.kind) }
+        targets.flatMap { KillSwitch.hosts(in: $0.config, kind: $0.kind) } + Prefs.dialer.hosts
     }
 
     /// Also used by one-off probes (fragment tuner, clean IP scan), with their own dialer.

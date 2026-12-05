@@ -35,6 +35,13 @@ struct ConnectionSettings: View {
     @AppStorage("dnsClientSubnet") private var dnsClientSubnet = ""
     @AppStorage("dnsHosts") private var dnsHosts = ""
     @AppStorage("blockSTUN") private var blockSTUN = false
+    @AppStorage("upstreamEnabled") private var upstreamEnabled = false
+    @AppStorage("upstreamKind") private var upstreamKind = UpstreamProxy.Kind.socks.rawValue
+    @AppStorage("upstreamHost") private var upstreamHost = ""
+    @AppStorage("upstreamPort") private var upstreamPort = 1080
+    @AppStorage("upstreamUsername") private var upstreamUsername = ""
+    @State private var upstreamPassword = ""
+    @State private var upstreamPasswordError: String?
     @AppStorage("outboundInterface") private var outboundInterface = ""
     @State private var networks: [OutgoingNetwork] = []
     @State private var automaticName: String?
@@ -45,7 +52,8 @@ struct ConnectionSettings: View {
     private var coreSettings: [String] {
         ["\(allowInsecure)", "\(fragmentEnabled)", fragmentPackets, fragmentLength, fragmentInterval,
          "\(noiseEnabled)", noisePacket, noiseDelay, "\(dnsEnabled)", dnsServers, dnsQueryStrategy,
-         "\(dnsRejectPrivate)", "\(dnsThroughProxy)", dnsDirectServers, dnsFallbackServers, dnsClientSubnet, dnsHosts, "\(blockSTUN)"]
+         "\(dnsRejectPrivate)", "\(dnsThroughProxy)", dnsDirectServers, dnsFallbackServers, dnsClientSubnet, dnsHosts, "\(blockSTUN)",
+         "\(upstreamEnabled)", upstreamKind, upstreamHost, "\(upstreamPort)", upstreamUsername]
     }
 
     var body: some View {
@@ -170,6 +178,35 @@ struct ConnectionSettings: View {
                 note("Fragment splits the start of each connection to the server; noise sends random packets ahead of UDP-based servers. They help on some networks and break connections on others, so turn them off if servers stop answering.")
             }
             Section {
+                Toggle("Connect through an upstream proxy", isOn: $upstreamEnabled)
+                    .flashTarget("upstreamProxy")
+                if upstreamEnabled {
+                    Picker("Type", selection: $upstreamKind) {
+                        ForEach(UpstreamProxy.Kind.allCases) { Text(verbatim: $0.title).tag($0.rawValue) }
+                    }
+                    TextField("Address", text: $upstreamHost, prompt: Text(verbatim: "127.0.0.1"))
+                    TextField("Port", value: $upstreamPort, format: .number.grouping(.never))
+                    TextField("Username", text: $upstreamUsername, prompt: Text("Optional"))
+                    SecureField("Password", text: $upstreamPassword, prompt: Text("Optional"))
+                        .onChange(of: upstreamPassword) {
+                            do {
+                                try Prefs.setUpstreamPassword(upstreamPassword)
+                                upstreamPasswordError = nil
+                                restartSoon()
+                            } catch { upstreamPasswordError = error.localizedDescription }
+                        }
+                    if let upstreamPasswordError { Text(upstreamPasswordError).font(.caption).foregroundStyle(.red) }
+                    if Prefs.dialer.upstream == nil {
+                        Text("Enter the proxy's address. Until then servers are reached without it.")
+                            .font(.caption).foregroundStyle(.red)
+                    }
+                }
+            } header: {
+                Text("Upstream proxy")
+            } footer: {
+                note("Every connection to a server first goes through this proxy, for example a work network's proxy or another app's local one. Direct traffic does not use it. Tests use it too.")
+            }
+            Section {
                 Toggle("Use custom DNS", isOn: $dnsEnabled)
                 if dnsEnabled {
                     TextField("Servers", text: $dnsServers, axis: .vertical)
@@ -203,7 +240,7 @@ struct ConnectionSettings: View {
             } footer: {
                 note("Stops websites from learning this Mac's real address through WebRTC. It covers everything in TUN mode and UDP from apps using the proxy port. Video calls that rely on STUN may fail while it is on.")
             }
-            ResetSettingsSection(tab: .connection)
+            ResetSettingsSection(tab: .connection) { upstreamPassword = Prefs.upstreamPassword }
         }
         .formStyle(.grouped)
         .animation(.default, value: fragmentEnabled)
@@ -216,6 +253,9 @@ struct ConnectionSettings: View {
         .animation(.default, value: noiseEnabled)
         .animation(.default, value: dnsEnabled)
         .animation(.default, value: dnsHosts.isEmpty)
+        .animation(.default, value: upstreamEnabled)
+        .onAppear { upstreamPassword = Prefs.upstreamPassword }
+        .onChange(of: SecretStore.shared.usesKeychain) { upstreamPassword = Prefs.upstreamPassword }
         .onChange(of: coreSettings) { restartSoon() }
         .sheet(isPresented: $isTuning) { FragmentTunerSheet() }
         #if DEBUG

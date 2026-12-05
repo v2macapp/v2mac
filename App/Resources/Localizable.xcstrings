@@ -536,6 +536,82 @@
         }
       }
     },
+    "Connect through an upstream proxy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال عبر وكيل أمامي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über einen vorgelagerten Proxy verbinden"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال از طریق پراکسی بالادستی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter via un proxy amont"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အထက်ပိုင်း proxy မှတစ်ဆင့် ချိတ်ဆက်ရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar por um proxy anterior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключаться через вышестоящий прокси"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir üst proxy üzerinden bağlan"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپ اسٹریم پراکسی کے ذریعے جڑیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối qua proxy phía trước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过前置代理连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透過前置代理連線"
+          }
+        }
+      }
+    },
     "Direct servers" : {
       "localizations" : {
         "ar" : {
@@ -1221,6 +1297,158 @@
         }
       }
     },
+    "Enter the proxy's address. Until then servers are reached without it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل عنوان الوكيل. حتى ذلك الحين يتم الوصول إلى الخوادم بدونه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geben Sie die Adresse des Proxys ein. Bis dahin werden Server ohne ihn erreicht."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آدرس پراکسی را وارد کنید. تا آن زمان سرورها بدون آن در دسترس قرار می‌گیرند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez l’adresse du proxy. En attendant, les serveurs sont joints sans lui."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "proxy ၏ လိပ်စာကို ထည့်ပါ။ ထိုအချိန်အထိ ဆာဗာများကို ၎င်းမပါဘဲ ဆက်သွယ်မည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite o endereço do proxy. Até lá, os servidores são acessados sem ele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите адрес прокси. До тех пор серверы доступны без него."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'nin adresini girin. O zamana kadar sunuculara onsuz ulaşılır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی کا پتہ درج کریں۔ تب تک سرورز تک اس کے بغیر رسائی ہوگی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập địa chỉ của proxy. Trước đó, máy chủ được kết nối mà không qua nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入代理地址。在此之前，连接服务器不经过它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入代理位址。在此之前，連線伺服器不經過它。"
+          }
+        }
+      }
+    },
+    "Every connection to a server first goes through this proxy, for example a work network's proxy or another app's local one. Direct traffic does not use it. Tests use it too." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل اتصال بخادم يمر أولًا عبر هذا الوكيل، مثل وكيل شبكة العمل أو الوكيل المحلي لتطبيق آخر. لا تستخدمه الحركة المباشرة. تستخدمه الاختبارات أيضًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Verbindung zu einem Server geht zuerst über diesen Proxy, etwa den Proxy eines Firmennetzes oder den lokalen einer anderen App. Direkter Verkehr nutzt ihn nicht. Tests nutzen ihn auch."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هر اتصال به سرور ابتدا از این پراکسی می‌گذرد، مثلاً پراکسی شبکهٔ محل کار یا پراکسی محلی برنامه‌ای دیگر. ترافیک مستقیم از آن استفاده نمی‌کند. تست‌ها هم از آن استفاده می‌کنند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque connexion à un serveur passe d’abord par ce proxy, par exemple celui d’un réseau d’entreprise ou le proxy local d’une autre app. Le trafic direct ne l’utilise pas. Les tests l’utilisent aussi."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဆာဗာသို့ ချိတ်ဆက်မှုတိုင်းသည် ဤ proxy ကို ဦးစွာဖြတ်သွားသည်၊ ဥပမာ အလုပ်ကွန်ရက်၏ proxy သို့မဟုတ် အခြား app ၏ local proxy။ တိုက်ရိုက်ဆက်သွယ်မှုများ မသုံးပါ။ စမ်းသပ်မှုများလည်း သုံးသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda conexão com um servidor passa primeiro por este proxy, por exemplo o de uma rede de trabalho ou o proxy local de outro app. O tráfego direto não o usa. Os testes também o usam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждое подключение к серверу сначала идёт через этот прокси, например прокси рабочей сети или локальный прокси другого приложения. Прямой трафик его не использует. Тесты тоже идут через него."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sunucuya her bağlantı önce bu proxy'den geçer; örneğin bir iş ağının proxy'si ya da başka bir uygulamanın yerel proxy'si. Doğrudan trafik onu kullanmaz. Testler de onu kullanır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرور سے ہر کنکشن پہلے اس پراکسی سے گزرتا ہے، مثلاً دفتری نیٹ ورک کی پراکسی یا کسی اور ایپ کی مقامی پراکسی۔ براہِ راست ٹریفک اسے استعمال نہیں کرتی۔ ٹیسٹ بھی اسے استعمال کرتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi kết nối tới máy chủ đều đi qua proxy này trước, ví dụ proxy của mạng công ty hoặc proxy cục bộ của ứng dụng khác. Lưu lượng trực tiếp không dùng nó. Các bài kiểm tra cũng dùng nó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个到服务器的连接都会先经过此代理，例如公司网络的代理或其他应用的本地代理。直连流量不使用它。测试也会使用它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個到伺服器的連線都會先經過此代理，例如公司網路的代理或其他 App 的本機代理。直連流量不使用它。測試也會使用它。"
+          }
+        }
+      }
+    },
     "Fallback servers" : {
       "localizations" : {
         "ar" : {
@@ -1673,6 +1901,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus: Drucker, Dateifreigaben und andere Geräte in deinem Netzwerk bleiben erreichbar. Ein: Nur der Netzwerkbeitritt und der Zugriff auf die Nameserver bleiben möglich."
+          }
+        }
+      }
+    },
+    "Optional" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختياري"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختیاری"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facultatif"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မဖြစ်မနေမဟုတ်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необязательно"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İsteğe bağlı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختیاری"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không bắt buộc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選填"
           }
         }
       }
@@ -2664,6 +2968,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Sandbox benötigt eine neuere Version von V2Mac. Aktualisiere V2Mac, um sie zu verwenden."
+          }
+        }
+      }
+    },
+    "Upstream proxy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوكيل الأمامي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorgelagerter Proxy"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی بالادستی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy amont"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အထက်ပိုင်း proxy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy anterior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вышестоящий прокси"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst proxy"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپ اسٹریم پراکسی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy phía trước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前置代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前置代理"
           }
         }
       }

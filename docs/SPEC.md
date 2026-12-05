@@ -654,6 +654,17 @@ switch on, direct DNS servers are refused like every direct connection (9.8).
 **Log DNS queries** (`logDNS`, Settings → General → Diagnostics, off) sets `log.dnsLog`; the Logs window then
 shows each query the core's resolver makes, its answer and how long it took.
 
+**Upstream proxy.** Settings → Connection → "Connect through an upstream proxy" (`upstreamEnabled`,
+off), with type SOCKS5 or HTTP (`upstreamKind`), address, port (default 1080) and an optional username
+and password (`upstreamUsername`; the password in the selected secret store, `upstreamPassword`, sent
+only when both are set). `DialerSettings.upstream` adds an outbound `v2mac-upstream`
+(`{"protocol": "socks" | "http", "settings": {"address", "port", "user", "pass"}}`), and every server
+outbound that `dialing` reaches dials through it (`sockopt.dialerProxy`) instead of the fragment
+dialer; the upstream itself dials through the fragment dialer when fragment or noise is on. Because
+it lives in `DialerSettings`, Via servers, full configs, live switches, delay and speed tests, Find
+Settings and proxy servers use it too. Servers on this Mac and direct traffic do not. The kill switch
+allows its address. An address that is empty or a port outside 1–65535 leaves it off.
+
 **Outgoing network.** A picker, not a switch: Automatic (the default) or one of the networks
 that can carry traffic now (`NetworkInterfaces.outgoing`: up, running, with an address that is not
 link-local; the default one first, the app's own TUN left out). Each is shown as its kind in the
@@ -2181,6 +2192,7 @@ is in one list or the other).
 | | Use custom DNS: servers, addresses (IPv4 and IPv6 / IPv4 only / IPv6 only) | Off; Cloudflare and Google DoH |
 | | Under custom DNS: Ignore private-address answers, Always send queries through the server, Direct servers, Fallback servers, Client subnet (ECS), Hosts (section 8.4) | Off; empty |
 | | Privacy: Block STUN (WebRTC) (section 8.6) | Off |
+| | Upstream proxy: type SOCKS5 / HTTP, address, port, username, password (section 8.4) | Off; SOCKS5, port 1080 |
 | WARP | Register a WARP device; plan, WARP+ data, device ID, license key; WARP+ license key; Send traffic out through WARP; Add WARP to Servers (section 9.10) | Not registered; exit off |
 | Core | Version, Check for Update, Revert to Bundled | — |
 | Advanced | Log level: error / warning / info / debug | warning |
@@ -2197,7 +2209,7 @@ or DNS while connected restarts the core.
 
 `useKeychain` is a device-local preference, false when absent and excluded from backups.
 With it off, startup and secret reads/writes avoid Keychain entirely. `SecretStore`
-encrypts the local proxy password and WARP JSON with CryptoKit
+encrypts the local proxy password, the upstream proxy password and WARP JSON with CryptoKit
 AES-GCM, using a random 256-bit key stored in the same 0700 directory; both files are
 0600. No built-in/shared password is used. This hides plaintext at rest but does not
 protect against software running as the same user, since it can read the key too.
@@ -2266,7 +2278,7 @@ and can be retried. These legacy credentials are never reused to authorize the h
 ├─ xray                          root-owned, signature verified before execution
 └─ requests/                     0700, validated XPC state only
 
-Keychain (login, opt-in only): service = bundle id; accounts proxyPassword and
+Keychain (login, opt-in only): service = bundle id; accounts proxyPassword, upstreamPassword and
 warpAccount. The retired adminPassword item is only deleted on explicit request.
 Debug uses its own bundle id and data directory.
 

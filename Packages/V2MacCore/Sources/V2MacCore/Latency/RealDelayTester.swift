@@ -80,7 +80,7 @@ enum LatencyConfig {
             tagged.append(interface.map { ConfigBuilder.binding(bound, to: $0) } ?? bound)
             rules.append(["type": "field", "inboundTag": [.string("in-\(i)")], "outboundTag": .string("out-\(i)")])
         }
-        if let extra = ConfigBuilder.dialerOutbound(dialer) {
+        for extra in ConfigBuilder.dialerOutbounds(dialer) {
             tagged.append(interface.map { ConfigBuilder.binding(extra, to: $0) } ?? extra)
         }
         return [

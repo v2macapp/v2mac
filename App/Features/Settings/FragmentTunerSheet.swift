@@ -69,7 +69,7 @@ struct FragmentTunerSheet: View {
         let noise = Prefs.dialer.noise
         let options = Prefs.latencyOptions
         let testers = Dictionary(uniqueKeysWithValues: FragmentTuner.candidates.map { fragment in
-            (FragmentTuner.Trial(fragment: fragment, ms: nil).id, model.latency.tester(options: options, dialer: DialerSettings(fragment: fragment, noise: noise)))
+            (FragmentTuner.Trial(fragment: fragment, ms: nil).id, model.latency.tester(options: options, dialer: DialerSettings(fragment: fragment, noise: noise, upstream: Prefs.dialer.upstream)))
         })
         let trials = await FragmentTuner.run(target, tester: { testers[FragmentTuner.Trial(fragment: $0, ms: nil).id]! }) { trial in
             await MainActor.run { results[trial.id] = .some(trial.ms) }

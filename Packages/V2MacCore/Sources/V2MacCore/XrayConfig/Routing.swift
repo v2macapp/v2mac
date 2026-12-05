@@ -131,7 +131,7 @@ extension ConfigBuilder {
         // Direct traffic is resolved by the chosen servers too, not by the system resolver.
         if let dns = options.dns { direct = direct.setting("settings", to: ["domainStrategy": .string(dns.queryStrategy.rawValue)]) }
         // Present whenever the settings are on, so a live switch can dial through it as well.
-        var extras = dialerOutbound(options.dialer).map { [$0] } ?? []
+        var extras = dialerOutbounds(options.dialer)
         if let interface = options.boundInterface {
             direct = binding(direct, to: interface)
             extras = extras.map { binding($0, to: interface) }

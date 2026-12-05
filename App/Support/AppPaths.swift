@@ -128,7 +128,8 @@ enum Prefs {
              "switchSpeedMinutes", "tunFailurePolicy", "killSwitch", "killSwitchBlocksLAN", "allowInsecure", "checkExit", "menuBarCountry",
              "menuBarSpeed", "fragmentEnabled", "fragmentPackets", "fragmentLength", "fragmentInterval", "noiseEnabled",
              "noisePacket", "noiseDelay", "dnsEnabled", "dnsServers", "dnsQueryStrategy", "outboundInterface",
-             "dnsRejectPrivate", "dnsThroughProxy", "dnsDirectServers", "dnsFallbackServers", "dnsClientSubnet", "dnsHosts", "blockSTUN"]
+             "dnsRejectPrivate", "dnsThroughProxy", "dnsDirectServers", "dnsFallbackServers", "dnsClientSubnet", "dnsHosts", "blockSTUN",
+             "upstreamEnabled", "upstreamKind", "upstreamHost", "upstreamPort", "upstreamUsername"]
         case .warp: ["warpExit"]
         case .servers:
             ["autoUpdateSubscriptions", "subscriptionUpdateViaProxy", "defaultIntervalHours", "userAgent", "sendDeviceID",
@@ -201,6 +202,11 @@ enum Prefs {
             "dnsClientSubnet": "",
             "dnsHosts": "",
             "blockSTUN": false,
+            "upstreamEnabled": false,
+            "upstreamKind": UpstreamProxy.Kind.socks.rawValue,
+            "upstreamHost": "",
+            "upstreamPort": 1080,
+            "upstreamUsername": "",
             "logDNS": false,
             "logLevel": XrayLogLevel.warning.rawValue,
             "logConnections": false,
@@ -282,6 +288,15 @@ enum Prefs {
         try SecretStore.shared.set(password, for: .proxyPassword)
     }
 
+    /// The upstream proxy's password, in the selected secret store (spec 8.4).
+    @MainActor static var upstreamPassword: String {
+        (try? SecretStore.shared.string(.upstreamPassword)) ?? ""
+    }
+
+    @MainActor static func setUpstreamPassword(_ password: String) throws {
+        try SecretStore.shared.set(password, for: .upstreamPassword)
+    }
+
     /// Spec 9.9: point the system proxy at the local port while connected.
     static var systemProxy: Bool {
         get { defaults.bool(forKey: "systemProxy") }
@@ -355,8 +370,17 @@ enum Prefs {
     static var allowInsecure: Bool { defaults.bool(forKey: "allowInsecure") }
 
     /// TLS fragment and noise packets, each only while its switch is on.
-    static var dialer: DialerSettings {
+    @MainActor static var dialer: DialerSettings {
         var settings = DialerSettings()
+        if defaults.bool(forKey: "upstreamEnabled") {
+            settings.upstream = UpstreamProxy(
+                kind: UpstreamProxy.Kind(rawValue: defaults.string(forKey: "upstreamKind") ?? "") ?? .socks,
+                host: defaults.string(forKey: "upstreamHost") ?? "",
+                port: defaults.integer(forKey: "upstreamPort"),
+                username: defaults.string(forKey: "upstreamUsername") ?? "",
+                password: upstreamPassword
+            )
+        }
         if defaults.bool(forKey: "fragmentEnabled") {
             settings.fragment = FragmentSettings(
                 packets: FragmentSettings.Packets(rawValue: defaults.string(forKey: "fragmentPackets") ?? "") ?? .tlsHello,

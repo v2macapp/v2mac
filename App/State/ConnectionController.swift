@@ -241,7 +241,7 @@ final class ConnectionController {
         } else if userWantsRunning, let server = activeServer {
             let via = running?.custom.viaHosts ?? []
             let resolvers = KillSwitch.resolvers(on: chosenInterface())
-            Task { _ = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + via, resolvers: resolvers) }
+            Task { _ = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + via + Prefs.dialer.hosts, resolvers: resolvers) }
         }
     }
 
@@ -663,7 +663,7 @@ final class ConnectionController {
         let outboundInterface = chosenInterface()
         // Before anything connects, so nothing leaves around the connection meanwhile (spec 9.8).
         if Prefs.killSwitch {
-            let armed = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + custom.viaHosts,
+            let armed = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + custom.viaHosts + Prefs.dialer.hosts,
                                              resolvers: KillSwitch.resolvers(on: outboundInterface))
             guard commandGeneration == generation, userWantsRunning else { return }
             guard armed else {
