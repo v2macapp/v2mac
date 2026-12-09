@@ -6,7 +6,7 @@ sets for browser extensions (SmartProxy, SwitchyOmega), Telegram, a second brows
 It replaces Proxy Servers (spec 12.13) and fixes issue #6 (an extension's traffic cannot be told
 apart from the system proxy's on the one `mixed-in` port).
 
-**Status (2026-12-10):** built (P0–P6), not released. Open: the live "Done when" checks with real
+**Status (2026-12-10):** released in 1.15.0 (P0–P6). Open: the live "Done when" checks with real
 servers, and a proxy picker in the Rules window's tester (the package's `RuleTester` already takes an
 inbound tag). Migration turned out empty: 12.13 proxies were never saved, so none survive an update.
 
