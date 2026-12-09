@@ -298,14 +298,15 @@ enum Prefs {
         set { defaults.set(ProxyEndpoint.encode(newValue), forKey: "proxyEndpoints") }
     }
 
-    /// Their passwords, by `ProxyEndpoint.passwordKey`, in the selected secret store.
-    @MainActor static var proxyEndpointPasswords: [String: String] {
-        let json = (try? SecretStore.shared.string(.proxyEndpointPasswords)) ?? "{}"
-        return (try? JSONDecoder().decode([String: String].self, from: Data(json.utf8))) ?? [:]
+    /// Their passwords, by `ProxyEndpoint.passwordKey`, in the selected secret store. Throws when
+    /// the store cannot be read, so a proxy never starts without the password it was given.
+    @MainActor static func proxyEndpointPasswords() throws -> [String: String] {
+        guard let json = try SecretStore.shared.string(.proxyEndpointPasswords) else { return [:] }
+        return try JSONDecoder().decode([String: String].self, from: Data(json.utf8))
     }
 
     @MainActor static func setProxyEndpointPassword(_ password: String, for endpoint: ProxyEndpoint) throws {
-        var all = proxyEndpointPasswords
+        var all = try proxyEndpointPasswords()
         all[endpoint.passwordKey] = password.isEmpty ? nil : password
         let json = (try? JSONEncoder().encode(all)).map { String(decoding: $0, as: UTF8.self) }
         try SecretStore.shared.set(all.isEmpty ? nil : json, for: .proxyEndpointPasswords)

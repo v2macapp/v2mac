@@ -82,6 +82,7 @@ final class CLIService {
                 if model.connection.isRunning { model.connection.disconnect() }
                 return response(command: "disconnect", data: "Disconnected")
             }
+            if args.first == "proxy" { return try proxy(Array(args.dropFirst()), model: model) }
             guard args.first == "rules" else { throw CLIError("usage", "Unknown command. Run v2mac --help.", EX_USAGE) }
             await model.ruleCatalog.load()
             return try await rules(Array(args.dropFirst()), stdin: request.stdin, model: model)
@@ -89,6 +90,66 @@ final class CLIService {
             return response(command: command, revision: revision(), error: .init(id: error.id, message: error.message, exitCode: error.code))
         } catch {
             return response(command: command, revision: revision(), error: internalError(error.localizedDescription))
+        }
+    }
+
+    /// `proxy list|add|rm|start|stop` (spec 12.13). LAN access is set in the app, so no password passes through a shell.
+    private func proxy(_ args: [String], model: AppModel) throws -> String {
+        let manager = model.proxies
+        guard let verb = args.first else { throw usage("Use proxy list|add|rm|start|stop.") }
+        func find(_ key: String?) throws -> ProxyEndpoint {
+            guard let key else { throw usage("Name a proxy by its id, name or port.") }
+            let matches = manager.endpoints.filter { $0.id.uuidString.lowercased() == key.lowercased() || $0.name == key || String($0.port) == key }
+            guard matches.count == 1, let endpoint = matches.first else { throw invalid(matches.isEmpty ? "No proxy \(key)." : "More than one proxy matches \(key).") }
+            return endpoint
+        }
+        switch verb {
+        case "list":
+            let lines = manager.endpoints.map { e in
+                [e.id.uuidString, e.name, "\(e.listenAddress):\(e.port)", model.proxyTargetTitle(e), model.ruleProfileTitle(e.ruleProfile),
+                 e.mode.rawValue, manager.state(of: e).title].joined(separator: "\t")
+            }
+            return response(command: "proxy list", data: lines.joined(separator: "\n"))
+        case "add":
+            var endpoint = ProxyEndpoint(name: option("--name", in: args) ?? String(localized: "Proxy \(manager.endpoints.count + 1)"),
+                                         port: option("--port", in: args).flatMap(Int.init) ?? manager.nextFreePort())
+            if let server = option("--server", in: args) {
+                guard let id = UUID(uuidString: server), let profile = model.profile(id: id) else { throw invalid("No server \(server).") }
+                endpoint.target = .server(id)
+                endpoint.targetName = profile.name
+            } else if let group = option("--group", in: args) {
+                guard let id = UUID(uuidString: group), let found = model.group(id: id) else { throw invalid("No group \(group).") }
+                endpoint.target = .group(id)
+                endpoint.targetName = found.displayName
+            }
+            if let profile = option("--profile", in: args) {
+                guard let found = Prefs.ruleProfiles.first(where: { $0.id.uuidString.lowercased() == profile.lowercased() || $0.name == profile }) else {
+                    throw invalid("No rule profile \(profile).")
+                }
+                endpoint.ruleProfile = found.id
+            }
+            if let mode = option("--mode", in: args) {
+                guard let parsed = RoutingMode(rawValue: mode) else { throw usage("--mode is global, bypassRegions, direct or rulesOnly.") }
+                endpoint.mode = parsed
+            }
+            if let route = option("--else", in: args) {
+                guard let parsed = CustomRule.Action(rawValue: route) else { throw usage("--else is proxy, direct or block.") }
+                endpoint.unmatched = parsed
+            }
+            endpoint.enabled = !args.contains("--off")
+            if let problem = manager.portProblem(endpoint.port, for: endpoint) { throw conflict(problem) }
+            manager.save(endpoint, password: nil)
+            return response(command: "proxy add", data: "\(endpoint.id.uuidString)\t\(endpoint.address)")
+        case "rm", "remove", "delete":
+            let endpoint = try find(positionals(Array(args.dropFirst())).first)
+            manager.remove(endpoint.id)
+            return response(command: "proxy rm", data: "Removed \(endpoint.name)")
+        case "start", "stop":
+            let endpoint = try find(positionals(Array(args.dropFirst())).first)
+            manager.setEnabled(endpoint.id, verb == "start")
+            return response(command: "proxy \(verb)", data: "\(verb == "start" ? "Started" : "Stopped") \(endpoint.name)")
+        default:
+            throw usage("Use proxy list|add|rm|start|stop.")
         }
     }
 

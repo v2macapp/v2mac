@@ -57,8 +57,12 @@ struct V2MacCommand: ParsableCommand {
       rules templates list|create
       rules profiles list|create|rename|delete|switch
       rules built-ins show|set
+      proxy list
+      proxy add [--name N] [--port P] [--server ID | --group ID] [--profile ID|NAME]
+                [--mode global|bypassRegions|direct|rulesOnly] [--else proxy|direct|block] [--off]
+      proxy rm|start|stop ID|NAME|PORT
 
-    Every write requires --revision. All mutations accept --dry-run. Use --json for the v1 envelope.
+    Every rules write requires --revision. All mutations accept --dry-run. Use --json for the v1 envelope.
     """
 
     private func send(arguments: [String]) throws -> String {

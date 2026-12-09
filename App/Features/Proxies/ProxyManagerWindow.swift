@@ -139,7 +139,7 @@ struct ProxyEditor: View {
 
     init(endpoint: ProxyEndpoint, isNew: Bool) {
         _endpoint = State(initialValue: endpoint)
-        _password = State(initialValue: Prefs.proxyEndpointPasswords[endpoint.passwordKey] ?? "")
+        _password = State(initialValue: (try? Prefs.proxyEndpointPasswords())?[endpoint.passwordKey] ?? "")
         self.isNew = isNew
         original = endpoint
     }
@@ -245,7 +245,7 @@ struct ProxyEditor: View {
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
                 .disabled(portProblem != nil || halfCredentials || endpoint.name.trimmingCharacters(in: .whitespaces).isEmpty
-                          || (!isNew && endpoint == original && password == (Prefs.proxyEndpointPasswords[endpoint.passwordKey] ?? "")))
+                          || (!isNew && endpoint == original && password == ((try? Prefs.proxyEndpointPasswords())?[endpoint.passwordKey] ?? "")))
             }
         }
         .padding(20)

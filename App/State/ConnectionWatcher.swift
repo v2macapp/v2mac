@@ -83,6 +83,8 @@ final class ConnectionWatcher {
     private(set) var events: [Event] = []
 
     @ObservationIgnored var proxyPort: () -> Int = { Prefs.inbound.port }
+    /// The Proxy Manager's in-core proxies' ports, by inbound tag (spec 12.13).
+    @ObservationIgnored var portProxyPorts: () -> [String: Int] = { [:] }
     @ObservationIgnored var routingMode: RoutingMode?
     @ObservationIgnored var customRules = CustomRules() {
         didSet { compiledRouting = RuleTester.routing(plan: .global, custom: customRules) }
@@ -130,7 +132,8 @@ final class ConnectionWatcher {
     func record(_ seen: SeenConnection) {
         // The core's own lookups (its DNS inbound) are not an app's traffic, nor are the lookups
         // TUN mode hands to the core's resolver.
-        guard isWatching, ConfigBuilder.trafficInboundTags.contains(seen.inbound), seen.outbound != ConfigBuilder.tunDNSTag else { return }
+        let portProxy = customRules.portProxies.first { $0.tag == seen.inbound }
+        guard isWatching, ConfigBuilder.trafficInboundTags.contains(seen.inbound) || portProxy != nil, seen.outbound != ConfigBuilder.tunDNSTag else { return }
         nextID += 1
         var connection = Connection(id: nextID, sourcePort: seen.sourcePort, host: seen.host, port: seen.port,
                                     inbound: seen.inbound, outbound: seen.outbound, start: .now)
@@ -142,7 +145,9 @@ final class ConnectionWatcher {
         connection.isDefaultRoute = seen.isDefaultRoute
         connection.configFallback = hasConfigFallback && (seen.isDefaultRoute || !modeOutbounds.contains(seen.outbound))
         if routingMode != nil {
-            connection.rules = customRules.rules.filter { routingMode != .direct || $0.action == .block }
+            // A port proxy's rules are its profile's, under its own mode.
+            connection.rules = portProxy.map { proxy in proxy.rules.filter { proxy.plan != .direct || $0.action == .block } }
+                ?? customRules.rules.filter { routingMode != .direct || $0.action == .block }
             connection.routing = compiledRouting
         }
         connection.proxySettingRoute = routingMode != nil && ConfigBuilder.portInboundTags.contains(seen.inbound) ? customRules.proxyClientsRoute : nil
@@ -191,6 +196,7 @@ final class ConnectionWatcher {
         let flows = await NetFlow.read()
         let byKey = Dictionary(flows.map { ($0.key, $0) }, uniquingKeysWith: { a, _ in a })
         let proxyPort = proxyPort()
+        let portProxyPorts = portProxyPorts()
         var list = connections
         var claimed = Set(list.filter(\.isOpen).compactMap(\.flowKey))
         for index in list.indices where list[index].isOpen {
@@ -207,7 +213,7 @@ final class ConnectionWatcher {
                     flow = nil
                 }
             } else if let port = row.sourcePort {
-                flow = NetFlow.proxyClient(flows, proxyPort: proxyPort, sourcePort: port)
+                flow = NetFlow.proxyClient(flows, proxyPort: portProxyPorts[row.inbound] ?? proxyPort, sourcePort: port)
             } else {
                 continue
             }

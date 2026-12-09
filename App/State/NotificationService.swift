@@ -9,6 +9,7 @@ enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
     case appUpdate
     case testFinished
     case sandboxReady, sandboxExitDown
+    case proxyFailed
 
     var id: String { rawValue }
     var key: String { "notify_\(rawValue)" }
@@ -27,12 +28,13 @@ enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
         case .testFinished: String(localized: "Delay test finished")
         case .sandboxReady: String(localized: "Sandbox (beta) downloaded")
         case .sandboxExitDown: String(localized: "Sandbox (beta) exit stopped working")
+        case .proxyFailed: String(localized: "A proxy failed")
         }
     }
 
     var defaultOn: Bool {
         switch self {
-        case .connection, .tun, .network, .expiry, .traffic, .appUpdate, .sandboxReady, .sandboxExitDown: true
+        case .connection, .tun, .network, .expiry, .traffic, .appUpdate, .sandboxReady, .sandboxExitDown, .proxyFailed: true
         case .reconnected, .updateFailed, .serversChanged, .testFinished: false
         }
     }
@@ -52,6 +54,7 @@ enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
         case .testFinished: "speedometer"
         case .sandboxReady: "shippingbox"
         case .sandboxExitDown: "shippingbox"
+        case .proxyFailed: "server.rack"
         }
     }
 

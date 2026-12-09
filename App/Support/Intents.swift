@@ -339,3 +339,43 @@ struct AddToRuleIntent: AppIntent {
         return .result(dialog: "Added to \(rule.name).")
     }
 }
+
+/// A Proxy Manager proxy (spec 12.13).
+struct ProxyEntity: AppEntity {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Proxy"
+    static let defaultQuery = ProxyQuery()
+
+    let id: UUID
+    let name: String
+    let port: Int
+
+    var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)", subtitle: "127.0.0.1:\(String(port))") }
+}
+
+struct ProxyQuery: EntityQuery {
+    func entities(for identifiers: [UUID]) async throws -> [ProxyEntity] {
+        try await suggestedEntities().filter { identifiers.contains($0.id) }
+    }
+
+    func suggestedEntities() async throws -> [ProxyEntity] {
+        await MainActor.run { (AppDelegate.model?.proxies.endpoints ?? []).map { ProxyEntity(id: $0.id, name: $0.name, port: $0.port) } }
+    }
+}
+
+struct SetProxyIntent: AppIntent {
+    static let title: LocalizedStringResource = "Turn Proxy On or Off"
+    static let description = IntentDescription("Starts or stops one of the Proxy Manager's proxies.")
+
+    @Parameter(title: "Proxy") var proxy: ProxyEntity
+    @Parameter(title: "On") var on: Bool
+
+    static var parameterSummary: some ParameterSummary { Summary("Turn \(\.$proxy) \(\.$on)") }
+
+    @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard let model = AppDelegate.model, model.proxies.endpoint(id: proxy.id) != nil else {
+            return .result(dialog: "That proxy is no longer in V2Mac.")
+        }
+        model.proxies.setEnabled(proxy.id, on)
+        return .result(dialog: on ? "Started \(proxy.name)." : "Stopped \(proxy.name).")
+    }
+}

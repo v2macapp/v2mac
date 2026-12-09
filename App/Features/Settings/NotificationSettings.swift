@@ -55,6 +55,13 @@ struct NotificationSettings: View {
                 NotificationToggle(kind: .appUpdate)
             }
             Section {
+                NotificationToggle(kind: .proxyFailed)
+            } header: {
+                Text("Proxy Manager")
+            } footer: {
+                note("Sent when a proxy of the Proxy Manager cannot start or stops working.")
+            }
+            Section {
                 NotificationToggle(kind: .testFinished)
             } header: {
                 Text("Tests")

@@ -39,6 +39,8 @@ final class ProxyManager {
     /// Reports a proxy that failed (spec 12.6).
     @ObservationIgnored var onFailure: @MainActor (ProxyEndpoint, String) -> Void = { _, _ in }
     @ObservationIgnored private var reported: Set<UUID> = []
+    /// Proxies that could not start before a core was asked to run them, with the reason.
+    private(set) var startFailures: [UUID: String] = [:]
     @ObservationIgnored private var statsTask: Task<Void, Never>?
     @ObservationIgnored private var lastCounters: [UUID: TrafficSnapshot] = [:]
 
@@ -50,6 +52,7 @@ final class ProxyManager {
 
     func state(of endpoint: ProxyEndpoint) -> State {
         guard endpoint.enabled else { return .off }
+        if let failure = startFailures[endpoint.id] { return .failed(failure) }
         guard endpoint.target.isPinned else { return inCoreState(endpoint) }
         guard let process = processes.processes[endpoint.id] else { return .off }
         switch process.state {
@@ -70,18 +73,36 @@ final class ProxyManager {
         endpoints.first { $0.enabled && $0.target == .server(serverID) }
     }
 
-    /// "Active server" proxies as the main core runs them.
+    /// "Active server" proxies as the main core runs them. One whose inbound cannot be made is left out.
     func portProxies(plan: (RoutingMode) -> RoutingPlan, rules: (UUID?) -> [Rule]) -> [PortProxy] {
-        let passwords = Prefs.proxyEndpointPasswords
-        return endpoints.filter { $0.enabled && !$0.target.isPinned }.map { endpoint in
-            PortProxy(tag: endpoint.tag, inbound: inbound(endpoint, passwords: passwords), plan: plan(endpoint.mode),
-                      rules: rules(endpoint.ruleProfile), unmatchedRoute: endpoint.unmatched)
+        endpoints.filter { $0.enabled && !$0.target.isPinned }.compactMap { endpoint in
+            guard let inbound = checkedInbound(endpoint) else { return nil }
+            return PortProxy(tag: endpoint.tag, inbound: inbound, plan: plan(endpoint.mode),
+                             rules: rules(endpoint.ruleProfile), unmatchedRoute: endpoint.unmatched)
         }
     }
 
-    func inbound(_ endpoint: ProxyEndpoint, passwords: [String: String]? = nil) -> InboundSettings {
-        let password = (passwords ?? Prefs.proxyEndpointPasswords)[endpoint.passwordKey] ?? ""
+    /// The proxy's listening settings. A LAN proxy with a username whose password cannot be read
+    /// must not start: without it the port would be open to the whole network.
+    func inbound(_ endpoint: ProxyEndpoint) throws -> InboundSettings {
+        var password = ""
+        if endpoint.allowLAN, !endpoint.username.isEmpty {
+            password = try Prefs.proxyEndpointPasswords()[endpoint.passwordKey] ?? ""
+            guard !password.isEmpty else { throw CoreError.startFailed(String(localized: "The proxy's password could not be read. Check Secret storage in General settings.")) }
+        }
         return InboundSettings(port: endpoint.port, allowLAN: endpoint.allowLAN, username: endpoint.username, password: password)
+    }
+
+    /// `inbound`, or nil with the reason kept as the proxy's state.
+    private func checkedInbound(_ endpoint: ProxyEndpoint) -> InboundSettings? {
+        do {
+            let inbound = try inbound(endpoint)
+            if startFailures[endpoint.id] != nil { startFailures[endpoint.id] = nil }
+            return inbound
+        } catch {
+            startFailures[endpoint.id] = error.localizedDescription
+            return nil
+        }
     }
 
     // MARK: Ports
@@ -133,10 +154,14 @@ final class ProxyManager {
     /// Adds or replaces `endpoint` and starts, restarts or stops what runs it.
     func save(_ endpoint: ProxyEndpoint, password: String?) {
         let old = self.endpoint(id: endpoint.id)
-        if let password { try? Prefs.setProxyEndpointPassword(password, for: endpoint) }
+        if let password {
+            do { try Prefs.setProxyEndpointPassword(password, for: endpoint) }
+            catch { startFailures[endpoint.id] = error.localizedDescription }
+        }
         if let index = endpoints.firstIndex(where: { $0.id == endpoint.id }) { endpoints[index] = endpoint } else { endpoints.append(endpoint) }
         persist()
         reported.remove(endpoint.id)
+        if !endpoint.enabled || password != nil { startFailures[endpoint.id] = nil }
         apply(old: old, new: endpoint)
     }
 
@@ -150,6 +175,7 @@ final class ProxyManager {
         guard let endpoint = endpoint(id: id) else { return }
         endpoints.removeAll { $0.id == id }
         persist()
+        startFailures[id] = nil
         try? Prefs.setProxyEndpointPassword("", for: endpoint)
         apply(old: endpoint, new: nil)
     }
@@ -184,7 +210,8 @@ final class ProxyManager {
     }
 
     private func startStandalone(_ endpoint: ProxyEndpoint) {
-        processes.start(id: endpoint.id, name: endpoint.name, inbound: inbound(endpoint)) { [weak self] options in
+        guard let inbound = checkedInbound(endpoint) else { processes.stop(endpoint.id); return }
+        processes.start(id: endpoint.id, name: endpoint.name, inbound: inbound) { [weak self] options in
             guard let self else { throw CancellationError() }
             return try await makeStandalone(endpoint, options)
         }

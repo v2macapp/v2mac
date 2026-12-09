@@ -32,6 +32,8 @@ struct ConnectionsView: View {
     @State private var filter = Filter.all
     /// A `CustomRule.Action` raw value or "via".
     @State private var routeFilter: String?
+    /// A Proxy Manager proxy's inbound tag, or "main" for the main port and TUN (spec 12.13).
+    @State private var proxyFilter: String?
     @AppStorage("connectionsGrouping") private var grouping = Grouping.none
     @State private var search = ""
     /// The column and direction, kept across launches: `<column>:<asc|desc>`.
@@ -79,6 +81,14 @@ struct ConnectionsView: View {
                         Text("Via").tag(Optional("via"))
                     }
                     .pickerStyle(.inline)
+                    if !model.proxies.endpoints.isEmpty {
+                        Picker("Filter by proxy", selection: $proxyFilter) {
+                            Text("All").tag(String?.none)
+                            Text("Main connection").tag(Optional("main"))
+                            ForEach(model.proxies.endpoints.filter { !$0.target.isPinned }) { Text(verbatim: $0.name).tag(Optional($0.tag)) }
+                        }
+                        .pickerStyle(.inline)
+                    }
                     Picker("Group by", selection: $grouping) {
                         ForEach(Grouping.allCases) { Text($0.title).tag($0) }
                     }
@@ -174,6 +184,12 @@ struct ConnectionsView: View {
                 if let connection = row.connection { RuleCell(connection: connection) }
             }
             .width(min: 120, ideal: 190)
+            TableColumn("Proxy") { row in
+                if let connection = row.connection {
+                    Text(verbatim: proxyName(connection.inbound)).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            .width(min: 60, ideal: 90)
             TableColumn("Sent", value: \.sent) { row in BytesCell(bytes: row.sent, isKnown: row.hasTrackedTraffic) }
                 .width(min: 60, ideal: 72)
             TableColumn("Received", value: \.received) { row in BytesCell(bytes: row.received, isKnown: row.hasTrackedTraffic) }
@@ -240,7 +256,13 @@ struct ConnectionsView: View {
     }
 
     private func matches(_ row: ConnectionWatcher.Connection) -> Bool {
-        row.matches(search: search, onlyOpen: filter == .open, route: routeFilter)
+        if let proxyFilter, proxyFilter != (row.inbound.hasPrefix("px-") ? row.inbound : "main") { return false }
+        return row.matches(search: search, onlyOpen: filter == .open, route: routeFilter)
+    }
+
+    /// The Proxy Manager proxy a connection came through, or "Main".
+    private func proxyName(_ inbound: String) -> String {
+        model.proxies.endpoints.first { $0.tag == inbound }?.name ?? String(localized: "Main")
     }
 }
 

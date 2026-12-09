@@ -144,6 +144,7 @@ final class AppModel {
             if let why = connection.skippedPortProxies[endpoint.tag] { return .failed(why) }
             return connection.runningPortProxies.contains(endpoint.tag) ? .running : .starting
         }
+        connection.watcher.portProxyPorts = { Dictionary(proxies.endpoints.map { ($0.tag, $0.port) }, uniquingKeysWith: { a, _ in a }) }
         connection.portProxies = { proxies.portProxies(plan: { connection.plan(for: $0) }, rules: AppModel.profileRules) }
         proxies.makeStandalone = { [weak self] endpoint, options in
             guard let self else { throw CancellationError() }
@@ -260,6 +261,10 @@ final class AppModel {
         let connection = self.connection
         notifications.onOpen = { [weak self] request, focus in self?.open(request, focus: focus) }
         notifications.onUsePort = { connection.useSuggestedPort() }
+        proxies.onFailure = { endpoint, message in
+            notifications.post(.proxyFailed, title: String(localized: "Proxy “\(endpoint.name)” failed"), body: message,
+                               id: "proxy-\(endpoint.id.uuidString)", open: .proxies)
+        }
 
         connection.onNotice = { notice in
             // One id: the latest state of the connection replaces the one before it.
