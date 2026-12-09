@@ -145,6 +145,16 @@ final class AppModel {
             return connection.runningPortProxies.contains(endpoint.tag) ? .running : .starting
         }
         connection.watcher.portProxyPorts = { Dictionary(proxies.endpoints.map { ($0.tag, $0.port) }, uniquingKeysWith: { a, _ in a }) }
+        proxyServers.onAccess = { [weak self] id, seen in
+            guard let self, let endpoint = proxies.endpoint(id: id) else { return }
+            var seen = seen
+            seen.inbound = endpoint.tag
+            connection.watcher.record(seen)
+        }
+        connection.watcher.pinnedProxy = { [weak self] tag in
+            guard let self, let endpoint = proxies.endpoints.first(where: { $0.tag == tag && $0.target.isPinned }) else { return nil }
+            return (Self.profileRules(endpoint.ruleProfile), endpoint.mode, proxyServers.routings[endpoint.id] ?? [:])
+        }
         connection.portProxies = { proxies.portProxies(plan: { connection.plan(for: $0) }, rules: AppModel.profileRules) }
         proxies.makeStandalone = { [weak self] endpoint, options in
             guard let self else { throw CancellationError() }

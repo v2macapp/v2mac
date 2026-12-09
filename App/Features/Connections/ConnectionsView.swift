@@ -34,6 +34,8 @@ struct ConnectionsView: View {
     @State private var routeFilter: String?
     /// A Proxy Manager proxy's inbound tag, or "main" for the main port and TUN (spec 12.13).
     @State private var proxyFilter: String?
+    /// The rule that matched a connection.
+    @State private var ruleFilter: UUID?
     @AppStorage("connectionsGrouping") private var grouping = Grouping.none
     @State private var search = ""
     /// The column and direction, kept across launches: `<column>:<asc|desc>`.
@@ -81,14 +83,6 @@ struct ConnectionsView: View {
                         Text("Via").tag(Optional("via"))
                     }
                     .pickerStyle(.inline)
-                    if !model.proxies.endpoints.isEmpty {
-                        Picker("Filter by proxy", selection: $proxyFilter) {
-                            Text("All").tag(String?.none)
-                            Text("Main connection").tag(Optional("main"))
-                            ForEach(model.proxies.endpoints.filter { !$0.target.isPinned }) { Text(verbatim: $0.name).tag(Optional($0.tag)) }
-                        }
-                        .pickerStyle(.inline)
-                    }
                     Picker("Group by", selection: $grouping) {
                         ForEach(Grouping.allCases) { Text($0.title).tag($0) }
                     }
@@ -100,6 +94,39 @@ struct ConnectionsView: View {
                 .labelStyle(.titleAndIcon)
                 .fixedSize()
                 .help("Filter by route")
+            }
+            if !model.proxies.endpoints.isEmpty {
+                ToolbarItem {
+                    Menu {
+                        Picker("Filter by proxy", selection: $proxyFilter) {
+                            Text("All proxies").tag(String?.none)
+                            Text("Default proxy").tag(Optional("main"))
+                            ForEach(model.proxies.endpoints) { Text(verbatim: $0.name).tag(Optional($0.tag)) }
+                        }
+                        .pickerStyle(.inline)
+                    } label: {
+                        Label(proxyFilter == "main" ? String(localized: "Default proxy")
+                              : proxyFilter.map(proxyName) ?? String(localized: "All proxies"), systemImage: "server.rack")
+                    }
+                    .labelStyle(.titleAndIcon)
+                    .fixedSize()
+                    .help("Filter by proxy")
+                }
+            }
+            ToolbarItem {
+                Menu {
+                    Picker("Filter by rule", selection: $ruleFilter) {
+                        Text("All rules").tag(UUID?.none)
+                        // Only rules that matched a connection here; worked out when the menu opens.
+                        ForEach(seenRules) { Text(verbatim: $0.name).tag(Optional($0.id)) }
+                    }
+                    .pickerStyle(.inline)
+                } label: {
+                    Label(ruleFilterName ?? String(localized: "All rules"), systemImage: "arrow.triangle.branch")
+                }
+                .labelStyle(.titleAndIcon)
+                .fixedSize()
+                .help("Filter by rule")
             }
             ToolbarItem {
                 Button("Clear", systemImage: "trash") { watcher.clear() }
@@ -257,12 +284,27 @@ struct ConnectionsView: View {
 
     private func matches(_ row: ConnectionWatcher.Connection) -> Bool {
         if let proxyFilter, proxyFilter != (row.inbound.hasPrefix("px-") ? row.inbound : "main") { return false }
+        if let ruleFilter, row.matchedRule(geo: model.ruleCatalog.lists)?.id != ruleFilter { return false }
         return row.matches(search: search, onlyOpen: filter == .open, route: routeFilter)
+    }
+
+    /// The rules that matched the connections in the list, once each, by name.
+    private var seenRules: [Rule] {
+        var seen = Set<UUID>()
+        return watcher.connections.compactMap { $0.matchedRule(geo: model.ruleCatalog.lists) }
+            .filter { seen.insert($0.id).inserted }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private var ruleFilterName: String? {
+        guard let ruleFilter else { return nil }
+        return watcher.connections.lazy.compactMap { $0.matchedRule(geo: model.ruleCatalog.lists) }.first { $0.id == ruleFilter }?.name
+            ?? String(localized: "Rule")
     }
 
     /// The Proxy Manager proxy a connection came through, or "Main".
     private func proxyName(_ inbound: String) -> String {
-        model.proxies.endpoints.first { $0.tag == inbound }?.name ?? String(localized: "Main")
+        model.proxies.endpoints.first { $0.tag == inbound }?.name ?? String(localized: "Default proxy")
     }
 }
 

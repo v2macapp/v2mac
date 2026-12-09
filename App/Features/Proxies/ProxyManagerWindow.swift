@@ -23,6 +23,7 @@ struct ProxyManagerWindow: View {
                 }
             } else {
                 List(selection: $selection) {
+                    DefaultProxyRow().selectionDisabled()
                     ForEach(manager.endpoints) { endpoint in
                         ProxyManagerRow(endpoint: endpoint) { edit(endpoint) }.tag(endpoint.id)
                     }
@@ -75,6 +76,62 @@ struct ProxyManagerWindow: View {
     }
 }
 
+/// The main connection's own port, always first. Its switch connects and disconnects the main
+/// connection; its info button opens Settings → Proxy, where its port and access are set.
+private struct DefaultProxyRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openSettings) private var openSettings
+
+    var body: some View {
+        let connection = model.connection
+        let inbound = Prefs.inbound
+        let isOn = switch connection.phase { case .off, .failed: false; default: true }
+        HStack(spacing: 12) {
+            Toggle("", isOn: Binding(get: { isOn }, set: { on in if on != isOn { connection.toggle() } }))
+                .toggleStyle(.switch).labelsHidden().controlSize(.small)
+                .disabled(!isOn && connection.activeServer == nil)
+                .help(connection.activeServer == nil ? String(localized: "Choose a server first.") : "")
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    Text("Default proxy").font(.body.weight(.medium))
+                    Image(systemName: "pin.fill").font(.caption).foregroundStyle(.secondary).accessibilityHidden(true)
+                }
+                Text(verbatim: [
+                    "\(inbound.listenAddress):\(String(connection.port))",
+                    connection.activeServer?.name ?? String(localized: "Active server"),
+                    model.ruleProfileTitle(Prefs.activeRuleProfile),
+                    connection.routingMode.title,
+                ].joined(separator: " · "))
+                .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                if case .failed(let message) = connection.phase {
+                    Label { Text(verbatim: message) } icon: { Image(systemName: "exclamationmark.triangle.fill") }
+                        .font(.caption).foregroundStyle(.red).lineLimit(2)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .opacity(isOn ? 1 : 0.45)
+            if connection.isRunning, let rate = connection.rateHistory.last {
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text(verbatim: "↓ " + ProxyManagerRow.rateText(rate.down))
+                    Text(verbatim: "↑ " + ProxyManagerRow.rateText(rate.up))
+                }
+                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                .frame(minWidth: 70, alignment: .trailing)
+            }
+            Button { model.openSettings(openSettings, tab: .proxy) } label: {
+                Image(systemName: "info.circle").font(.title3)
+            }
+            .buttonStyle(.borderless).foregroundStyle(.secondary)
+            .help("Set in Settings → Proxy").accessibilityLabel(Text("Set in Settings → Proxy"))
+        }
+        .padding(.vertical, 6)
+        .contextMenu {
+            Button("Edit…") { model.openSettings(openSettings, tab: .proxy) }
+            CopyButton("Copy address") { "\(inbound.listenAddress):\(String(connection.port))" }
+        }
+    }
+}
+
 /// One proxy: its switch, name and details (dimmed while off), live traffic and an info button for the editor.
 private struct ProxyManagerRow: View {
     @Environment(AppModel.self) private var model
@@ -109,8 +166,8 @@ private struct ProxyManagerRow: View {
             .opacity(endpoint.enabled ? 1 : 0.45)
             if state.isRunning, let rate = model.proxies.rates[endpoint.id] {
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text(verbatim: "↓ " + rateText(rate.downBytesPerSecond))
-                    Text(verbatim: "↑ " + rateText(rate.upBytesPerSecond))
+                    Text(verbatim: "↓ " + Self.rateText(rate.downBytesPerSecond))
+                    Text(verbatim: "↑ " + Self.rateText(rate.upBytesPerSecond))
                 }
                 .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 .frame(minWidth: 70, alignment: .trailing)
@@ -132,7 +189,7 @@ private struct ProxyManagerRow: View {
             .compactMap { $0 }.joined(separator: " · ")
     }
 
-    private func rateText(_ bytes: Double) -> String {
+    static func rateText(_ bytes: Double) -> String {
         let formatter = ByteCountFormatter()
         formatter.countStyle = .binary
         formatter.allowsNonnumericFormatting = false

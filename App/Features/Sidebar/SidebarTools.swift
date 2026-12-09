@@ -10,14 +10,12 @@ struct SidebarTools: View {
         CompatGlassGroup(spacing: 8) {
             VStack(alignment: .leading, spacing: 8) {
                 SidebarGlassButton(title: "Settings", systemImage: "gearshape") { model.openSettings(openSettings) }
-                HStack(spacing: 8) {
-                    SidebarGlassButton(title: "Connections", systemImage: "point.3.connected.trianglepath.dotted") {
-                        model.openConnections(openWindow)
-                    }
-                    let running = model.proxies.running.count
-                    SidebarGlassButton(title: "Proxies", systemImage: "server.rack",
-                                       count: running > 0 || model.proxies.anyFailed ? running : nil,
-                                       countFailed: model.proxies.anyFailed) { model.openProxies(openWindow) }
+                let running = model.proxies.running.count
+                SidebarGlassButton(title: "Proxies", systemImage: "server.rack",
+                                   count: running > 0 || model.proxies.anyFailed ? running : nil,
+                                   countFailed: model.proxies.anyFailed) { model.openProxies(openWindow) }
+                SidebarGlassButton(title: "Connections", systemImage: "point.3.connected.trianglepath.dotted") {
+                    model.openConnections(openWindow)
                 }
                 SidebarGlassButton(title: "Rules", systemImage: "arrow.triangle.branch") { model.openRules(openWindow) }
                 if SandboxService.isSupported {

@@ -85,6 +85,8 @@ final class ConnectionWatcher {
     @ObservationIgnored var proxyPort: () -> Int = { Prefs.inbound.port }
     /// The Proxy Manager's in-core proxies' ports, by inbound tag (spec 12.13).
     @ObservationIgnored var portProxyPorts: () -> [String: Int] = { [:] }
+    /// A pinned proxy's rules, mode and its own core's routing, by its tag (spec 12.13).
+    @ObservationIgnored var pinnedProxy: (String) -> (rules: [Rule], mode: RoutingMode, routing: JSONValue)? = { _ in nil }
     @ObservationIgnored var routingMode: RoutingMode?
     @ObservationIgnored var customRules = CustomRules() {
         didSet { compiledRouting = RuleTester.routing(plan: .global, custom: customRules) }
@@ -133,7 +135,9 @@ final class ConnectionWatcher {
         // The core's own lookups (its DNS inbound) are not an app's traffic, nor are the lookups
         // TUN mode hands to the core's resolver.
         let portProxy = customRules.portProxies.first { $0.tag == seen.inbound }
-        guard isWatching, ConfigBuilder.trafficInboundTags.contains(seen.inbound) || portProxy != nil, seen.outbound != ConfigBuilder.tunDNSTag else { return }
+        let pinned = portProxy == nil ? pinnedProxy(seen.inbound) : nil
+        guard isWatching, ConfigBuilder.trafficInboundTags.contains(seen.inbound) || portProxy != nil || pinned != nil,
+              seen.outbound != ConfigBuilder.tunDNSTag else { return }
         nextID += 1
         var connection = Connection(id: nextID, sourcePort: seen.sourcePort, host: seen.host, port: seen.port,
                                     inbound: seen.inbound, outbound: seen.outbound, start: .now)
@@ -143,6 +147,16 @@ final class ConnectionWatcher {
         // A Via server is not the Proxy route, and only then can a Via rule be named as the match.
         connection.action = connection.viaServer != nil ? nil : outboundActions[seen.outbound] ?? CustomRule.Action(rawValue: seen.outbound)
         connection.isDefaultRoute = seen.isDefaultRoute
+        if let pinned {
+            // Its own core: a server or group outbound is the Proxy route.
+            connection.routingMode = pinned.mode
+            if connection.action == nil, connection.viaServer == nil { connection.action = .proxy }
+            connection.rules = pinned.rules.filter { pinned.mode != .direct || $0.action == .block }
+            connection.routing = pinned.routing
+            pending.append(connection)
+            if pending.count == 1 { scheduleFlush() }
+            return
+        }
         connection.configFallback = hasConfigFallback && (seen.isDefaultRoute || !modeOutbounds.contains(seen.outbound))
         if routingMode != nil {
             // A port proxy's rules are its profile's, under its own mode.
@@ -152,7 +166,10 @@ final class ConnectionWatcher {
         }
         connection.proxySettingRoute = routingMode != nil && ConfigBuilder.portInboundTags.contains(seen.inbound) ? customRules.proxyClientsRoute : nil
         pending.append(connection)
-        guard pending.count == 1 else { return }
+        if pending.count == 1 { scheduleFlush() }
+    }
+
+    private func scheduleFlush() {
         Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(250))
             self?.flush()
