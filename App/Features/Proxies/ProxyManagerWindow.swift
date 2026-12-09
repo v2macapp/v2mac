@@ -75,8 +75,7 @@ struct ProxyManagerWindow: View {
     }
 }
 
-/// One proxy, laid out like a System Settings row: an icon tile coloured by state, name and
-/// details, live traffic, an info button for the editor and the switch at the end.
+/// One proxy: its switch, name and details (dimmed while off), live traffic and an info button for the editor.
 private struct ProxyManagerRow: View {
     @Environment(AppModel.self) private var model
     let endpoint: ProxyEndpoint
@@ -85,13 +84,10 @@ private struct ProxyManagerRow: View {
     var body: some View {
         let state = model.proxies.state(of: endpoint)
         HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(tint(state).gradient, in: .rect(cornerRadius: 8))
+            Toggle("", isOn: Binding(get: { endpoint.enabled }, set: { on in model.proxies.setEnabled(endpoint.id, on) }))
+                .toggleStyle(.switch).labelsHidden().controlSize(.small)
                 .help(state.title)
-                .accessibilityLabel(state.title)
+                .accessibilityLabel(Text(verbatim: endpoint.name))
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: endpoint.name).font(.body.weight(.medium)).lineLimit(1)
                 HStack(spacing: 4) {
@@ -109,6 +105,8 @@ private struct ProxyManagerRow: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            // An off proxy reads as disabled; its switch and info button stay usable.
+            .opacity(endpoint.enabled ? 1 : 0.45)
             if state.isRunning, let rate = model.proxies.rates[endpoint.id] {
                 VStack(alignment: .trailing, spacing: 1) {
                     Text(verbatim: "↓ " + rateText(rate.downBytesPerSecond))
@@ -122,29 +120,9 @@ private struct ProxyManagerRow: View {
             }
             .buttonStyle(.borderless).foregroundStyle(.secondary)
             .help("Edit…").accessibilityLabel(Text("Edit Proxy"))
-            Toggle("", isOn: Binding(get: { endpoint.enabled }, set: { on in model.proxies.setEnabled(endpoint.id, on) }))
-                .toggleStyle(.switch).labelsHidden().controlSize(.mini)
-                .accessibilityLabel(Text(verbatim: endpoint.name))
         }
         .padding(.vertical, 6)
         .contentShape(.rect)
-    }
-
-    private var symbol: String {
-        switch endpoint.target {
-        case .activeServer: "bolt.horizontal.fill"
-        case .server: "server.rack"
-        case .group: "square.stack.3d.up.fill"
-        }
-    }
-
-    private func tint(_ state: ProxyManager.State) -> Color {
-        switch state {
-        case .running: .green
-        case .failed: .red
-        case .starting, .waiting: .orange
-        case .off: .gray
-        }
     }
 
     /// Server (left out when the proxy is named after it), rules and mode.
