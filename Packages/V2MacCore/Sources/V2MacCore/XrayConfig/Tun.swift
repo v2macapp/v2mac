@@ -40,10 +40,11 @@ extension ConfigBuilder {
         ]
     }
 
-    static func inbounds(for options: RunOptions) -> JSONValue {
+    static func inbounds(for options: RunOptions, proxies: [PortProxy] = []) -> JSONValue {
         var list = [mixedInbound(options.inbound)]
         if let lan = lanInbound(options.inbound) { list.append(lan) }
         if let tun = options.tun { list.append(tunInbound(port: tun.port)) }
+        list += proxies.map(portProxyInbound)
         return .array(list)
     }
 

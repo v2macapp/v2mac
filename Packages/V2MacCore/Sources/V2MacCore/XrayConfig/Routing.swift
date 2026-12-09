@@ -11,7 +11,7 @@ public struct RegionRoute: Sendable, Equatable, Hashable {
     }
 }
 
-public enum RoutingPlan: Sendable, Equatable {
+public enum RoutingPlan: Sendable, Hashable {
     case global
     /// Private and region traffic goes direct. An empty list behaves like `.global`.
     case bypass([RegionRoute])
@@ -126,7 +126,7 @@ extension ConfigBuilder {
         custom.dnsDirect = !(options.dns?.directServers.isEmpty ?? true)
         let via = viaSections(plan: plan, custom: custom, options: options)
         custom.via = via.routes
-        let sections = routingSections(for: plan, custom: custom)
+        let sections = routingSectionsWithProxies(for: plan, custom: custom)
         var direct: JSONValue = ["tag": .string(directTag), "protocol": "freedom"]
         // Direct traffic is resolved by the chosen servers too, not by the system resolver.
         if let dns = options.dns { direct = direct.setting("settings", to: ["domainStrategy": .string(dns.queryStrategy.rawValue)]) }
@@ -141,7 +141,7 @@ extension ConfigBuilder {
             "stats": [:],
             "policy": statsPolicy,
             "metrics": metricsSection(port: options.metricsPort),
-            "inbounds": inbounds(for: options),
+            "inbounds": inbounds(for: options, proxies: custom.portProxies),
             "outbounds": .array((warpExitOutbound(options).map { [$0] } ?? []) + [
                 proxyOutbound(outbound, options: options),
                 direct,
@@ -153,7 +153,7 @@ extension ConfigBuilder {
         if let dns = options.dns.map({ dnsSection($0, directDomains: directDomains(of: config)) }) ?? sections.dns { config = config.setting("dns", to: dns) }
         if let socket = options.apiSocket { config = config.setting("api", to: apiSection(socket: socket)) }
         if let tun = options.tun { config = tunDNS(config, tun: tun) }
-        return blockingLoopback(of: config, when: options.inbound.allowLAN)
+        return blockingLoopback(of: config, when: options.inbound.allowLAN || custom.portProxies.contains { $0.inbound.allowLAN })
     }
 
     /// Spec 8.2: run a full Xray config as written, replacing only inbounds, log, metrics and stats,
@@ -178,7 +178,7 @@ extension ConfigBuilder {
 
         var out = config
             .removing("api")
-            .setting("inbounds", to: inbounds(for: options))
+            .setting("inbounds", to: inbounds(for: options, proxies: custom.portProxies))
             .setting("log", to: logSection(options))
             .setting("metrics", to: metricsSection(port: options.metricsPort))
             .setting("stats", to: config["stats"] ?? [:])
@@ -233,7 +233,7 @@ extension ConfigBuilder {
         }
         if let dns = ownDNS { out = out.setting("dns", to: dnsSection(dns, directDomains: directDomains(of: out))) }
         if let tun = options.tun { out = tunDNS(out, tun: tun) }
-        return blockingLoopback(of: out, when: options.inbound.allowLAN)
+        return blockingLoopback(of: out, when: options.inbound.allowLAN || custom.portProxies.contains { $0.inbound.allowLAN })
     }
 
     /// App rules run first; imported rules and the original default outbound remain the fallback.
@@ -260,7 +260,7 @@ extension ConfigBuilder {
         if let interface = options.boundInterface { directOutbound = binding(directOutbound, to: interface) }
         outbounds += [directOutbound, ["tag": .string(block), "protocol": "blackhole"]]
         let targets = [proxyTag: proxy, directTag: direct, blockTag: block]
-        let sections = routingSections(for: plan, custom: custom)
+        let sections = routingSectionsWithProxies(for: plan, custom: custom)
         let prefix = (sections.routing["rules"]?.arrayValue ?? []).map { rule in
             guard let target = targets[rule["outboundTag"]?.stringValue ?? ""] else { return rule }
             return rule.setting("outboundTag", to: .string(target))

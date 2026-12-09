@@ -84,6 +84,8 @@ public struct CustomRules: Sendable, Equatable, Hashable {
     public var siteTags: Set<String>
     /// The servers of each Via target the rules name; a target missing here fails closed.
     public var viaServers: [Rule.Via.Target: [ViaServer]]
+    /// "Active server" proxies of the Proxy Manager, in the main core (spec 12.13).
+    public var portProxies: [PortProxy] = []
     /// Set by `ConfigBuilder` from `viaServers`.
     var via: [Rule.Via.Target: ViaRoute] = [:]
 
@@ -109,7 +111,7 @@ public struct CustomRules: Sendable, Equatable, Hashable {
                   proxyClientsRoute: proxyClientsRoute, unmatchedRoute: unmatchedRoute)
     }
 
-    public var needsApps: Bool { rules.contains { $0.enabled && $0.needsApps } }
+    public var needsApps: Bool { (rules + portProxies.flatMap(\.rules)).contains { $0.enabled && $0.needsApps } }
 
     /// The Xray field and tag a rule's traffic goes to.
     func target(of action: Rule.Action) -> (key: String, tag: String) {

@@ -49,12 +49,13 @@ extension ConfigBuilder {
     /// without one the core sends traffic to its first outbound when all servers are down (spec 8.6, R0).
     static func viaSections(plan: RoutingPlan, custom: CustomRules, options: RunOptions, proxy: String = proxyTag, block: String = blockTag) -> ViaSections {
         var out = ViaSections()
-        guard plan != .direct else { return out }
         var targets: [Rule.Via.Target] = []
         var fallsBack = Set<Rule.Via.Target>()
         // Two rules sending to one group share its balancer: the first rule's choice is used.
         var balance: [Rule.Via.Target: Rule.Via.Balance] = [:]
-        for rule in custom.rules where rule.enabled {
+        // The main rules, then each port proxy's: one balancer per group for all of them.
+        let lists = [(plan, custom.rules)] + custom.portProxies.map { ($0.plan, $0.rules) }
+        for rule in lists.filter({ $0.0 != .direct }).flatMap(\.1) where rule.enabled {
             guard case .via(let via) = rule.action, let servers = custom.viaServers[via.target], !servers.isEmpty else { continue }
             if !targets.contains(via.target) { targets.append(via.target) }
             if via.fallsBack { fallsBack.insert(via.target) }
@@ -121,7 +122,7 @@ extension ConfigBuilder {
 extension CustomRules {
     /// Server addresses the Via targets of active rules dial, for the kill switch (spec 9.8).
     public var viaHosts: [String] {
-        let used = Set(rules.filter(\.enabled).compactMap { if case .via(let v) = $0.action { v.target } else { nil } })
+        let used = Set((rules + portProxies.flatMap(\.rules)).filter(\.enabled).compactMap { if case .via(let v) = $0.action { v.target } else { nil } })
         return Array(Set(used.flatMap { viaServers[$0] ?? [] }.flatMap { KillSwitch.hosts(in: $0.config, kind: $0.kind) })).sorted()
     }
 }
