@@ -53,6 +53,14 @@ struct V2MacApp: App {
         .defaultSize(width: 1040, height: 680)
         .launchSuppressed()
 
+        Window("Proxy Manager", id: ProxyManagerWindow.windowID) {
+            ProxyManagerWindow()
+                .environment(model)
+                .modelContainer(model.container)
+        }
+        .defaultSize(width: 820, height: 480)
+        .launchSuppressed()
+
         Settings {
             SettingsView()
                 .environment(model)
@@ -77,6 +85,7 @@ struct WindowRequestHandler: View {
                 case .main: model.openMainWindow(openWindow)
                 case .rules: model.openRules(openWindow)
                 case .connections: model.openConnections(openWindow)
+                case .proxies: model.openProxies(openWindow)
                 case .group(let id):
                     if model.group(id: id) != nil { model.sidebarSelection = .group(id) }
                     model.openMainWindow(openWindow)
@@ -131,25 +140,27 @@ struct AppCommands: Commands {
             }
             .keyboardShortcut("p", modifiers: [.command, .shift])
             .disabled(model.selectedProfileIDs.isEmpty)
-            Menu("Proxy Servers") {
-                if model.proxyServers.proxies.isEmpty {
-                    Text("No Proxy Servers Running")
+            Menu("Proxies") {
+                let proxies = model.proxies.endpoints.filter { model.proxies.state(of: $0) != .off }
+                if proxies.isEmpty {
+                    Text("No Proxies Running")
                 }
-                ForEach(model.proxyServers.proxies) { proxy in
+                ForEach(proxies) { proxy in
                     Menu {
                         Button("Copy address") {
                             NSPasteboard.general.clearContents()
                             NSPasteboard.general.setString(proxy.address, forType: .string)
                         }
-                        Button("Stop") { model.proxyServers.stop(proxy.id) }
+                        Button("Stop") { model.proxies.setEnabled(proxy.id, false) }
                     } label: {
                         Text(verbatim: "\(proxy.name)  :\(proxy.port)")
                     }
                 }
-                if !model.proxyServers.proxies.isEmpty {
-                    Divider()
-                    Button("Stop All") { Task { await model.proxyServers.stopAll() } }
+                if !proxies.isEmpty {
+                    Button("Stop All") { model.proxies.stopAll() }
                 }
+                Divider()
+                Button("Open Proxy Manager…") { model.openProxies(openWindow) }
             }
         }
         CommandGroup(after: .windowArrangement) {

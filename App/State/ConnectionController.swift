@@ -117,7 +117,14 @@ final class ConnectionController {
     private let executable: @MainActor () -> URL
     private let assetDirectory: URL
     private let healthInterval: Duration
-    private var metricsPort: Int?
+    private(set) var metricsPort: Int?
+    /// The Proxy Manager's "Active server" proxies, which the main core runs (spec 12.13).
+    var portProxies: @MainActor () -> [PortProxy] = { [] }
+    /// The port proxies the running core was started with, by tag.
+    private(set) var runningPortProxies: Set<String> = []
+    /// Port proxies left out of the last start, by tag, with the reason.
+    private(set) var skippedPortProxies: [String: String] = [:]
+    @ObservationIgnored private var portProxyPorts: Set<Int> = []
     /// What the running core was started with, kept only for servers that can be switched live.
     private var running: (options: RunOptions, plan: RoutingPlan, custom: CustomRules)?
     private var statsTask: Task<Void, Never>?
@@ -227,18 +234,27 @@ final class ConnectionController {
     /// country items, and each Via target's servers.
     private func currentRules() async -> CustomRules {
         var custom = Prefs.customRules
-        let urls = RuleSets.urls(in: custom.rules)
+        custom.portProxies = portProxies()
+        return await resolving(custom)
+    }
+
+    /// Rule sets loaded, apps, site tags and Via servers filled in, for the main rules and every port proxy's.
+    func resolving(_ custom: CustomRules) async -> CustomRules {
+        var custom = custom
+        let all = custom.rules + custom.portProxies.flatMap(\.rules)
+        let urls = RuleSets.urls(in: all)
         if !urls.isEmpty {
             let downloader = FileDownloader(routes: ruleSetRoutes(), timeout: 15, maxBytes: RuleSets.maxBytes)
             let lists = await RuleSets.load(urls, directory: AppPaths.ruleSetsDirectory, downloader: downloader)
             custom.rules = RuleSets.expanding(custom.rules, lists: lists)
+            for i in custom.portProxies.indices { custom.portProxies[i].rules = RuleSets.expanding(custom.portProxies[i].rules, lists: lists) }
         }
         if custom.needsApps { custom.installedApps = await InstalledApps.all() }
-        if custom.rules.contains(where: { !$0.countryItems.isEmpty }) {
+        if all.contains(where: { !$0.countryItems.isEmpty }) {
             let file = AppPaths.assetsDirectory.appendingPathComponent("geosite.dat")
             custom.siteTags = await Task.detached { Set(GeoTags.read(contentsOf: file)) }.value
         }
-        let targets = Set(custom.rules.compactMap { rule -> Rule.Via.Target? in if case .via(let v) = rule.action { v.target } else { nil } })
+        let targets = Set(all.compactMap { rule -> Rule.Via.Target? in if case .via(let v) = rule.action { v.target } else { nil } })
         custom.viaServers = viaServers(targets)
         return custom
     }
@@ -663,8 +679,10 @@ final class ConnectionController {
         }
     }
 
-    var routingPlan: RoutingPlan {
-        switch routingMode {
+    var routingPlan: RoutingPlan { plan(for: routingMode) }
+
+    func plan(for mode: RoutingMode) -> RoutingPlan {
+        switch mode {
         case .global: .global
         case .bypassRegions: .bypass(regionRoutes())
         case .direct: .direct
@@ -683,8 +701,20 @@ final class ConnectionController {
             localError = String(localized: "Saved secrets could not be read. Check Secret storage in General settings.")
             return
         }
-        let custom = await currentRules()
+        var custom = await currentRules()
         guard commandGeneration == generation, userWantsRunning else { return }
+        // A proxy whose port is taken is left out, so it never stops the main connection.
+        var skipped: [String: String] = [:]
+        custom.portProxies = custom.portProxies.filter { proxy in
+            let port = proxy.inbound.port
+            if port == Prefs.inbound.port {
+                skipped[proxy.tag] = String(localized: "Port \(String(port)) is the main proxy port.")
+            } else if !portProxyPorts.contains(port), !PortUtil.isFree(port: port, host: proxy.inbound.listenAddress) {
+                skipped[proxy.tag] = String(localized: "Port \(String(port)) is in use.")
+            }
+            return skipped[proxy.tag] == nil
+        }
+        skippedPortProxies = skipped
         let outboundInterface = chosenInterface()
         // Before anything connects, so nothing leaves around the connection meanwhile (spec 9.8).
         if Prefs.killSwitch {
@@ -793,6 +823,8 @@ final class ConnectionController {
             watcher.modeOutbounds = Set(outbounds.compactMap { $0["tag"]?.stringValue }).subtracting(importedTags)
             try await runner.start(config: config, readyPort: port)
             guard commandGeneration == generation, userWantsRunning else { await runner.stop(); return }
+            runningPortProxies = Set(custom.portProxies.map(\.tag))
+            portProxyPorts = Set(custom.portProxies.map(\.inbound.port))
             running = started.map { ($0, plan, custom) }
             Prefs.wasRunning = true
             if tunLink != nil { tun.up() }

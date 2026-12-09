@@ -144,12 +144,6 @@ struct ServerListView: View {
             .compatHiddenBackground()
             CompatToolbarSpacer()
         }
-        if !model.proxyServers.proxies.isEmpty {
-            ToolbarItem {
-                ProxyServersButton(service: model.proxyServers)
-            }
-            CompatToolbarSpacer()
-        }
     }
 
     @ToolbarContentBuilder
@@ -525,8 +519,8 @@ private struct ServerTable: View {
                             Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
                                 .accessibilityLabel("Favorite")
                         }
-                        if let proxy = model.proxyServers.proxy(for: row.id) {
-                            ProxyPortBadge(proxy: proxy)
+                        if let proxy = model.proxies.pinned(to: row.id) {
+                            ProxyPortBadge(proxy: proxy, state: model.proxies.state(of: proxy))
                         }
                         if row.isStale {
                             Text("Removed from subscription").font(.caption).foregroundStyle(.secondary)
@@ -642,8 +636,8 @@ private struct ServerTable: View {
             Button(ids.count == 1 ? "Create Proxy Server…" : "Create Proxy Servers (\(ids.count))…") {
                 model.proxyServersRequest = ProxyServersRequest(profileIDs: rows.map(\.id).filter(ids.contains))
             }
-            if let proxy = selected.count == 1 ? model.proxyServers.proxy(for: selected[0].id) : nil {
-                Button("Stop Proxy Server") { model.proxyServers.stop(proxy.id) }
+            if let proxy = selected.count == 1 ? model.proxies.pinned(to: selected[0].id) : nil {
+                Button("Stop Proxy Server") { model.proxies.setEnabled(proxy.id, false) }
             }
         }
         if !selected.isEmpty {
@@ -925,10 +919,11 @@ struct CompactLabelStyle: LabelStyle {
 
 /// The port of a server's running proxy, on its row.
 private struct ProxyPortBadge: View {
-    let proxy: ProxyServerService.Proxy
+    let proxy: ProxyEndpoint
+    let state: ProxyManager.State
 
     var body: some View {
-        let failed = if case .failed = proxy.state { true } else { false }
+        let failed = state.isFailed
         Text(verbatim: ":\(proxy.port)")
             .font(.caption.monospacedDigit().weight(.medium))
             .foregroundStyle(failed ? .red : .green)

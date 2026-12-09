@@ -24,6 +24,7 @@ final class AppModel {
     let subscriptions: SubscriptionService
     let latency: LatencyService
     let proxyServers: ProxyServerService
+    let proxies: ProxyManager
     let regionPacks = RegionPackService()
     let updates = UpdateService()
     let warp = WarpService()
@@ -126,6 +127,7 @@ final class AppModel {
         subscriptions = SubscriptionService(container: container, connection: connection)
         latency = LatencyService(container: container)
         proxyServers = ProxyServerService(logs: logs)
+        proxies = ProxyManager(processes: proxyServers)
         ensureManualGroup()
         subscriptions.onMissingFavorites = { [weak self] ids in self?.missingFavoriteIDs.formUnion(ids) }
         let connection = self.connection
@@ -133,14 +135,31 @@ final class AppModel {
         latency.beforeTesting = { hosts in await connection.killSwitch.allow(hosts) }
         proxyServers.outboundInterface = { connection.testInterface }
         proxyServers.beforeStarting = { hosts in await connection.killSwitch.allow(hosts) }
-        proxyServers.mainPort = { connection.port }
+        let proxies = proxies
+        proxies.mainPort = { connection.port }
+        proxies.restartMainCore = { connection.reconnectIfRunning() }
+        proxies.inCoreMetrics = { connection.isRunning ? connection.metricsPort : nil }
+        proxies.inCoreState = { endpoint in
+            guard connection.isRunning else { return connection.coreState == .starting ? .starting : .waiting }
+            if let why = connection.skippedPortProxies[endpoint.tag] { return .failed(why) }
+            return connection.runningPortProxies.contains(endpoint.tag) ? .running : .starting
+        }
+        connection.portProxies = { proxies.portProxies(plan: { connection.plan(for: $0) }, rules: AppModel.profileRules) }
+        proxies.makeStandalone = { [weak self] endpoint, options in
+            guard let self else { throw CancellationError() }
+            return try await makeStandaloneProxy(endpoint, options: options)
+        }
         connection.automaticCandidates = { [weak self] activeID in
             guard let self, let active = profile(id: activeID), let group = active.group else { return [] }
             return group.profiles.filter { !$0.isStale || $0.id == activeID }
                 .sorted { $0.sortIndex == $1.sortIndex ? $0.id.uuidString < $1.id.uuidString : $0.sortIndex < $1.sortIndex }
                 .compactMap { ActiveServer($0) }
         }
-        rules.onApplied = { connection.reconnectIfRunning() }
+        rules.onApplied = {
+            connection.reconnectIfRunning()
+            // A pinned proxy's profile may have changed too.
+            proxies.restartPinned { _ in true }
+        }
         // A target's servers in config order, so names line up with the `-m<i>` outbounds.
         let viaProfiles: @MainActor (Rule.Via.Target) -> [Profile] = { [weak self] target in
             guard let self else { return [] }
@@ -197,6 +216,7 @@ final class AppModel {
         let subscriptions = subscriptions
         warp.addServer = { try await subscriptions.addCustom($0) }
         regionPacks.startScheduler()
+        proxies.restore()
         updates.startScheduler()
         Task { await updates.refreshCoreInfo() }
         cliService = CLIService(model: self)
@@ -911,6 +931,54 @@ final class AppModel {
         NSApp.activate()
     }
 
+    func openProxies(_ openWindow: OpenWindowAction) {
+        NSApp.setActivationPolicy(.regular)
+        openWindow(id: ProxyManagerWindow.windowID)
+        NSApp.activate()
+    }
+
+    // MARK: Proxy Manager
+
+    /// A rule profile's rules (spec 12.13); nil, or a profile that is gone, is the main rules.
+    static func profileRules(_ id: UUID?) -> [Rule] {
+        guard let id, id != Prefs.activeRuleProfile, let profile = Prefs.ruleProfiles.first(where: { $0.id == id }) else { return Prefs.rules }
+        return profile.rules
+    }
+
+    /// A pinned proxy's config: its server, or its group through a balancer, with its own rules.
+    private func makeStandaloneProxy(_ endpoint: ProxyEndpoint, options: RunOptions) async throws -> (config: JSONValue, hosts: [String]) {
+        var custom = Prefs.customRules
+        custom.rules = Self.profileRules(endpoint.ruleProfile)
+        custom.proxyClientsRoute = nil
+        custom.proxyClientsKeepVia = false
+        custom.unmatchedRoute = endpoint.unmatched
+        custom = await connection.resolving(custom)
+        let plan = connection.plan(for: endpoint.mode)
+        switch endpoint.target {
+        case .server(let id):
+            guard let server = profile(id: id).flatMap(ActiveServer.init) else {
+                throw CoreError.startFailed(String(localized: "The proxy's server no longer exists."))
+            }
+            let config: JSONValue
+            switch server.kind {
+            case .outbound:
+                var outbound = server.config
+                if Prefs.allowInsecure, InsecureTLS.isRequested(by: outbound) { outbound = await InsecureTLS.pinning(outbound) }
+                config = try ConfigBuilder.build(outbound: outbound, options: options, routing: plan, custom: custom)
+            case .custom:
+                config = try ConfigBuilder.buildCustom(config: server.config, options: options, routing: plan, custom: custom)
+            }
+            return (config, KillSwitch.hosts(in: server.config, kind: server.kind) + custom.viaHosts)
+        case .group(let id):
+            let servers = connection.viaServers([.group(id)])[.group(id)] ?? []
+            guard !servers.isEmpty else { throw CoreError.startFailed(String(localized: "The proxy's group has no servers.")) }
+            let config = try ConfigBuilder.buildGroupProxy(group: id, servers: servers, options: options, routing: plan, custom: custom)
+            return (config, servers.flatMap { KillSwitch.hosts(in: $0.config, kind: $0.kind) } + custom.viaHosts)
+        case .activeServer:
+            throw CoreError.startFailed(String(localized: "This proxy runs in the main connection."))
+        }
+    }
+
     func openLogs(_ openWindow: OpenWindowAction) {
         NSApp.setActivationPolicy(.regular)
         openWindow(id: "logs")
@@ -1132,7 +1200,7 @@ final class AppModel {
                 rules.selection = [.rule(rule.id)]
             }
             // `-debugFocus <anchor>` flashes that spot, as a notification click does.
-            open(WindowRequest(code: ["main", RulesWindow.windowID, ConnectionsView.windowID].contains(target) ? target : "settings:\(target)"),
+            open(WindowRequest(code: ["main", RulesWindow.windowID, ConnectionsView.windowID, "proxies"].contains(target) ? target : "settings:\(target)"),
                  focus: UserDefaults.standard.string(forKey: "debugFocus"))
             try? await Task.sleep(for: .seconds(1))
             print("[v2mac-debug] window request handled: \(windowRequest == nil), settings tab \(settingsTab.rawValue)")
@@ -1197,9 +1265,9 @@ final class AppModel {
                 // Made-up servers never answer: they get proxies as listed, which start but carry nothing.
                 let fastest = demo ? all : all.filter { $0.delayState == .ok }.sorted { ($0.delayMs ?? .max) < ($1.delayMs ?? .max) }
                 let servers = fastest.prefix(proxyCount).compactMap(ActiveServer.init)
-                proxyServers.create(Array(servers), options: .init(firstPort: 20800, allowLAN: false, username: "", password: ""))
+                proxies.addPinned(Array(servers), firstPort: 20800, allowLAN: false, username: "", password: "")
                 try? await Task.sleep(for: .seconds(3))
-                for proxy in proxyServers.proxies { print("[v2mac-debug] proxy \(proxy.port) \(proxy.state)") }
+                for proxy in proxies.endpoints { print("[v2mac-debug] proxy \(proxy.port) \(proxies.state(of: proxy))") }
             }
         }
     }

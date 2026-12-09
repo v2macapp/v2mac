@@ -144,7 +144,7 @@ enum Prefs {
 
     /// Settings no reset touches: the user's rules (edited in the Rule Editor, not on a tab), the
     /// TUN switch (in the connection bar) and each region pack's update interval.
-    static let keptOnReset = Set(["rules", "ruleProfilesV2", "customRuleList", "ruleProfiles", "activeRuleProfile", "blockQUIC", "tunEnabled", "packUpdateIntervals", "serverChains"] + legacyRuleKeys)
+    static let keptOnReset = Set(["rules", "ruleProfilesV2", "customRuleList", "ruleProfiles", "activeRuleProfile", "proxyEndpoints", "blockQUIC", "tunEnabled", "packUpdateIntervals", "serverChains"] + legacyRuleKeys)
 
     private static var defaultValues: [String: Any] {
         [
@@ -290,6 +290,25 @@ enum Prefs {
 
     @MainActor static func setProxyPassword(_ password: String) throws {
         try SecretStore.shared.set(password, for: .proxyPassword)
+    }
+
+    /// The Proxy Manager's proxies (spec 12.13), restored at launch.
+    static var proxyEndpoints: [ProxyEndpoint] {
+        get { ProxyEndpoint.decode(defaults.string(forKey: "proxyEndpoints") ?? "[]") }
+        set { defaults.set(ProxyEndpoint.encode(newValue), forKey: "proxyEndpoints") }
+    }
+
+    /// Their passwords, by `ProxyEndpoint.passwordKey`, in the selected secret store.
+    @MainActor static var proxyEndpointPasswords: [String: String] {
+        let json = (try? SecretStore.shared.string(.proxyEndpointPasswords)) ?? "{}"
+        return (try? JSONDecoder().decode([String: String].self, from: Data(json.utf8))) ?? [:]
+    }
+
+    @MainActor static func setProxyEndpointPassword(_ password: String, for endpoint: ProxyEndpoint) throws {
+        var all = proxyEndpointPasswords
+        all[endpoint.passwordKey] = password.isEmpty ? nil : password
+        let json = (try? JSONEncoder().encode(all)).map { String(decoding: $0, as: UTF8.self) }
+        try SecretStore.shared.set(all.isEmpty ? nil : json, for: .proxyEndpointPasswords)
     }
 
     /// Spec 6.1: the DoH server for V2Mac's own requests; empty uses the system's DNS.

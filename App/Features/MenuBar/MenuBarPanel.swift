@@ -229,16 +229,17 @@ struct MenuBarPanel: View {
                 }
             }
 
-            if !model.proxyServers.proxies.isEmpty {
+            let proxies = model.proxies.endpoints.filter { model.proxies.state(of: $0) != .off }
+            if !proxies.isEmpty {
                 PanelCard {
                     HStack {
-                        PanelSectionTitle(String(localized: "Proxy Servers"))
+                        PanelSectionTitle(String(localized: "Proxies"))
                         Spacer()
-                        Button("Stop All") { Task { await model.proxyServers.stopAll() } }
+                        Button("Stop All") { model.proxies.stopAll() }
                             .buttonStyle(.borderless).font(.caption)
                     }
-                    ForEach(model.proxyServers.proxies) { proxy in
-                        ProxyServerRow(proxy: proxy) { model.proxyServers.stop(proxy.id) }
+                    ForEach(proxies) { proxy in
+                        ProxyServerRow(proxy: proxy, state: model.proxies.state(of: proxy)) { model.proxies.setEnabled(proxy.id, false) }
                     }
                 }
                 .font(.callout)
@@ -341,6 +342,9 @@ struct MenuBarPanel: View {
                 Button("Connections", systemImage: "point.3.connected.trianglepath.dotted") { model.openConnections(openWindow) }
                     .labelStyle(.iconOnly)
                     .help("Connections")
+                Button("Proxies", systemImage: "server.rack") { model.openProxies(openWindow) }
+                    .labelStyle(.iconOnly)
+                    .help("Proxy Manager")
                 if SandboxService.isSupported {
                     Button {
                         // The entry sheet belongs to the main window.

@@ -4,7 +4,7 @@ import Security
 /// Only used after the user opts in through Settings (spec 13).
 enum Keychain {
     enum Item: String, CaseIterable {
-        case proxyPassword, warpAccount, upstreamPassword
+        case proxyPassword, warpAccount, upstreamPassword, proxyEndpointPasswords
     }
 
     private static let service = Bundle.main.bundleIdentifier ?? "io.github.lordversa.v2mac"
@@ -64,6 +64,7 @@ private extension Keychain.Item {
         case .proxyPassword: "proxy password"
         case .warpAccount: "WARP device"
         case .upstreamPassword: "upstream proxy password"
+        case .proxyEndpointPasswords: "Proxy Manager passwords"
         }
     }
 }

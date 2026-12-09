@@ -57,7 +57,7 @@ struct ProxySettings: View {
                     .disabled(model.connection.systemProxy.isEnabled || proxyClientsRoute == "rules")
                     .onChange(of: proxyClientsKeepVia) { model.connection.reconnectIfRunning() }
             } footer: {
-                note("Where apps that were set to use V2Mac's proxy port themselves go, before any rule. Not used while the system proxy is on, since then every app comes through that port.")
+                note("Where apps that were set to use V2Mac's proxy port themselves go, before any rule. Not used while the system proxy is on, since then every app comes through that port. To give an extension or an app rules of its own, make it a proxy with its own port in the Proxy Manager.")
             }
             Section {
                 Toggle("Allow connections from LAN", isOn: $allowLAN)

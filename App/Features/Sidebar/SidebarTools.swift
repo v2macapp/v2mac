@@ -10,8 +10,14 @@ struct SidebarTools: View {
         CompatGlassGroup(spacing: 8) {
             VStack(alignment: .leading, spacing: 8) {
                 SidebarGlassButton(title: "Settings", systemImage: "gearshape") { model.openSettings(openSettings) }
-                SidebarGlassButton(title: "Connections", systemImage: "point.3.connected.trianglepath.dotted") {
-                    model.openConnections(openWindow)
+                HStack(spacing: 8) {
+                    SidebarGlassButton(title: "Connections", systemImage: "point.3.connected.trianglepath.dotted") {
+                        model.openConnections(openWindow)
+                    }
+                    let running = model.proxies.running.count
+                    SidebarGlassButton(title: "Proxies", systemImage: "server.rack",
+                                       count: running > 0 || model.proxies.anyFailed ? running : nil,
+                                       countFailed: model.proxies.anyFailed) { model.openProxies(openWindow) }
                 }
                 SidebarGlassButton(title: "Rules", systemImage: "arrow.triangle.branch") { model.openRules(openWindow) }
                 if SandboxService.isSupported {
@@ -41,6 +47,9 @@ struct SidebarGlassButton: View {
     let systemImage: String
     var loading = false
     var badge: String?
+    /// A number beside the icon (running proxies), green, or red when `countFailed`.
+    var count: Int?
+    var countFailed = false
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isHovering = false
@@ -59,6 +68,10 @@ struct SidebarGlassButton: View {
                     if let badge {
                         Image(systemName: badge).font(.caption.weight(.semibold)).foregroundStyle(.tint)
                             .padding(.leading, -4).accessibilityHidden(true)
+                    }
+                    if let count {
+                        Text(verbatim: "\(count)").font(.callout.weight(.semibold)).monospacedDigit()
+                            .foregroundStyle(countFailed ? .red : .green).padding(.leading, -3)
                     }
                 }
                 if isHovering && !loading {

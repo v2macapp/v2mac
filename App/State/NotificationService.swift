@@ -73,6 +73,8 @@ enum WindowRequest: Equatable, Sendable {
     case settings(SettingsTab)
     case rules
     case connections
+    /// The Proxy Manager (spec 12.13).
+    case proxies
     /// The main window with this subscription selected.
     case group(UUID)
 
@@ -81,6 +83,7 @@ enum WindowRequest: Equatable, Sendable {
         case .main: "main"
         case .rules: "rules"
         case .connections: "connections"
+        case .proxies: "proxies"
         case .group(let id): "group:\(id.uuidString)"
         case .settings(let tab): "settings:\(tab.rawValue)"
         }
@@ -96,6 +99,8 @@ enum WindowRequest: Equatable, Sendable {
             self = .group(id)
         } else if code == "connections" {
             self = .connections
+        } else if code == "proxies" {
+            self = .proxies
         } else {
             self = .main
         }
