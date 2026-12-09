@@ -201,6 +201,16 @@ final class ProxyManager {
         if on.contains(where: { !$0.target.isPinned }) { restartMainCore() }
     }
 
+    func startAll() {
+        let off = endpoints.filter { !$0.enabled }
+        guard !off.isEmpty else { return }
+        for i in endpoints.indices { endpoints[i].enabled = true }
+        persist()
+        for endpoint in endpoints where off.contains(where: { $0.id == endpoint.id }) && endpoint.target.isPinned { startStandalone(endpoint) }
+        if off.contains(where: { !$0.target.isPinned }) { restartMainCore() }
+        startStats()
+    }
+
     /// At launch: starts the pinned proxies that were on. "Active server" ones start with the main connection.
     func restore() {
         for endpoint in endpoints where endpoint.enabled && endpoint.target.isPinned { startStandalone(endpoint) }

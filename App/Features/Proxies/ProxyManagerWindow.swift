@@ -15,38 +15,57 @@ struct ProxyManagerWindow: View {
         Group {
             if manager.endpoints.isEmpty {
                 ContentUnavailableView {
-                    Label("No Proxies", systemImage: "server.rack")
+                    Label("No Proxies", systemImage: "point.3.connected.trianglepath.dotted")
                 } description: {
                     Text("A proxy is a local port with its own server and rules: point a browser extension, Telegram or a second browser at it, and its traffic follows those rules instead of the main ones.")
                 } actions: {
-                    Button("Add Proxy") { add() }
+                    Button("Add Proxy") { add() }.buttonStyle(.borderedProminent)
                 }
             } else {
                 List(selection: $selection) {
                     ForEach(manager.endpoints) { endpoint in
-                        ProxyManagerRow(endpoint: endpoint) { editing = endpoint; isNew = false }
-                            .tag(endpoint.id)
-                            .contextMenu {
-                                Button("Edit…") { editing = endpoint; isNew = false }
-                                CopyButton("Copy address") { endpoint.address }
-                                Divider()
-                                Button("Delete", role: .destructive) { manager.remove(endpoint.id) }
-                            }
+                        ProxyManagerRow(endpoint: endpoint) { edit(endpoint) }.tag(endpoint.id)
                     }
+                }
+                .listStyle(.inset)
+                .contextMenu(forSelectionType: UUID.self) { ids in
+                    if let id = ids.first, let endpoint = manager.endpoint(id: id) {
+                        Button("Edit…") { edit(endpoint) }
+                        CopyButton("Copy address") { endpoint.address }
+                        Divider()
+                        Button("Delete", role: .destructive) { manager.remove(id) }
+                    }
+                } primaryAction: { ids in
+                    if let id = ids.first, let endpoint = manager.endpoint(id: id) { edit(endpoint) }
                 }
                 .onDeleteCommand { if let selection { manager.remove(selection) } }
             }
         }
         .toolbar {
+            ToolbarItemGroup {
+                Button("Start All", systemImage: "play.fill") { manager.startAll() }
+                    .disabled(!manager.endpoints.contains { !$0.enabled })
+                    .help("Start All")
+                Button("Stop All", systemImage: "stop.fill") { manager.stopAll() }
+                    .disabled(manager.activeCount == 0)
+                    .help("Stop All")
+            }
+            CompatToolbarSpacer()
             ToolbarItem {
-                Button("Add Proxy", systemImage: "plus") { add() }
+                Button("Add Proxy", systemImage: "plus") { add() }.help("Add Proxy")
             }
         }
         .navigationTitle("Proxy Manager")
-        .frame(minWidth: 640, minHeight: 320)
+        .navigationSubtitle(manager.endpoints.isEmpty ? Text(verbatim: "") : Text("\(manager.running.count) of \(manager.endpoints.count) running"))
+        .frame(minWidth: 560, minHeight: 320)
         .sheet(item: $editing) { endpoint in
             ProxyEditor(endpoint: endpoint, isNew: isNew)
         }
+    }
+
+    private func edit(_ endpoint: ProxyEndpoint) {
+        isNew = false
+        editing = endpoint
     }
 
     private func add() {
@@ -56,7 +75,8 @@ struct ProxyManagerWindow: View {
     }
 }
 
-/// One proxy: switch, name, address, target, profile and mode, state and traffic.
+/// One proxy, laid out like a System Settings row: an icon tile coloured by state, name and
+/// details, live traffic, an info button for the editor and the switch at the end.
 private struct ProxyManagerRow: View {
     @Environment(AppModel.self) private var model
     let endpoint: ProxyEndpoint
@@ -65,40 +85,73 @@ private struct ProxyManagerRow: View {
     var body: some View {
         let state = model.proxies.state(of: endpoint)
         HStack(spacing: 12) {
-            Toggle("", isOn: Binding(get: { endpoint.enabled }, set: { on in model.proxies.setEnabled(endpoint.id, on) }))
-                .toggleStyle(.switch).labelsHidden().controlSize(.small)
-                .accessibilityLabel(Text(verbatim: endpoint.name))
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    ProxyStateDot(state: state)
-                    Text(verbatim: endpoint.name).fontWeight(.medium).lineLimit(1)
-                    Text(verbatim: "\(endpoint.listenAddress):\(endpoint.port)")
-                        .font(.callout.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .background(tint(state).gradient, in: .rect(cornerRadius: 8))
+                .help(state.title)
+                .accessibilityLabel(state.title)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: endpoint.name).font(.body.weight(.medium)).lineLimit(1)
+                HStack(spacing: 4) {
+                    Text(verbatim: "\(endpoint.listenAddress):\(String(endpoint.port))")
+                        .monospacedDigit().textSelection(.enabled)
+                    Text(verbatim: "·")
+                    Text(verbatim: summary).lineLimit(1)
                 }
-                Text(verbatim: summary).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                .font(.subheadline).foregroundStyle(.secondary)
                 if case .failed(let message) = state {
-                    Text(verbatim: message).font(.caption).foregroundStyle(.red).lineLimit(2)
+                    Label { Text(verbatim: message) } icon: { Image(systemName: "exclamationmark.triangle.fill") }
+                        .font(.caption).foregroundStyle(.red).lineLimit(2)
                 } else if state == .waiting {
                     Text("Starts when the main connection does.").font(.caption).foregroundStyle(.secondary)
                 }
             }
-            Spacer(minLength: 8)
-            if let rate = model.proxies.rates[endpoint.id] {
-                VStack(alignment: .trailing, spacing: 2) {
-                    Label(rateText(rate.downBytesPerSecond), systemImage: "arrow.down").labelStyle(.titleAndIcon)
-                    Label(rateText(rate.upBytesPerSecond), systemImage: "arrow.up").labelStyle(.titleAndIcon)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if state.isRunning, let rate = model.proxies.rates[endpoint.id] {
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text(verbatim: "↓ " + rateText(rate.downBytesPerSecond))
+                    Text(verbatim: "↑ " + rateText(rate.upBytesPerSecond))
                 }
                 .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                .frame(minWidth: 70, alignment: .trailing)
             }
-            CopyButton("Copy address") { endpoint.address }
-                .labelStyle(.iconOnly).buttonStyle(.borderless).help("Copy address")
-            Button("Edit…", action: edit).buttonStyle(.borderless)
+            Button(action: edit) {
+                Image(systemName: "info.circle").font(.title3)
+            }
+            .buttonStyle(.borderless).foregroundStyle(.secondary)
+            .help("Edit…").accessibilityLabel(Text("Edit Proxy"))
+            Toggle("", isOn: Binding(get: { endpoint.enabled }, set: { on in model.proxies.setEnabled(endpoint.id, on) }))
+                .toggleStyle(.switch).labelsHidden().controlSize(.mini)
+                .accessibilityLabel(Text(verbatim: endpoint.name))
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 6)
+        .contentShape(.rect)
     }
 
+    private var symbol: String {
+        switch endpoint.target {
+        case .activeServer: "bolt.horizontal.fill"
+        case .server: "server.rack"
+        case .group: "square.stack.3d.up.fill"
+        }
+    }
+
+    private func tint(_ state: ProxyManager.State) -> Color {
+        switch state {
+        case .running: .green
+        case .failed: .red
+        case .starting, .waiting: .orange
+        case .off: .gray
+        }
+    }
+
+    /// Server (left out when the proxy is named after it), rules and mode.
     private var summary: String {
-        [model.proxyTargetTitle(endpoint), model.ruleProfileTitle(endpoint.ruleProfile), endpoint.mode.title].joined(separator: " · ")
+        let target = model.proxyTargetTitle(endpoint)
+        return ([target == endpoint.name ? nil : target, model.ruleProfileTitle(endpoint.ruleProfile), endpoint.mode.title] as [String?])
+            .compactMap { $0 }.joined(separator: " · ")
     }
 
     private func rateText(_ bytes: Double) -> String {
