@@ -239,7 +239,7 @@ struct ProxyEditor: View {
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(isNew ? "Add" : "Save") {
                     endpoint.targetName = model.proxyTargetTitle(endpoint)
-                    model.proxies.save(endpoint, password: endpoint.allowLAN ? password : "")
+                    model.proxies.save(endpoint, password: endpoint.allowLAN ? password : nil)
                     dismiss()
                 }
                 .buttonStyle(.borderedProminent)

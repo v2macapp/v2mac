@@ -41,6 +41,8 @@ final class ProxyManager {
     @ObservationIgnored private var reported: Set<UUID> = []
     /// Proxies that could not start before a core was asked to run them, with the reason.
     private(set) var startFailures: [UUID: String] = [:]
+    /// Proxies whose new password could not be saved: they stay off rather than run with the old one.
+    @ObservationIgnored private var passwordWriteFailures: [UUID: String] = [:]
     @ObservationIgnored private var statsTask: Task<Void, Never>?
     @ObservationIgnored private var lastCounters: [UUID: TrafficSnapshot] = [:]
 
@@ -95,6 +97,10 @@ final class ProxyManager {
 
     /// `inbound`, or nil with the reason kept as the proxy's state.
     private func checkedInbound(_ endpoint: ProxyEndpoint) -> InboundSettings? {
+        if let failure = passwordWriteFailures[endpoint.id] {
+            startFailures[endpoint.id] = failure
+            return nil
+        }
         do {
             let inbound = try inbound(endpoint)
             if startFailures[endpoint.id] != nil { startFailures[endpoint.id] = nil }
@@ -145,7 +151,7 @@ final class ProxyManager {
         let servers = servers.filter { server in !endpoints.contains { $0.target == .server(server.id) } }
         for (server, port) in zip(servers, plannedPorts(count: servers.count, from: firstPort, allowLAN: allowLAN)) {
             save(ProxyEndpoint(name: server.name, port: port, allowLAN: allowLAN, username: allowLAN ? username : "",
-                               target: .server(server.id), targetName: server.name), password: allowLAN ? password : "")
+                               target: .server(server.id), targetName: server.name), password: allowLAN ? password : nil)
         }
     }
 
@@ -155,13 +161,18 @@ final class ProxyManager {
     func save(_ endpoint: ProxyEndpoint, password: String?) {
         let old = self.endpoint(id: endpoint.id)
         if let password {
-            do { try Prefs.setProxyEndpointPassword(password, for: endpoint) }
-            catch { startFailures[endpoint.id] = error.localizedDescription }
+            do {
+                try Prefs.setProxyEndpointPassword(password, for: endpoint)
+                passwordWriteFailures[endpoint.id] = nil
+            } catch {
+                passwordWriteFailures[endpoint.id] = String(localized: "The proxy's password could not be saved. Check Secret storage in General settings.")
+            }
         }
         if let index = endpoints.firstIndex(where: { $0.id == endpoint.id }) { endpoints[index] = endpoint } else { endpoints.append(endpoint) }
         persist()
         reported.remove(endpoint.id)
-        if !endpoint.enabled || password != nil { startFailures[endpoint.id] = nil }
+        // `checkedInbound` sets it again when the proxy still cannot start.
+        startFailures[endpoint.id] = nil
         apply(old: old, new: endpoint)
     }
 
@@ -176,6 +187,7 @@ final class ProxyManager {
         endpoints.removeAll { $0.id == id }
         persist()
         startFailures[id] = nil
+        passwordWriteFailures[id] = nil
         try? Prefs.setProxyEndpointPassword("", for: endpoint)
         apply(old: endpoint, new: nil)
     }
