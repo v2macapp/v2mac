@@ -2203,18 +2203,23 @@ the group's balancer. Their servers, including those of Via rules, are let throu
 before they start. They run while the main connection is off, a crash stays inside them, and a
 change to the rules restarts them.
 
-**Where it appears.** The Proxy Manager window (`proxies`): a row per proxy with a switch, state,
-address, server, profile and traffic, **+** to add, and an editor sheet that only picks from
-existing servers, groups and profiles (**Edit Rules…** opens the Rules window). A **Proxies**
-button with the number on (red when one failed) sits beside Connections in the sidebar tools and,
-icon only, in the menu bar panel's bottom row; the panel lists proxies that are on as a card. The
+**Where it appears.** The Proxy Manager window (`proxies`): first the **Default proxy** (the main
+port; its switch connects and disconnects, its info button opens Settings → Proxy), then a row per
+proxy with its switch first, name, address, server, profile and traffic (dimmed while off), and an
+info button (or double-click) for the editor sheet, which only picks from existing servers, groups
+and profiles (**Edit Rules…** opens the Rules window). The toolbar has **Start All**, **Stop All**
+and **+**; the subtitle counts the running ones. A **Proxies** button with the number running (red
+when one failed) sits under Settings in the sidebar tools and, icon only, in the menu bar panel's
+bottom row; the panel lists proxies that are on as a card. The
 **Servers** menu has a **Proxies** submenu (copy address, stop, Stop All, Open Proxy Manager…).
 A server row shows a port badge for a proxy pinned to it. **Create Proxy Servers…** (⇧⌘P) on
 selected servers adds one pinned proxy per server from a first port.
 
 **Traffic and connections.** Rates come from the main core's inbound counters
 (`inbound>>>px-…>>>traffic`) for in-core proxies and from each pinned process's metrics. The
-Connections window (12.10) has a **Proxy** column and a filter by proxy. `RuleTester` takes an
+Connections window (12.10) has a **Proxy** column and **Proxy** and **Rule** filter buttons. Pinned
+cores log their accepted connections too; `ProxyServerService.onAccess` hands them to the watcher
+under the proxy's tag, matched against that core's own routing. `RuleTester` takes an
 inbound tag, so a test can ask where a request through a given port would go.
 
 **Outside the window.** CLI: `v2mac proxy list`, `proxy add [--name] [--port] [--server ID |
