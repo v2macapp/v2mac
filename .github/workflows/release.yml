@@ -133,8 +133,22 @@ jobs:
           # The website's Download button uses releases/latest/download/V2Mac.dmg, which needs a name without the version.
           cp "dist/V2Mac-${{ steps.v.outputs.version }}.dmg" "$RUNNER_TEMP/V2Mac.dmg"
           cp "dist/V2Mac-${{ steps.v.outputs.version }}-intel.dmg" "$RUNNER_TEMP/V2Mac-Intel.dmg"
-          gh release create "${{ steps.v.outputs.tag }}" dist/*.dmg "$RUNNER_TEMP/V2Mac.dmg" "$RUNNER_TEMP/V2Mac-Intel.dmg" dist/*.sha256 dist/*.sig dist/update/* dist/update-intel/* \
-            --title "V2Mac ${{ steps.v.outputs.version }}" --notes-file notes.md
+          TAG="${{ steps.v.outputs.tag }}"
+          # A draft first: the updater's 200+ files in one burst trip GitHub's secondary rate limit, so they
+          # go up in groups of 20 with a pause (and retries), and the release is published only once all are there.
+          gh release create "$TAG" dist/*.dmg "$RUNNER_TEMP/V2Mac.dmg" "$RUNNER_TEMP/V2Mac-Intel.dmg" dist/*.sha256 dist/*.sig \
+            --draft --title "V2Mac ${{ steps.v.outputs.version }}" --notes-file notes.md
+          find dist/update dist/update-intel -type f | sort > "$RUNNER_TEMP/assets.txt"
+          split -l 20 "$RUNNER_TEMP/assets.txt" "$RUNNER_TEMP/group-"
+          for group in "$RUNNER_TEMP"/group-*; do
+            for try in 1 2 3 4 5; do
+              xargs gh release upload "$TAG" --clobber < "$group" && break
+              [[ $try == 5 ]] && exit 1
+              sleep 90
+            done
+            sleep 5
+          done
+          gh release edit "$TAG" --draft=false --latest
 
       # Rebuilds the website with the new version and notes. Needs a SITE_TOKEN secret that can write
       # contents of v2macapp/v2macapp.github.io. The release is out, so a failure here only warns.
