@@ -95436,82 +95436,6 @@
         }
       }
     },
-    "Where apps that were set to use V2Mac's proxy port themselves go, before any rule. Not used while the system proxy is on, since then every app comes through that port." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "برنامه‌هایی که خودشان برای استفاده از پورت پروکسی V2Mac تنظیم شده‌اند، پیش از هر قانونی به کجا بروند. وقتی پروکسی سیستم روشن است استفاده نمی‌شود، چون آن‌وقت همهٔ برنامه‌ها از این پورت می‌آیند."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Куда идут приложения, сами настроенные на порт прокси V2Mac, до любых правил. Не действует при включённом системном прокси: тогда через этот порт идут все приложения."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自行设置为使用 V2Mac 代理端口的应用在任何规则之前的去向。系统代理开启时不使用，因为那时所有应用都经过该端口。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المسار الذي تسلكه التطبيقات المضبوطة بنفسها لاستخدام منفذ وكيل V2Mac، قبل أي قاعدة. لا يُستخدم أثناء تشغيل وكيل النظام، لأن كل تطبيق يمر عبر ذلك المنفذ حينها."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đích đến của ứng dụng được tự cấu hình dùng cổng proxy V2Mac, trước mọi quy tắc. Không dùng khi proxy hệ thống bật vì lúc đó mọi ứng dụng đều đi qua cổng này."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自行設定為使用 V2Mac 代理端口的應用在任何規則之前的去向。系統代理開啓時不使用，因為那時所有應用都經過該端口。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "မည်သည့်စည်းမျဉ်းမဆို မစစ်မီ V2Mac ၏ ပရောက်စီပေါ့တ်ကို ကိုယ်တိုင်သုံးရန် သတ်မှတ်ထားသော အက်ပ်များ သွားမည့်နေရာ။ စနစ်ပရောက်စီဖွင့်ထားလျှင် အက်ပ်အားလုံးက ထိုပေါ့တ်မှ ဝင်လာသဖြင့် ဤအရာကို မသုံးပါ။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V2Mac'in proxy bağlantı noktasını kullanacak şekilde ayarlanmış uygulamaların kurallardan önce gittiği yer. Sistem proxy'si açıkken tüm uygulamalar bu bağlantı noktasından geldiği için kullanılmaz."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destination du trafic des apps configurées individuellement pour utiliser le port proxy de V2Mac, avant toute règle. Ce réglage ne s’applique pas quand le proxy système est activé, car toutes les apps passent alors par ce port."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کسی بھی قاعدے سے پہلے، وہ ایپس یہاں جاتی ہیں جنہیں خود V2Mac کی پراکسی پورٹ استعمال کرنے کے لیے مقرر کیا گیا ہو۔ سسٹم پراکسی فعال ہونے پر استعمال نہیں ہوتا، کیونکہ تب ہر ایپ اسی پورٹ سے آتی ہے۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O destino das aplicações configuradas individualmente para usar a porta proxy do V2Mac, antes de qualquer regra. Não se aplica com o proxy do sistema ativo, pois nesse caso todas as aplicações passam por essa porta."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Weg für Apps, die selbst auf den Proxy-Port von V2Mac eingestellt wurden, vor allen Regeln. Bei aktivem System-Proxy nicht verwendet, da dann alle Apps diesen Port nutzen."
-          }
-        }
-      }
-    },
     "Where it goes" : {
       "localizations" : {
         "fa" : {
@@ -106726,82 +106650,6 @@
         }
       }
     },
-    "Each server gets its own local proxy (SOCKS5 and HTTP on one port), beside the main connection. All traffic through a proxy goes to its server." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هر سرور، کنار اتصال اصلی، پراکسی محلی خودش را می‌گیرد (SOCKS5 و HTTP روی یک پورت). همهٔ ترافیک هر پراکسی به سرور خودش می‌رود."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每台服务器都会在主连接之外获得自己的本地代理（SOCKS5 和 HTTP 共用一个端口）。经过代理的所有流量都发往其服务器。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Каждый сервер получает свой локальный прокси (SOCKS5 и HTTP на одном порту) в дополнение к основному подключению. Весь трафик через прокси идёт на его сервер."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每台伺服器都會在主連線之外取得自己的本機代理（SOCKS5 與 HTTP 共用一個連接埠）。經過代理的所有流量都會送往其伺服器。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يحصل كل خادم على وكيل محلي خاص به (SOCKS5 وHTTP على منفذ واحد) بجانب الاتصال الرئيسي. كل حركة المرور عبر الوكيل تذهب إلى خادمه."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeder Server erhält neben der Hauptverbindung einen eigenen lokalen Proxy (SOCKS5 und HTTP auf einem Port). Der gesamte Verkehr über einen Proxy geht zu dessen Server."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chaque serveur reçoit son propre proxy local (SOCKS5 et HTTP sur un seul port), en plus de la connexion principale. Tout le trafic d'un proxy passe par son serveur."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada servidor recebe seu próprio proxy local (SOCKS5 e HTTP em uma porta), além da conexão principal. Todo o tráfego de um proxy vai para o seu servidor."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Her sunucu, ana bağlantının yanında kendi yerel proxy'sini alır (tek portta SOCKS5 ve HTTP). Bir proxy'den geçen tüm trafik onun sunucusuna gider."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ہر سرور کو مرکزی کنکشن کے ساتھ اپنی مقامی پراکسی ملتی ہے (ایک پورٹ پر SOCKS5 اور HTTP)۔ پراکسی کی تمام ٹریفک اسی کے سرور پر جاتی ہے۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mỗi máy chủ có proxy cục bộ riêng (SOCKS5 và HTTP trên một cổng), bên cạnh kết nối chính. Mọi lưu lượng qua một proxy đều đi tới máy chủ của nó."
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ဆာဗာတစ်ခုစီသည် ပင်မချိတ်ဆက်မှုဘေးတွင် ကိုယ်ပိုင် local proxy (port တစ်ခုတည်းတွင် SOCKS5 နှင့် HTTP) ရရှိသည်။ proxy မှတစ်ဆင့် traffic အားလုံးသည် ၎င်း၏ဆာဗာသို့ သွားသည်။"
-          }
-        }
-      }
-    },
     "First port" : {
       "localizations" : {
         "fa" : {
@@ -108090,6 +107938,3578 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "လည်ပတ်နေသော ပရောက်စီဆာဗာ မရှိပါ"
+          }
+        }
+      }
+    },
+    "A proxy failed" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک پراکسی از کار افتاد"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокси не работает"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理失敗"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشل وكيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Proxy ist fehlgeschlagen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un proxy a échoué"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um proxy falhou"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir proxy başarısız oldu"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایک پراکسی ناکام ہو گئی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một proxy bị lỗi"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီတစ်ခု မအောင်မြင်ပါ"
+          }
+        }
+      }
+    },
+    "A proxy is a local port with its own server and rules: point a browser extension, Telegram or a second browser at it, and its traffic follows those rules instead of the main ones." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی یک پورت محلی با سرور و قانون‌های خودش است: افزونهٔ مرورگر، تلگرام یا مرورگر دوم را به آن بدهید تا ترافیکش به‌جای قانون‌های اصلی از همین قانون‌ها پیروی کند."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокси — это локальный порт со своим сервером и правилами: направьте на него расширение браузера, Telegram или второй браузер, и их трафик пойдёт по этим правилам вместо основных."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理是一个拥有自己服务器和规则的本地端口：让浏览器扩展、Telegram 或另一个浏览器使用它，其流量就会遵循这些规则而不是主规则。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理是一個擁有自己伺服器與規則的本機連接埠：讓瀏覽器延伸功能、Telegram 或另一個瀏覽器使用它，其流量就會依照這些規則而非主要規則。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوكيل منفذ محلي له خادمه وقواعده: وجّه إليه إضافة متصفح أو تيليجرام أو متصفحًا ثانيًا، فتتبع حركته هذه القواعد بدل القواعد الرئيسية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Proxy ist ein lokaler Port mit eigenem Server und eigenen Regeln: Richte eine Browser-Erweiterung, Telegram oder einen zweiten Browser darauf, und deren Verkehr folgt diesen Regeln statt den Hauptregeln."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un proxy est un port local avec son propre serveur et ses propres règles : pointez-y une extension de navigateur, Telegram ou un second navigateur, et leur trafic suit ces règles au lieu des règles principales."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um proxy é uma porta local com servidor e regras próprios: aponte para ele uma extensão do navegador, o Telegram ou um segundo navegador, e o tráfego segue essas regras em vez das principais."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy, kendi sunucusu ve kuralları olan yerel bir porttur: bir tarayıcı eklentisini, Telegram'ı veya ikinci bir tarayıcıyı ona yönlendirin, trafiği ana kurallar yerine bu kuralları izler."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی ایک مقامی پورٹ ہے جس کا اپنا سرور اور قواعد ہوتے ہیں: براؤزر ایکسٹینشن، ٹیلیگرام یا دوسرا براؤزر اس پر لگائیں، تو اس کی ٹریفک مرکزی قواعد کے بجائے انہی قواعد پر چلے گی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy là một cổng cục bộ có máy chủ và quy tắc riêng: trỏ tiện ích trình duyệt, Telegram hoặc trình duyệt thứ hai vào đó, lưu lượng của chúng sẽ theo các quy tắc này thay vì quy tắc chính."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီဆိုသည်မှာ ကိုယ်ပိုင်ဆာဗာနှင့် စည်းမျဉ်းများပါသော local port တစ်ခုဖြစ်သည်။ browser extension၊ Telegram သို့မဟုတ် ဒုတိယ browser ကို ၎င်းသို့ ညွှန်ပါက ၎င်းတို့၏ traffic သည် ပင်မစည်းမျဉ်းများအစား ဤစည်းမျဉ်းများကို လိုက်နာမည်။"
+          }
+        }
+      }
+    },
+    "Add Proxy" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افزودن پراکسی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入代理"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة وكيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy hinzufügen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un proxy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar proxy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy ekle"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی شامل کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ ထည့်ရန်"
+          }
+        }
+      }
+    },
+    "Another proxy uses this port." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی دیگری از این پورت استفاده می‌کند."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот порт занят другим прокси."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一个代理正在使用此端口。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一個代理正在使用此連接埠。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وكيل آخر يستخدم هذا المنفذ."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein anderer Proxy nutzt diesen Port."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un autre proxy utilise ce port."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro proxy usa esta porta."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu portu başka bir proxy kullanıyor."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ پورٹ کوئی اور پراکسی استعمال کر رہی ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một proxy khác đang dùng cổng này."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤ port ကို အခြားပရောက်စီက သုံးနေသည်။"
+          }
+        }
+      }
+    },
+    "As the mode says" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طبق حالت"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в режиме"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按模式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依模式"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسب الوضع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie der Modus es vorgibt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon le mode"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conforme o modo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moda göre"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موڈ کے مطابق"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo chế độ"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မုဒ်အတိုင်း"
+          }
+        }
+      }
+    },
+    "Block QUIC, Block STUN and local network traffic going direct apply to every proxy. The Rules window edits a profile when it is the active one." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسدود کردن QUIC، مسدود کردن STUN و مستقیم رفتن ترافیک شبکهٔ محلی برای همهٔ پراکسی‌ها اعمال می‌شود. پنجرهٔ قانون‌ها پروفایلی را ویرایش می‌کند که فعال باشد."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокировка QUIC, блокировка STUN и прямой путь для локальной сети действуют для всех прокси. Окно «Правила» редактирует профиль, когда он активен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阻止 QUIC、阻止 STUN 以及本地网络流量直连适用于每个代理。规则窗口编辑的是当前启用的配置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阻擋 QUIC、阻擋 STUN 以及本機網路流量直連適用於每個代理。規則視窗編輯的是目前啟用的設定檔。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حظر QUIC وحظر STUN ومرور حركة الشبكة المحلية مباشرة تنطبق على كل وكيل. نافذة القواعد تحرر الملف الشخصي عندما يكون هو النشط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC blockieren, STUN blockieren und direkter Verkehr im lokalen Netz gelten für jeden Proxy. Das Regeln-Fenster bearbeitet ein Profil, wenn es das aktive ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer QUIC, Bloquer STUN et le trafic du réseau local en direct s’appliquent à chaque proxy. La fenêtre Règles modifie un profil lorsqu’il est actif."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquear QUIC, Bloquear STUN e o tráfego da rede local direto valem para todos os proxies. A janela Regras edita um perfil quando ele é o ativo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC'i engelle, STUN'u engelle ve yerel ağ trafiğinin doğrudan gitmesi her proxy için geçerlidir. Kurallar penceresi bir profili etkin olduğunda düzenler."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC بلاک، STUN بلاک اور مقامی نیٹ ورک ٹریفک کا براہ راست جانا ہر پراکسی پر لاگو ہوتا ہے۔ قواعد کی ونڈو پروفائل تب ترمیم کرتی ہے جب وہ فعال ہو۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chặn QUIC, Chặn STUN và lưu lượng mạng cục bộ đi thẳng áp dụng cho mọi proxy. Cửa sổ Quy tắc sửa một hồ sơ khi nó đang được dùng."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIC ပိတ်ခြင်း၊ STUN ပိတ်ခြင်းနှင့် local network traffic တိုက်ရိုက်သွားခြင်းတို့သည် ပရောက်စီတိုင်းတွင် သက်ရောက်သည်။ စည်းမျဉ်းဝင်းဒိုးသည် active ဖြစ်နေသော profile ကိုသာ ပြင်သည်။"
+          }
+        }
+      }
+    },
+    "Choose a port from 1024 to 65535." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پورتی از ۱۰۲۴ تا ۶۵۵۳۵ انتخاب کنید."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите порт от 1024 до 65535."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择 1024 到 65535 之间的端口。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇 1024 到 65535 之間的連接埠。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر منفذًا من 1024 إلى 65535."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Port von 1024 bis 65535."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un port entre 1024 et 65535."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma porta de 1024 a 65535."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1024 ile 65535 arasında bir port seçin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1024 سے 65535 تک کوئی پورٹ منتخب کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn một cổng từ 1024 đến 65535."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1024 မှ 65535 အတွင်း port တစ်ခု ရွေးပါ။"
+          }
+        }
+      }
+    },
+    "Edit Proxy" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویرایش پراکسی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯代理"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحرير الوكيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy bearbeiten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le proxy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar proxy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'yi düzenle"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی میں ترمیم"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sửa proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ ပြင်ရန်"
+          }
+        }
+      }
+    },
+    "Edit Rules…" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویرایش قانون‌ها…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить правила…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑规则…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯規則…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحرير القواعد…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln bearbeiten …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les règles…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar regras…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuralları düzenle…"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قواعد میں ترمیم…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sửa quy tắc…"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "စည်းမျဉ်းများ ပြင်ရန်…"
+          }
+        }
+      }
+    },
+    "Failed" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناموفق"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falhou"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başarısız"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناکام"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thất bại"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မအောင်မြင်ပါ"
+          }
+        }
+      }
+    },
+    "Fastest in %@" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سریع‌ترین در %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самый быстрый в %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 中最快的"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 中最快的"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأسرع في %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnellster in %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus rapide de %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O mais rápido em %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ içinde en hızlı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ میں سب سے تیز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhanh nhất trong %@"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ထဲတွင် အမြန်ဆုံး"
+          }
+        }
+      }
+    },
+    "Filter by proxy" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فیلتر بر اساس پراکسی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр по прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按代理筛选"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依代理篩選"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التصفية حسب الوكيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Proxy filtern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer par proxy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar por proxy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'ye göre filtrele"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی کے لحاظ سے فلٹر"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lọc theo proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီအလိုက် စစ်ထုတ်ရန်"
+          }
+        }
+      }
+    },
+    "Main" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اصلی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основной"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主連線"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرئيسي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haupt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principal"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرکزی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မ"
+          }
+        }
+      }
+    },
+    "Main connection" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال اصلی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основное подключение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主連線"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال الرئيسي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hauptverbindung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion principale"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexão principal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana bağlantı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرکزی کنکشن"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối chính"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မချိတ်ဆက်မှု"
+          }
+        }
+      }
+    },
+    "Missing group" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گروه پیدا نشد"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группа не найдена"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分组已不存在"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組已不存在"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجموعة مفقودة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppe fehlt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupe introuvable"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupo ausente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup bulunamadı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گروپ موجود نہیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiếu nhóm"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အုပ်စု မရှိတော့ပါ"
+          }
+        }
+      }
+    },
+    "Missing server" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرور پیدا نشد"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер не найден"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器已不存在"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伺服器已不存在"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خادم مفقود"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server fehlt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur introuvable"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor ausente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu bulunamadı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرور موجود نہیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiếu máy chủ"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဆာဗာ မရှိတော့ပါ"
+          }
+        }
+      }
+    },
+    "No Proxies" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی‌ای نیست"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有代理"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد وكلاء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Proxys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun proxy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum proxy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy yok"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کوئی پراکسی نہیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ မရှိပါ"
+          }
+        }
+      }
+    },
+    "No Proxies Running" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هیچ پراکسی‌ای در حال اجرا نیست"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет запущенных прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有正在运行的代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有正在執行的代理"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يعمل أي وكيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Proxys aktiv"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun proxy en cours"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum proxy em execução"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışan proxy yok"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کوئی پراکسی نہیں چل رہی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có proxy nào đang chạy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "လည်ပတ်နေသော ပရောက်စီ မရှိပါ"
+          }
+        }
+      }
+    },
+    "Open Proxy Manager…" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز کردن مدیر پراکسی…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть менеджер прокси…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开代理管理器…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開代理管理器…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح مدير الوكلاء…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy-Manager öffnen …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le gestionnaire de proxys…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir gerenciador de proxies…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy Yöneticisini aç…"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی مینیجر کھولیں…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Trình quản lý proxy…"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီမန်နေဂျာ ဖွင့်ရန်…"
+          }
+        }
+      }
+    },
+    "Port %@ is in use." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پورت %@ در حال استفاده است."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порт %@ занят."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端口 %@ 已被占用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連接埠 %@ 已被占用。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنفذ %@ قيد الاستخدام."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %@ ist belegt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le port %@ est utilisé."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A porta %@ está em uso."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ portu kullanımda."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پورٹ %@ استعمال میں ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cổng %@ đang được dùng."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "port %@ ကို သုံးနေသည်။"
+          }
+        }
+      }
+    },
+    "Port %@ is the main proxy port." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پورت %@ پورت پراکسی اصلی است."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порт %@ — основной порт прокси."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端口 %@ 是主代理端口。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連接埠 %@ 是主代理連接埠。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنفذ %@ هو منفذ الوكيل الرئيسي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %@ ist der Haupt-Proxy-Port."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le port %@ est le port proxy principal."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A porta %@ é a porta proxy principal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ portu ana proxy portudur."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پورٹ %@ مرکزی پراکسی پورٹ ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cổng %@ là cổng proxy chính."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "port %@ သည် ပင်မပရောက်စီ port ဖြစ်သည်။"
+          }
+        }
+      }
+    },
+    "Proxies" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی‌ها"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوكلاء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxys"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxies"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'ler"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسیاں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီများ"
+          }
+        }
+      }
+    },
+    "Proxy %lld" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокси %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理 %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理 %lld"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوكيل %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy %lld"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy %lld"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy %lld"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ %lld"
+          }
+        }
+      }
+    },
+    "Proxy Manager" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدیر پراکسی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Менеджер прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理管理器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理管理器"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدير الوكلاء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy-Manager"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionnaire de proxys"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciador de proxies"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy Yöneticisi"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی مینیجر"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trình quản lý proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီမန်နေဂျာ"
+          }
+        }
+      }
+    },
+    "Proxy “%@” failed" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی «%@» از کار افتاد"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокси «%@» не работает"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理“%@”失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代理「%@」失敗"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشل الوكيل «%@»"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy „%@“ ist fehlgeschlagen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le proxy « %@ » a échoué"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O proxy “%@” falhou"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” proxy'si başarısız oldu"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی “%@” ناکام ہو گئی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy “%@” bị lỗi"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ “%@” မအောင်မြင်ပါ"
+          }
+        }
+      }
+    },
+    "Runs inside the main connection and follows its server. Saving restarts the main connection once, which drops its open connections." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داخل اتصال اصلی اجرا می‌شود و سرور آن را دنبال می‌کند. ذخیره کردن، اتصال اصلی را یک بار از نو راه می‌اندازد و اتصال‌های باز آن قطع می‌شوند."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает внутри основного подключения и следует за его сервером. Сохранение один раз перезапустит основное подключение, и его открытые соединения оборвутся."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在主连接内运行，并跟随其服务器。保存会重启一次主连接，其打开的连接会断开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在主連線內執行，並跟隨其伺服器。儲存會重新啟動一次主連線，其開啟的連線會中斷。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل داخل الاتصال الرئيسي ويتبع خادمه. الحفظ يعيد تشغيل الاتصال الرئيسي مرة واحدة، فتنقطع اتصالاته المفتوحة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft in der Hauptverbindung und folgt deren Server. Beim Sichern startet die Hauptverbindung einmal neu, ihre offenen Verbindungen brechen ab."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne dans la connexion principale et suit son serveur. L’enregistrement redémarre une fois la connexion principale, ce qui coupe ses connexions ouvertes."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona dentro da conexão principal e segue o servidor dela. Salvar reinicia a conexão principal uma vez, o que derruba as conexões abertas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana bağlantının içinde çalışır ve onun sunucusunu izler. Kaydetmek ana bağlantıyı bir kez yeniden başlatır, açık bağlantıları kesilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرکزی کنکشن کے اندر چلتی ہے اور اسی کے سرور کی پیروی کرتی ہے۔ محفوظ کرنے سے مرکزی کنکشن ایک بار دوبارہ شروع ہوتا ہے اور اس کے کھلے کنکشن ٹوٹ جاتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy bên trong kết nối chính và theo máy chủ của nó. Lưu sẽ khởi động lại kết nối chính một lần, các kết nối đang mở sẽ bị ngắt."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မချိတ်ဆက်မှုအတွင်း လည်ပတ်ပြီး ၎င်း၏ဆာဗာကို လိုက်သည်။ သိမ်းဆည်းပါက ပင်မချိတ်ဆက်မှုကို တစ်ကြိမ် ပြန်စတင်ပြီး ဖွင့်ထားသော ချိတ်ဆက်မှုများ ပြတ်သွားမည်။"
+          }
+        }
+      }
+    },
+    "Runs on its own, also while the main connection is off. Its servers are let through the kill switch." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جداگانه اجرا می‌شود، حتی وقتی اتصال اصلی خاموش است. سرورهایش از کلید قطع اضطراری عبور داده می‌شوند."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает отдельно, даже когда основное подключение выключено. Его серверы пропускаются через kill switch."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独立运行，主连接关闭时也是如此。其服务器可通过断网保护。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獨立執行，主連線關閉時也是如此。其伺服器可通過斷網保護。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل بمفرده، حتى عندما يكون الاتصال الرئيسي متوقفًا. يُسمح لخوادمه بالمرور عبر مفتاح القطع."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft eigenständig, auch wenn die Hauptverbindung aus ist. Seine Server werden durch den Kill Switch gelassen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne seul, même quand la connexion principale est coupée. Ses serveurs passent le kill switch."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona sozinho, mesmo com a conexão principal desligada. Os servidores dele passam pelo kill switch."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana bağlantı kapalıyken de kendi başına çalışır. Sunucularının kill switch'ten geçmesine izin verilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الگ سے چلتی ہے، مرکزی کنکشن بند ہونے پر بھی۔ اس کے سرورز کو کِل سوئچ سے گزرنے دیا جاتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy độc lập, kể cả khi kết nối chính tắt. Máy chủ của nó được cho qua kill switch."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မချိတ်ဆက်မှု ပိတ်ထားချိန်တွင်ပင် သီးခြားလည်ပတ်သည်။ ၎င်း၏ဆာဗာများကို kill switch မှ ဖြတ်ခွင့်ပြုသည်။"
+          }
+        }
+      }
+    },
+    "Same as main" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مانند اصلی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в основном"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与主连接相同"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與主連線相同"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثل الرئيسي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie Hauptverbindung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme la principale"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igual à principal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana ile aynı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرکزی جیسا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giống kết nối chính"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မနှင့် တူညီ"
+          }
+        }
+      }
+    },
+    "Sent when a proxy of the Proxy Manager cannot start or stops working." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی یکی از پراکسی‌های مدیر پراکسی نتواند شروع شود یا از کار بیفتد فرستاده می‌شود."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приходит, когда прокси из менеджера прокси не может запуститься или перестаёт работать."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当代理管理器中的代理无法启动或停止工作时发送。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當代理管理器中的代理無法啟動或停止運作時傳送。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل عندما يتعذر تشغيل وكيل من مدير الوكلاء أو يتوقف عن العمل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gesendet, wenn ein Proxy des Proxy-Managers nicht starten kann oder ausfällt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyée quand un proxy du gestionnaire ne peut pas démarrer ou cesse de fonctionner."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviada quando um proxy do gerenciador não consegue iniciar ou para de funcionar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy Yöneticisindeki bir proxy başlayamadığında veya çalışmayı bıraktığında gönderilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جب پراکسی مینیجر کی کوئی پراکسی شروع نہ ہو سکے یا کام کرنا چھوڑ دے تب بھیجی جاتی ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi khi một proxy trong Trình quản lý proxy không khởi động được hoặc ngừng hoạt động."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီမန်နေဂျာ၏ ပရောက်စီတစ်ခု မစတင်နိုင်ပါက သို့မဟုတ် အလုပ်မလုပ်တော့ပါက ပို့သည်။"
+          }
+        }
+      }
+    },
+    "Started %@." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ شروع شد."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ запущен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已启动 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已啟動 %@。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تشغيل %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gestartet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ démarré."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ iniciado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ başlatıldı."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ شروع ہو گئی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã bật %@."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ကို စတင်ပြီး။"
+          }
+        }
+      }
+    },
+    "Starts or stops one of the Proxy Manager's proxies." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یکی از پراکسی‌های مدیر پراکسی را روشن یا خاموش می‌کند."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускает или останавливает один из прокси менеджера прокси."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动或停止代理管理器中的一个代理。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟動或停止代理管理器中的一個代理。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشغّل أو يوقف أحد وكلاء مدير الوكلاء."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet oder stoppt einen Proxy des Proxy-Managers."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarre ou arrête un proxy du gestionnaire de proxys."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia ou para um proxy do gerenciador de proxies."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy Yöneticisindeki bir proxy'yi başlatır veya durdurur."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی مینیجر کی کسی پراکسی کو شروع یا بند کرتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật hoặc tắt một proxy trong Trình quản lý proxy."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီမန်နေဂျာ၏ ပရောက်စီတစ်ခုကို စတင် သို့မဟုတ် ရပ်သည်။"
+          }
+        }
+      }
+    },
+    "Starts when the main connection does." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همراه با اتصال اصلی شروع می‌شود."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустится вместе с основным подключением."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随主连接一起启动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隨主連線一起啟動。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبدأ مع الاتصال الرئيسي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet mit der Hauptverbindung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarre avec la connexion principale."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia junto com a conexão principal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana bağlantıyla birlikte başlar."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرکزی کنکشن کے ساتھ شروع ہوتی ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khởi động cùng kết nối chính."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မချိတ်ဆက်မှုနှင့်အတူ စတင်မည်။"
+          }
+        }
+      }
+    },
+    "Stopped %@." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ متوقف شد."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ остановлен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已停止 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已停止 %@。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم إيقاف %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gestoppt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ arrêté."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ parado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ durduruldu."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ بند ہو گئی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tắt %@."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ကို ရပ်ပြီး။"
+          }
+        }
+      }
+    },
+    "That proxy is no longer in V2Mac." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آن پراکسی دیگر در V2Mac نیست."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этого прокси больше нет в V2Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该代理已不在 V2Mac 中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該代理已不在 V2Mac 中。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يعد هذا الوكيل في V2Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Proxy ist nicht mehr in V2Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce proxy n’est plus dans V2Mac."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esse proxy não está mais no V2Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu proxy artık V2Mac'te yok."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وہ پراکسی اب V2Mac میں نہیں ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy đó không còn trong V2Mac."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ထိုပရောက်စီ V2Mac တွင် မရှိတော့ပါ။"
+          }
+        }
+      }
+    },
+    "The proxy's group has no servers." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گروه این پراکسی سروری ندارد."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В группе этого прокси нет серверов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该代理的分组没有服务器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該代理的群組沒有伺服器。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجموعة هذا الوكيل لا تحتوي على خوادم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gruppe des Proxys hat keine Server."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le groupe du proxy n’a aucun serveur."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo do proxy não tem servidores."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'nin grubunda sunucu yok."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس پراکسی کے گروپ میں کوئی سرور نہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhóm của proxy không có máy chủ."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ၏ အုပ်စုတွင် ဆာဗာ မရှိပါ။"
+          }
+        }
+      }
+    },
+    "The proxy's password could not be read. Check Secret storage in General settings." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز این پراکسی خوانده نشد. «ذخیره‌سازی رمزها» را در تنظیمات عمومی بررسی کنید."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать пароль прокси. Проверьте «Хранение секретов» в основных настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取该代理的密码。请检查“通用”设置中的“密钥存储”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取該代理的密碼。請檢查「一般」設定中的「密鑰儲存」。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذرت قراءة كلمة مرور الوكيل. تحقق من تخزين الأسرار في الإعدادات العامة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort des Proxys konnte nicht gelesen werden. Prüfe „Geheimnisspeicher“ in den allgemeinen Einstellungen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mot de passe du proxy n’a pas pu être lu. Vérifiez le stockage des secrets dans les réglages généraux."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler a senha do proxy. Verifique o armazenamento de segredos nos ajustes gerais."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'nin parolası okunamadı. Genel ayarlarda Gizli bilgi depolamasını kontrol edin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی کا پاس ورڈ پڑھا نہیں جا سکا۔ جنرل سیٹنگز میں سیکرٹ اسٹوریج دیکھیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được mật khẩu của proxy. Hãy kiểm tra Lưu trữ bí mật trong cài đặt Chung."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ၏ စကားဝှက်ကို မဖတ်နိုင်ပါ။ အထွေထွေ ဆက်တင်တွင် လျှို့ဝှက်ချက် သိမ်းဆည်းမှုကို စစ်ပါ။"
+          }
+        }
+      }
+    },
+    "The proxy's password could not be saved. Check Secret storage in General settings." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز این پراکسی ذخیره نشد. «ذخیره‌سازی رمزها» را در تنظیمات عمومی بررسی کنید."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить пароль прокси. Проверьте «Хранение секретов» в основных настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法保存该代理的密码。请检查“通用”设置中的“密钥存储”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存該代理的密碼。請檢查「一般」設定中的「密鑰儲存」。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر حفظ كلمة مرور الوكيل. تحقق من تخزين الأسرار في الإعدادات العامة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort des Proxys konnte nicht gesichert werden. Prüfe „Geheimnisspeicher“ in den allgemeinen Einstellungen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mot de passe du proxy n’a pas pu être enregistré. Vérifiez le stockage des secrets dans les réglages généraux."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar a senha do proxy. Verifique o armazenamento de segredos nos ajustes gerais."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'nin parolası kaydedilemedi. Genel ayarlarda Gizli bilgi depolamasını kontrol edin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی کا پاس ورڈ محفوظ نہیں ہو سکا۔ جنرل سیٹنگز میں سیکرٹ اسٹوریج دیکھیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không lưu được mật khẩu của proxy. Hãy kiểm tra Lưu trữ bí mật trong cài đặt Chung."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ၏ စကားဝှက်ကို မသိမ်းနိုင်ပါ။ အထွေထွေ ဆက်တင်တွင် လျှို့ဝှက်ချက် သိမ်းဆည်းမှုကို စစ်ပါ။"
+          }
+        }
+      }
+    },
+    "The proxy's server no longer exists." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرور این پراکسی دیگر وجود ندارد."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервера этого прокси больше нет."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该代理的服务器已不存在。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該代理的伺服器已不存在。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يعد خادم هذا الوكيل موجودًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server des Proxys existiert nicht mehr."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur du proxy n’existe plus."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor do proxy não existe mais."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'nin sunucusu artık yok."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس پراکسی کا سرور اب موجود نہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ của proxy không còn nữa."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ၏ ဆာဗာ မရှိတော့ပါ။"
+          }
+        }
+      }
+    },
+    "This is the main proxy port." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پورت پراکسی اصلی است."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это основной порт прокси."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是主代理端口。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是主代理連接埠。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا هو منفذ الوكيل الرئيسي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist der Haupt-Proxy-Port."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est le port proxy principal."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta é a porta proxy principal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ana proxy portu."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ مرکزی پراکسی پورٹ ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là cổng proxy chính."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤသည်မှာ ပင်မပရောက်စီ port ဖြစ်သည်။"
+          }
+        }
+      }
+    },
+    "This port is in use." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پورت در حال استفاده است."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот порт занят."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此端口已被占用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此連接埠已被占用。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا المنفذ قيد الاستخدام."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Port ist belegt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce port est utilisé."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta porta está em uso."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu port kullanımda."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ پورٹ استعمال میں ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cổng này đang được dùng."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤ port ကို သုံးနေသည်။"
+          }
+        }
+      }
+    },
+    "This proxy runs in the main connection." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این پراکسی داخل اتصال اصلی اجرا می‌شود."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот прокси работает внутри основного подключения."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此代理在主连接内运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此代理在主連線內執行。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل هذا الوكيل داخل الاتصال الرئيسي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Proxy läuft in der Hauptverbindung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce proxy fonctionne dans la connexion principale."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este proxy funciona dentro da conexão principal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu proxy ana bağlantının içinde çalışır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ پراکسی مرکزی کنکشن کے اندر چلتی ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy này chạy trong kết nối chính."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤပရောက်စီသည် ပင်မချိတ်ဆက်မှုအတွင်း လည်ပတ်သည်။"
+          }
+        }
+      }
+    },
+    "Turn ${proxy} ${on}" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${proxy} را ${on} کن"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${proxy}: ${on}"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 ${proxy} 设为 ${on}"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將 ${proxy} 設為 ${on}"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جعل ${proxy} ‏${on}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${proxy} auf ${on} setzen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Régler ${proxy} sur ${on}"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir ${proxy} para ${on}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${proxy} durumunu ${on} yap"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${proxy} کو ${on} کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt ${proxy} thành ${on}"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${proxy} ကို ${on} လုပ်ရန်"
+          }
+        }
+      }
+    },
+    "Turn Proxy On or Off" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روشن یا خاموش کردن پراکسی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить или выключить прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开或关闭代理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟或關閉代理"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل الوكيل أو إيقافه"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy ein- oder ausschalten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer ou désactiver un proxy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligar ou desligar proxy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy'yi aç veya kapat"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پراکسی آن یا آف کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật hoặc tắt proxy"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပရောက်စီ ဖွင့် သို့မဟုတ် ပိတ်ရန်"
+          }
+        }
+      }
+    },
+    "Use %@" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استفاده از %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verwenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kullan"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ استعمال کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng %@"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ကို သုံးရန်"
+          }
+        }
+      }
+    },
+    "Waits for the main connection" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منتظر اتصال اصلی"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждёт основного подключения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待主连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待主連線"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظار الاتصال الرئيسي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf die Hauptverbindung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de la connexion principale"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando a conexão principal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana bağlantıyı bekliyor"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرکزی کنکشن کا انتظار"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang chờ kết nối chính"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပင်မချိတ်ဆက်မှုကို စောင့်နေသည်"
+          }
+        }
+      }
+    },
+    "Where apps that were set to use V2Mac's proxy port themselves go, before any rule. Not used while the system proxy is on, since then every app comes through that port. To give an extension or an app rules of its own, make it a proxy with its own port in the Proxy Manager." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برنامه‌هایی که خودشان برای استفاده از پورت پروکسی V2Mac تنظیم شده‌اند، پیش از هر قانونی به کجا بروند. وقتی پروکسی سیستم روشن است استفاده نمی‌شود، چون آن‌وقت همهٔ برنامه‌ها از این پورت می‌آیند. برای اینکه یک افزونه یا برنامه قانون‌های خودش را داشته باشد، در مدیر پراکسی برایش پراکسی‌ای با پورت جداگانه بسازید."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Куда идут приложения, сами настроенные на порт прокси V2Mac, до любых правил. Не действует при включённом системном прокси: тогда через этот порт идут все приложения. Чтобы у расширения или приложения были свои правила, создайте для него прокси с отдельным портом в менеджере прокси."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自行设置为使用 V2Mac 代理端口的应用在任何规则之前的去向。系统代理开启时不使用，因为那时所有应用都经过该端口。若要让扩展或应用拥有自己的规则，请在代理管理器中为它创建一个使用独立端口的代理。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自行設定為使用 V2Mac 代理端口的應用在任何規則之前的去向。系統代理開啓時不使用，因為那時所有應用都經過該端口。若要讓延伸功能或應用擁有自己的規則，請在代理管理器中為它建立一個使用獨立連接埠的代理。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المسار الذي تسلكه التطبيقات المضبوطة بنفسها لاستخدام منفذ وكيل V2Mac، قبل أي قاعدة. لا يُستخدم أثناء تشغيل وكيل النظام، لأن كل تطبيق يمر عبر ذلك المنفذ حينها. لمنح إضافة أو تطبيق قواعده الخاصة، أنشئ له وكيلًا بمنفذ خاص في مدير الوكلاء."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Weg für Apps, die selbst auf den Proxy-Port von V2Mac eingestellt wurden, vor allen Regeln. Bei aktivem System-Proxy nicht verwendet, da dann alle Apps diesen Port nutzen. Um einer Erweiterung oder App eigene Regeln zu geben, lege im Proxy-Manager einen Proxy mit eigenem Port an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination du trafic des apps configurées individuellement pour utiliser le port proxy de V2Mac, avant toute règle. Ce réglage ne s’applique pas quand le proxy système est activé, car toutes les apps passent alors par ce port. Pour donner à une extension ou une app ses propres règles, créez-lui un proxy avec son propre port dans le gestionnaire de proxys."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O destino das aplicações configuradas individualmente para usar a porta proxy do V2Mac, antes de qualquer regra. Não se aplica com o proxy do sistema ativo, pois nesse caso todas as aplicações passam por essa porta. Para dar a uma extensão ou aplicação regras próprias, crie para ela um proxy com porta própria no gerenciador de proxies."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac'in proxy bağlantı noktasını kullanacak şekilde ayarlanmış uygulamaların kurallardan önce gittiği yer. Sistem proxy'si açıkken tüm uygulamalar bu bağlantı noktasından geldiği için kullanılmaz. Bir eklentiye veya uygulamaya kendi kurallarını vermek için Proxy Yöneticisinde ona ayrı portlu bir proxy oluşturun."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کسی بھی قاعدے سے پہلے، وہ ایپس یہاں جاتی ہیں جنہیں خود V2Mac کی پراکسی پورٹ استعمال کرنے کے لیے مقرر کیا گیا ہو۔ سسٹم پراکسی فعال ہونے پر استعمال نہیں ہوتا، کیونکہ تب ہر ایپ اسی پورٹ سے آتی ہے۔ کسی ایکسٹینشن یا ایپ کو اپنے قواعد دینے کے لیے پراکسی مینیجر میں اس کے لیے الگ پورٹ والی پراکسی بنائیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đích đến của ứng dụng được tự cấu hình dùng cổng proxy V2Mac, trước mọi quy tắc. Không dùng khi proxy hệ thống bật vì lúc đó mọi ứng dụng đều đi qua cổng này. Để tiện ích hay ứng dụng có quy tắc riêng, hãy tạo cho nó một proxy với cổng riêng trong Trình quản lý proxy."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မည်သည့်စည်းမျဉ်းမဆို မစစ်မီ V2Mac ၏ ပရောက်စီပေါ့တ်ကို ကိုယ်တိုင်သုံးရန် သတ်မှတ်ထားသော အက်ပ်များ သွားမည့်နေရာ။ စနစ်ပရောက်စီဖွင့်ထားလျှင် အက်ပ်အားလုံးက ထိုပေါ့တ်မှ ဝင်လာသဖြင့် ဤအရာကို မသုံးပါ။ extension သို့မဟုတ် အက်ပ်တစ်ခုကို ကိုယ်ပိုင်စည်းမျဉ်းပေးရန် ပရောက်စီမန်နေဂျာတွင် ကိုယ်ပိုင် port ပါသော ပရောက်စီတစ်ခု ပြုလုပ်ပါ။"
+          }
+        }
+      }
+    },
+    "Each server gets its own local proxy (SOCKS5 and HTTP on one port), beside the main connection. All traffic through a proxy goes to its server. Change them later in the Proxy Manager." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هر سرور، کنار اتصال اصلی، پراکسی محلی خودش را می‌گیرد (SOCKS5 و HTTP روی یک پورت). همهٔ ترافیک هر پراکسی به سرور خودش می‌رود. بعداً می‌توانید آن‌ها را در مدیر پراکسی تغییر دهید."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждый сервер получает свой локальный прокси (SOCKS5 и HTTP на одном порту) в дополнение к основному подключению. Весь трафик через прокси идёт на его сервер. Изменить их можно позже в менеджере прокси."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每台服务器都会在主连接之外获得自己的本地代理（SOCKS5 和 HTTP 共用一个端口）。经过代理的所有流量都发往其服务器。之后可在代理管理器中修改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每台伺服器都會在主連線之外取得自己的本機代理（SOCKS5 與 HTTP 共用一個連接埠）。經過代理的所有流量都會送往其伺服器。之後可在代理管理器中修改。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحصل كل خادم على وكيل محلي خاص به (SOCKS5 وHTTP على منفذ واحد) بجانب الاتصال الرئيسي. كل حركة المرور عبر الوكيل تذهب إلى خادمه. يمكنك تغييرها لاحقًا في مدير الوكلاء."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Server erhält neben der Hauptverbindung einen eigenen lokalen Proxy (SOCKS5 und HTTP auf einem Port). Der gesamte Verkehr über einen Proxy geht zu dessen Server. Ändere sie später im Proxy-Manager."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque serveur reçoit son propre proxy local (SOCKS5 et HTTP sur un seul port), en plus de la connexion principale. Tout le trafic d'un proxy passe par son serveur. Modifiez-les plus tard dans le gestionnaire de proxys."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada servidor recebe seu próprio proxy local (SOCKS5 e HTTP em uma porta), além da conexão principal. Todo o tráfego de um proxy vai para o seu servidor. Altere-os depois no gerenciador de proxies."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her sunucu, ana bağlantının yanında kendi yerel proxy'sini alır (tek portta SOCKS5 ve HTTP). Bir proxy'den geçen tüm trafik onun sunucusuna gider. Bunları daha sonra Proxy Yöneticisinde değiştirin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ہر سرور کو مرکزی کنکشن کے ساتھ اپنی مقامی پراکسی ملتی ہے (ایک پورٹ پر SOCKS5 اور HTTP)۔ پراکسی کی تمام ٹریفک اسی کے سرور پر جاتی ہے۔ بعد میں انہیں پراکسی مینیجر میں تبدیل کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi máy chủ có proxy cục bộ riêng (SOCKS5 và HTTP trên một cổng), bên cạnh kết nối chính. Mọi lưu lượng qua một proxy đều đi tới máy chủ của nó. Bạn có thể đổi chúng sau trong Trình quản lý proxy."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဆာဗာတစ်ခုစီသည် ပင်မချိတ်ဆက်မှုဘေးတွင် ကိုယ်ပိုင် local proxy (port တစ်ခုတည်းတွင် SOCKS5 နှင့် HTTP) ရရှိသည်။ proxy မှတစ်ဆင့် traffic အားလုံးသည် ၎င်း၏ဆာဗာသို့ သွားသည်။ နောက်မှ ပရောက်စီမန်နေဂျာတွင် ပြောင်းနိုင်သည်။"
           }
         }
       }
