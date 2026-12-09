@@ -75,6 +75,7 @@ brew install --cask v2macapp/tap/v2mac
 - **全局模式：** TUN、系统代理和基于 pf 的 Kill Switch。
 - **路由：** Global、Bypass regions（伊朗、中国、俄罗斯）、Rules Only 和 Direct，以及按网站和应用的 Proxy / Direct / Block 规则。
 - **Proxifier 替代品：** 按应用分流并支持“仅当”条件、经由其他服务器或分组的规则、导入 `.ppx` 配置和实时连接视图。
+- **代理管理器：** 额外的本地代理，每个都有自己的端口、服务器和规则，可供浏览器扩展、Telegram 或另一个浏览器使用。
 - **Cloudflare WARP：** 作为独立服务器或串接在你的服务器之后。
 - **安全沙盒（测试版）：** 在迷你虚拟机中运行应用，每个虚拟机使用自己的服务器，断线即断网，每个应用都是独立的 Mac 应用。仅在首次打开时下载。
 - **macOS 集成：** 菜单栏面板、快捷指令、Siri、Spotlight、控制中心、桌面小组件、Apple Intelligence 域名建议、Touch ID、通知、备份与恢复。界面支持 13 种语言。

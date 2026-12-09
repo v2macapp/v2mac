@@ -6,7 +6,9 @@ sets for browser extensions (SmartProxy, SwitchyOmega), Telegram, a second brows
 It replaces Proxy Servers (spec 12.13) and fixes issue #6 (an extension's traffic cannot be told
 apart from the system proxy's on the one `mixed-in` port).
 
-**Status (2026-12-09):** planned. Nothing built.
+**Status (2026-12-10):** built (P0–P6), not released. Open: the live "Done when" checks with real
+servers, and a proxy picker in the Rules window's tester (the package's `RuleTester` already takes an
+inbound tag). Migration turned out empty: 12.13 proxies were never saved, so none survive an update.
 
 ## Decisions
 | Topic | Decision |
@@ -37,13 +39,13 @@ apart from the system proxy's on the one `mixed-in` port).
 - Rows in the server list keep their port badge for servers a proxy is pinned to.
 
 ## Tasks
-- [ ] P0 Spike: two `mixed` inbounds in one core with `inboundTag`-limited rules and a shared balancer; check rule order, sniffing per inbound, metrics per inbound, and the live outbound swap with them present.
-- [ ] P1 Package: `ProxyEndpoint` value type, `inboundTags` on `Rule.xrayRules` and region rules, `ConfigBuilder` adds in-core proxies with tag suffixes; tests in `RoutingTests` and `ConfigBuilderTests` (two profiles, same Via group, Direct mode, full configs).
-- [ ] P2 App: `ProxyManager` state (saved list, start/stop, restore at launch, port checks), standalone proxies through `ProxyServerService`, migration from 12.13.
-- [ ] P3 UI: Proxy Manager window and editor, the Proxies button in the sidebar tools and in the menu bar panel's bottom row next to Connections, the panel card, the Servers submenu, `-debugWindowRequest proxies` for snapshots.
-- [ ] P4 Stats: traffic per proxy, Proxy column and filter in the Connections window, `RuleTester` takes a proxy ("where does it go through this port").
-- [ ] P5 Outside the window: CLI (`v2mac proxy list|add|rm|start|stop`), Shortcuts actions, notifications for a failed proxy.
-- [ ] P6 Docs and release: spec section (replacing 12.13), every language's strings, wiki pages in every language, README feature line, reply on issue #6.
+- [x] P0 Spike: two `mixed` inbounds in one core with `inboundTag`-limited rules and a shared balancer; check rule order, sniffing per inbound, metrics per inbound, and the live outbound swap with them present.
+- [x] P1 Package: `ProxyEndpoint` value type, `inboundTags` on `Rule.xrayRules` and region rules, `ConfigBuilder` adds in-core proxies with tag suffixes; tests in `RoutingTests` and `ConfigBuilderTests` (two profiles, same Via group, Direct mode, full configs).
+- [x] P2 App: `ProxyManager` state (saved list, start/stop, restore at launch, port checks), standalone proxies through `ProxyServerService`, migration from 12.13.
+- [x] P3 UI: Proxy Manager window and editor, the Proxies button in the sidebar tools and in the menu bar panel's bottom row next to Connections, the panel card, the Servers submenu, `-debugWindowRequest proxies` for snapshots.
+- [x] P4 Stats: traffic per proxy, Proxy column and filter in the Connections window, `RuleTester` takes a proxy ("where does it go through this port"; package only, no UI yet).
+- [x] P5 Outside the window: CLI (`v2mac proxy list|add|rm|start|stop`), Shortcuts actions, notifications for a failed proxy.
+- [x] P6 Docs and release: spec section (replacing 12.13), every language's strings, wiki pages in every language, README feature line, reply on issue #6 (drafted, posted only on the user's word).
 
 ## Done when
 - A proxy for "Active server" with a Bypass-regions profile and the system proxy on: the browser follows the main rules, an extension pointed at the proxy's port follows its profile (checked in the access log by `px-<id>` and rule tag).

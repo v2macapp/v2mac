@@ -75,6 +75,7 @@ On macOS 14 and 15 the app uses standard controls in place of Liquid Glass.
 - **Whole-Mac modes:** TUN, system proxy and a pf-based kill switch.
 - **Routing:** Global, Bypass regions (Iran, China, Russia), Rules Only and Direct, plus Proxy / Direct / Block rules by site and by app.
 - **Proxifier alternative:** per-app rules with "Only when" conditions, rules via another server or group, `.ppx` profile import and a live Connections view.
+- **Proxy Manager:** extra local proxies, each on its own port with its own server and rules, for a browser extension, Telegram or a second browser.
 - **Cloudflare WARP:** as its own server or chained behind yours.
 - **Secure Sandbox (beta):** run apps in mini VMs, each with its own server and fail-closed, every app as its own Mac app. A mini VM is a set of containers that share one Linux kernel, inside one VM that has no network device. Downloaded only when you first open it.
 - **macOS:** menu bar panel, Shortcuts, Siri, Spotlight, Control Center, a desktop widget, Apple Intelligence domain suggestions, Touch ID, notifications, backup and restore. Available in 13 interface languages.

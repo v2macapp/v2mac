@@ -671,7 +671,7 @@ only when both are set). `DialerSettings.upstream` adds an outbound `v2mac-upstr
 outbound that `dialing` reaches dials through it (`sockopt.dialerProxy`) instead of the fragment
 dialer; the upstream itself dials through the fragment dialer when fragment or noise is on. Because
 it lives in `DialerSettings`, Via servers, full configs, live switches, delay and speed tests, Find
-Settings and proxy servers use it too. Servers on this Mac and direct traffic do not. The kill switch
+Settings and pinned Proxy Manager proxies use it too. Servers on this Mac and direct traffic do not. The kill switch
 allows its address. An address that is empty or a port outside 1–65535 leaves it off.
 
 **Proxy chain.** A share-link server's or a subscription's context menu has "Connect Through ▸",
@@ -680,7 +680,7 @@ listing "Directly" and the share-link servers of every subscription. The choice 
 own choice wins over its subscription's, and "Directly" on a server in a chained subscription is
 stored as the server mapped to itself. `Profile.runnable` turns a chained server into a full config
 (`ProxyChain.config`): the server as `proxy`, dialing through `chain-hop` (`sockopt.dialerProxy`).
-The connection, Via servers, proxy servers, delay and speed tests and Find Settings all run that
+The connection, Via servers, pinned Proxy Manager proxies, delay and speed tests and Find Settings all run that
 config, so the kill switch, fragment and the upstream proxy (which the hop dials through) apply as
 for any full config. A hop that is gone (or is now a full config) fails closed: the server dials through a
 `blackhole` hop, so nothing reaches it directly and the exit check reports no answer. Changing the chain of the
@@ -1884,6 +1884,7 @@ launch. Each kind has a switch in Settings → Notifications:
 | Delay test finished | A test ends while the app is in the background | Off |
 | Sandbox downloaded | The sandbox download is checked and installed (section 12.11) | On |
 | Sandbox exit stopped working | A mini VM's exit stops passing traffic; sent by the sandbox helper | On |
+| A proxy failed | A Proxy Manager proxy cannot start or its core stops (section 12.13) | On |
 
 Rules:
 
@@ -2167,26 +2168,61 @@ downloaded *drivers*. Their design, catalogue, index format, wrapper protocol an
 - **PPTP** is not supported, on purpose. A PPTP config shows "PPTP is insecure and isn't supported. Ask
   your VPN provider for OpenVPN, IKEv2, or SSTP."
 
-### 12.13 Proxy servers
+### 12.13 Proxy Manager
 
-Extra local proxies beside the main connection, one per server, for apps that should each leave
-through a different server. Select one or more servers, then right-click → **Create Proxy
-Servers…**. The sheet asks for the first port (remembered; ports in use, the main port and ports
-of running proxies are skipped, so the servers get the next free ones in list order), whether other
-devices on the network may connect, and, if so, an optional username and password. It lists each
-server with the address it will get.
+Local proxies beside the main connection, each with its own port, server and rules, so traffic
+can be split by port: the system proxy follows the main rules, while a browser extension,
+Telegram or a second browser pointed at a proxy's port follows that proxy's rules. Each proxy is
+a saved `ProxyEndpoint` (package `PortProxies.swift`) in the setting `proxyEndpoints`:
 
-Each proxy is its own Xray process (`ProxyServerService`, run directory `run/proxy-<port>/`) built
-like the main connection in Global mode: a `mixed` inbound (SOCKS5 and HTTP) on its port, the
-server's outbound (or its full config), the fragment/noise dialer, the DNS setting and the chosen
-network interface (the physical one in TUN mode). Its servers are let through the kill switch
-before it starts. A server has at most one proxy. Proxies do not reconnect after a crash, are not
-restored at launch, and stop when V2Mac quits.
+| Field | Meaning |
+|---|---|
+| Name, port | Port 1024–65535. Checked like the main port: in use, the main port and other proxies' ports are refused, and the editor offers the next free one ("Use N"). |
+| Allow LAN | Listens on `0.0.0.0` instead of `127.0.0.1`, with an optional username and password. Passwords are kept in the secret store (item `proxyEndpointPasswords`, a JSON object by proxy). A proxy whose password cannot be read or saved stays off with that reason, so it never opens to the network without one. |
+| Server | **Active server** (the main connection's), **This server**, or **the fastest in a group** (a balancer over the group's servers, as a Via rule's). |
+| Rules | A rule profile (section 10) or **Same as main**, a routing mode (Global, Bypass regions, Direct, Rules only), and **Everything else** (proxy, direct, block) or as the mode says. |
+| On | Restored at launch. |
 
-Running proxies show as a port badge on their server's row (green running, red failed), as a
-toolbar button with their count that opens the list (copy address, stop, Copy All, Stop All), and
-as a **Proxy Servers** card in the menu bar panel. The **Servers** menu always has **Create Proxy Servers…** (⇧⌘P, for the selected
-servers) and a **Proxy Servers** submenu listing running ones (copy address, stop, Stop All).
+**Active server proxies run in the main core.** Each adds a `mixed` inbound tagged `px-<first 8
+hex digits of its id>`. Its rules (the profile's, the mode's region rules and the built-ins Local
+network direct, Block QUIC and Block STUN) are compiled with `inboundTag: [tag]`, come before the
+main rules, and always end in a catch-all, so none of its traffic reaches the main rules. Their
+tags get a `-px-xxxxxxxx` suffix, since Xray refuses repeated tags. Via balancers are shared with
+the main rules and other proxies (one per group per core). When a proxy has IP rules the core's
+strategy becomes `IPOnDemand`; Xray checks the inbound condition first, so main traffic is not
+resolved for them. Such a proxy follows server switches through the live outbound swap, shows
+"Waits for the main connection" while that is off, and saving a change restarts the main core
+once (the editor says so). A port that is busy when the core starts leaves that proxy out and
+marks it failed; the main connection still starts.
+
+**Pinned proxies run their own core** (`ProxyServerService`, run directory `run/proxy-<port>/`),
+built like the main connection: their server's outbound (or full config), the profile's rules
+with no inbound limit, the dialer, the DNS setting and the chosen interface (the physical one in
+TUN mode). A group target uses `ConfigBuilder.buildGroupProxy`: rules that go to the proxy go to
+the group's balancer. Their servers, including those of Via rules, are let through the kill switch
+before they start. They run while the main connection is off, a crash stays inside them, and a
+change to the rules restarts them.
+
+**Where it appears.** The Proxy Manager window (`proxies`): a row per proxy with a switch, state,
+address, server, profile and traffic, **+** to add, and an editor sheet that only picks from
+existing servers, groups and profiles (**Edit Rules…** opens the Rules window). A **Proxies**
+button with the number on (red when one failed) sits beside Connections in the sidebar tools and,
+icon only, in the menu bar panel's bottom row; the panel lists proxies that are on as a card. The
+**Servers** menu has a **Proxies** submenu (copy address, stop, Stop All, Open Proxy Manager…).
+A server row shows a port badge for a proxy pinned to it. **Create Proxy Servers…** (⇧⌘P) on
+selected servers adds one pinned proxy per server from a first port.
+
+**Traffic and connections.** Rates come from the main core's inbound counters
+(`inbound>>>px-…>>>traffic`) for in-core proxies and from each pinned process's metrics. The
+Connections window (12.10) has a **Proxy** column and a filter by proxy. `RuleTester` takes an
+inbound tag, so a test can ask where a request through a given port would go.
+
+**Outside the window.** CLI: `v2mac proxy list`, `proxy add [--name] [--port] [--server ID |
+--group ID] [--profile] [--mode] [--else] [--off]`, `proxy rm|start|stop <id, name or port>`; a
+password is set only in the app, so none passes through a shell. Shortcuts: **Turn Proxy On or
+Off**. A proxy that fails sends a notification (12.6), once per failure.
+
+Proxy Servers from 1.14 and earlier were never saved, so there is nothing to migrate.
 
 ## 13. Settings
 
