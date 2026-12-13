@@ -723,9 +723,15 @@ private struct SwitchRow: View {
     let action: () -> Void
     @State private var hovering = false
 
+    /// A subscription update can delete the server while this row still holds it; SwiftUI may redraw
+    /// the row before the panel's query drops it, and reading a deleted model traps.
     var body: some View {
+        if !profile.isDeleted, profile.modelContext != nil { row }
+    }
+
+    private var row: some View {
         let name = ServerName(profile.name)
-        Button(action: action) {
+        return Button(action: action) {
             HStack(spacing: 8) {
                 Text(name.flag ?? "🌐")
                 VStack(alignment: .leading, spacing: 0) {
