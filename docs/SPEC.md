@@ -1531,6 +1531,18 @@ server at the chosen address to Custom Configs, named "<server> · <address>"; t
 original server is left alone, so a subscription update cannot undo the choice.
 shortcut: IPv4 and Cloudflare only.
 
+### 10.5 Ping
+
+The panel's Ping card sends real ICMP echoes (`ICMPPing`, an unprivileged datagram socket) to one
+well-known address picked from `PingTarget.wellKnown` (IPv4: Cloudflare, Google, Level3, Quad9,
+OpenDNS, AdGuard, Control D) and remembered as `pingTarget`. Picking one starts at once: 30 pings,
+one a second, 2 s timeout, or fewer with Stop. A run goes on while the panel is closed. It shows the last time, a bar per ping,
+the average and the losses: green under 100 ms, amber under 250 ms, red above or with no reply.
+
+Pings measure the Mac's own line, not the server: Xray does not carry ICMP, and a TUN answers it
+itself within a millisecond, for any address. So they are always bound to an interface: `testInterface`,
+or else the system's primary one, as another app's TUN may hold the routes. The kill switch blocks them, and the card then says so.
+
 ## 11. Updates and downloads
 
 All downloads try the local proxy first when the core is running, then fall
@@ -1683,11 +1695,12 @@ connect control says so with "Allow Traffic".
 5. The active group's name as the title of the switch list: up to six rows — the active server, then the fastest
    tested servers of the active server's group. Click = activate. "Test" runs
    a real delay test of the whole group and turns into progress with "Stop".
-6. Routing mode picker, TUN switch, System Proxy switch with its dot (9.9).
-7. Local address with a copy button.
-8. App update row when relevant: download progress, "installs when you quit"
+6. Ping (10.5): the target, start and stop; the graph appears with the first run.
+7. Routing mode picker, TUN switch, System Proxy switch with its dot (9.9).
+8. Local address with a copy button.
+9. App update row when relevant: download progress, "installs when you quit"
    with Restart Now, or Update Now.
-9. Open v2mac · Settings… · Quit.
+10. Open v2mac · Settings… · Quit.
 
 With "Speed in the menu bar" (Connection, off by default) the connected icon,
 badge included, is followed by the upload rate over the download rate in a

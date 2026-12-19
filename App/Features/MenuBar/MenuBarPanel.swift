@@ -270,6 +270,8 @@ struct MenuBarPanel: View {
                 }
             }
 
+            PanelCard { PingCard(connection: connection) }
+
             PanelCard {
                 HStack {
                     Text("Routing")

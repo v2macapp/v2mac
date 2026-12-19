@@ -122,6 +122,7 @@ comments cite it as "spec 6.4" etc.; read the section before changing the behavi
     though it draws fine on screen.
     An open menu bar panel is drawn too: add `-debugActivateFirst YES` to the demo data for an
     active server, and open the panel with System Events (`click menu bar item 1 of menu bar 2`).
+    `-debugPing YES` starts the panel's Ping card as it opens and prints each result (real pings).
     `-debugPanelHeight <points>` shows the panel as on a display with that much room below the
     menu bar. The click does not always open the panel: check the snapshot line lists five windows.
 - CI (`.github/workflows/ci.yml`, every push) runs the package tests, an unsigned Debug build and the state tests on
