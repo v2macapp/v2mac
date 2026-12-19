@@ -70,6 +70,8 @@ final class KillSwitchController {
         generation += 1
         let current = generation
         await add(hosts)
+        // Even with no new host: the lists may have been cleared with the last session.
+        publish()
         self.resolvers = resolvers
         publishResolvers()
         if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) { return true }
@@ -142,7 +144,7 @@ final class KillSwitchController {
         let hadAddresses = !temporary.isEmpty, hadResolvers = !temporaryResolvers.isEmpty
         temporary = []
         temporaryResolvers = []
-        guard FileManager.default.fileExists(atPath: flag.path) else { return }
+        // Also while the block is down: the next one starts from these lists.
         if hadAddresses { publish() }
         if hadResolvers { publishResolvers() }
     }

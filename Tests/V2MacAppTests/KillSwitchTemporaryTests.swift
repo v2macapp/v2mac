@@ -38,6 +38,21 @@ import V2MacCore
         }
     }
 
+    /// The block failed (its flag is gone) while a sign-in was open: the next one must not start with its addresses.
+    @Test func theEndCountsWhileTheBlockIsDownToo() throws {
+        try withArmed { killSwitch, tun, state in
+            let token = killSwitch.beginTemporary()
+            #expect(killSwitch.allowTemporarily(["203.0.113.1"], token: token))
+            #expect(killSwitch.allowResolversTemporarily(["203.0.113.2"], token: token))
+            try FileManager.default.removeItem(at: state.appendingPathComponent(KillSwitch.flag))
+            killSwitch.endTemporary()
+            #expect(tun.privilegedState.allowedAddresses == [])
+            #expect(tun.privilegedState.resolverAddresses == [])
+            let file = try String(contentsOf: state.appendingPathComponent(KillSwitch.allowFile), encoding: .utf8)
+            #expect(!file.contains("203.0.113.1"))
+        }
+    }
+
     @Test func nothingIsLetThroughAfterTheEnd() throws {
         try withArmed { killSwitch, tun, _ in
             let old = killSwitch.beginTemporary()
