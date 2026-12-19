@@ -8,14 +8,29 @@ struct SignInWindow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var address = ""
+    @State private var loadFailed = false
+    /// Changes with every Try Again, which starts over with a new web view.
+    @State private var attempt = 0
 
     var body: some View {
         let service = model.signIn
         VStack(spacing: 0) {
-            if let page = service.page {
-                SignInPage(page: page, address: $address) { await service.prepare($0) }
+            if service.page != nil, loadFailed {
+                ContentUnavailableView {
+                    Label("The sign-in page could not be opened.", systemImage: "wifi.exclamationmark")
+                } actions: {
+                    Button("Try Again") {
+                        attempt += 1
+                        loadFailed = false
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if let page = service.page {
+                SignInPage(page: page, address: $address, failed: $loadFailed) { await service.prepare($0) }
+                    .id(attempt)
             } else if service.failed {
                 ContentUnavailableView("The sign-in page could not be opened.", systemImage: "wifi.exclamationmark")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -43,6 +58,7 @@ struct SignInWindow: View {
 private struct SignInPage: NSViewRepresentable {
     let page: SignInService.Page
     @Binding var address: String
+    @Binding var failed: Bool
     let prepare: (String) async -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -79,6 +95,14 @@ private struct SignInPage: NSViewRepresentable {
         func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
             parent.address = webView.url?.absoluteString ?? ""
         }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+            // Not when another page took its place, or it turned into a download or was refused above.
+            let error = error as NSError
+            if error.domain == NSURLErrorDomain, error.code != NSURLErrorCancelled { parent.failed = true }
+        }
+
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { parent.failed = true }
 
         /// A link to a new window opens in this one.
         func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction,

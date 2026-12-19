@@ -1453,7 +1453,7 @@ the TUN may have replaced. Without such an interface nothing is sent.
 
 **Window.** "Sign In…" in the connection bar and the menu bar panel, or the notification, opens it.
 Its web view keeps nothing, loads only web addresses (no other app's links) and shows the page's
-address. Its traffic goes through `SignInRelay`, a SOCKS5 proxy on loopback with a random password,
+address. A page that cannot be loaded gives way to a message with Try Again. Its traffic goes through `SignInRelay`, a SOCKS5 proxy on loopback with a random password,
 which lives as long as the window. WebKit does not proxy private addresses, so those go out directly.
 The check repeats every 3 seconds; once online, the window closes and the connection starts again
 unless it already passes traffic.
