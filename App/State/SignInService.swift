@@ -79,7 +79,10 @@ final class SignInService {
     func open() {
         guard state != .open else { return }
         task?.cancel()
-        guard isWanted else { return }
+        guard isWanted else {
+            stop()
+            return
+        }
         state = .open
         failed = false
         task = Task { [weak self] in

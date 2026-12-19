@@ -130,7 +130,11 @@ struct PingCard: View {
         let address = target.address
         for _ in 0..<Self.count {
             let began = ContinuousClock.now
-            let ms = await ICMPPing.ping(address, interface: connection.testInterface ?? NetworkInterfaces.primary())
+            // Offline there is no interface, and an unpinned ping would be answered by the TUN.
+            var ms: Double?
+            if let interface = connection.testInterface ?? NetworkInterfaces.primary() {
+                ms = await ICMPPing.ping(address, interface: interface)
+            }
             guard !Task.isCancelled else { return }
             samples.append(ms)
             #if DEBUG

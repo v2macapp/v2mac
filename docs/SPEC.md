@@ -1543,7 +1543,8 @@ the average and the losses: green under 100 ms, amber under 250 ms, red above or
 
 Pings measure the Mac's own line, not the server: Xray does not carry ICMP, and a TUN answers it
 itself within a millisecond, for any address. So they are always bound to an interface: `testInterface`,
-or else the system's primary one, as another app's TUN may hold the routes. The kill switch blocks them, and the card then says so.
+or else the system's primary one, as another app's TUN may hold the routes. With neither (offline)
+nothing is sent and the ping counts as lost. The kill switch blocks them, and the card then says so.
 
 ## 11. Updates and downloads
 
