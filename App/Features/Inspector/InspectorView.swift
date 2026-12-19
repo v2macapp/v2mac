@@ -1,4 +1,5 @@
 import CoreImage.CIFilterBuiltins
+import SwiftData
 import SwiftUI
 
 struct InspectorView: View {
@@ -15,7 +16,14 @@ struct InspectorView: View {
         var id: String { title }
     }
 
+    // SwiftUI can redraw the inspector before the selection stops referring to a deleted profile.
+    private var liveProfile: Profile? {
+        guard let profile, !profile.isDeleted, profile.modelContext != nil else { return nil }
+        return profile
+    }
+
     var body: some View {
+        let profile = liveProfile
         Group {
             if let profile {
                 let isActive = model.connection.activeServer?.id == profile.id
@@ -60,7 +68,7 @@ struct InspectorView: View {
             }
         }
         .animation(.smooth(duration: 0.2), value: profile == nil)
-        .task(id: profile?.id) { details = profile.map { ($0.id, Self.details(of: $0)) } }
+        .task(id: profile?.id) { details = liveProfile.map { ($0.id, Self.details(of: $0)) } }
     }
 
     /// Who the server is, the one main action, then the smaller ones as a row of round buttons.
@@ -171,6 +179,10 @@ private struct InspectorPerformance: View {
     let profile: Profile
 
     var body: some View {
+        if !profile.isDeleted, profile.modelContext != nil { content }
+    }
+
+    @ViewBuilder private var content: some View {
         let row = ServerRow(profile)
         let isTesting = model.latency.testingIDs.contains(profile.id)
         LabeledContent("Delay") {
