@@ -14,6 +14,7 @@ struct ConnectionSettings: View {
     @AppStorage("tunFailurePolicy") private var tunFailurePolicy = TunFailurePolicy.continueProxy.rawValue
     @AppStorage("killSwitch") private var killSwitch = false
     @AppStorage("killSwitchBlocksLAN") private var killSwitchBlocksLAN = false
+    @AppStorage("detectSignIn") private var detectSignIn = true
     @AppStorage("allowInsecure") private var allowInsecure = false
     @AppStorage("checkExit") private var checkExit = true
     @AppStorage("menuBarCountry") private var menuBarCountry = true
@@ -132,6 +133,11 @@ struct ConnectionSettings: View {
                 note("Off: printers, file shares and other devices on your network stay reachable. On: only joining the network and the name servers stay reachable.")
             }
             Section {
+                Toggle("Open Wi-Fi sign-in pages", isOn: $detectSignIn)
+            } footer: {
+                note("Hotels, airports and trains often show a page to sign in on first. When the network changes or nothing passes, V2Mac asks a page of Apple's, and one of Google's if that answer looks wrong, directly and not through the server. If the network answers with its own page, you can open it in a window that goes around the connection. The kill switch stays on and lets through only the addresses this needs.")
+            }
+            Section {
                 Toggle("Switch servers without restarting", isOn: $liveSwitch)
             } footer: {
                 note("Picking another server replaces it inside the running core, so the local port stays up. Full Xray configs always restart.")
@@ -247,6 +253,7 @@ struct ConnectionSettings: View {
         .animation(.default, value: switchOnDelay)
         .animation(.default, value: switchOnSlowSpeed)
         .animation(.default, value: checkExit)
+        .onChange(of: detectSignIn) { model.signIn.check() }
         .onChange(of: checkExit) { model.connection.checkExit() }
         .onChange(of: autoSelectServer) { model.connection.autoSelectionChanged() }
         .onChange(of: tunFailurePolicy) { model.connection.tunFailurePolicyChanged() }

@@ -112121,6 +112121,690 @@
           }
         }
       }
+    },
+    "This network needs you to sign in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الشبكة تتطلب تسجيل الدخول"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Netzwerk erfordert eine Anmeldung"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این شبکه نیاز به ورود دارد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce réseau demande une connexion à son portail"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤကွန်ရက်သည် ဝင်ရောက်ရန် လိုအပ်သည်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta rede requer início de sessão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта сеть требует входа"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ağ oturum açmanızı istiyor"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس نیٹ ورک کے لیے سائن ان کرنا ضروری ہے"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mạng này yêu cầu bạn đăng nhập"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此网络需要登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此網路需要登入"
+          }
+        }
+      }
+    },
+    "Sign In…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmelden…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ورود…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’identifier…"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဝင်ရောက်ရန်…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sessão…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum Aç…"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سائن ان کریں…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng nhập…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入…"
+          }
+        }
+      }
+    },
+    "Wi-Fi Sign-In" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول إلى Wi-Fi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WLAN-Anmeldung"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ورود به وای‌فای"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portail Wi-Fi"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi ဝင်ရောက်ခြင်း"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início de sessão no Wi-Fi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вход в сеть Wi-Fi"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi Oturumu"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi سائن ان"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng nhập Wi-Fi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi 登录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi 登入"
+          }
+        }
+      }
+    },
+    "Wi-Fi sign-in needed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يلزم تسجيل الدخول إلى Wi-Fi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WLAN-Anmeldung erforderlich"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیاز به ورود به وای‌فای"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identification Wi-Fi requise"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi ဝင်ရောက်ရန် လိုအပ်သည်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É necessário iniciar sessão no Wi-Fi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется вход в сеть Wi-Fi"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi oturumu açılmalı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi سائن ان درکار ہے"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cần đăng nhập Wi-Fi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要登录 Wi-Fi"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要登入 Wi-Fi"
+          }
+        }
+      }
+    },
+    "Nothing passes until you do. Click to open its page." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن تمر أي بيانات قبل ذلك. انقر لفتح صفحة الشبكة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorher kommt nichts durch. Klicken, um die Seite zu öffnen."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تا وارد نشوید هیچ ترافیکی عبور نمی‌کند. برای باز کردن صفحهٔ آن کلیک کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ne passe avant cela. Cliquez pour ouvrir sa page."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မဝင်ရောက်မချင်း မည်သည့်ဒေတာမျှ မဖြတ်သန်းနိုင်ပါ။ ၎င်း၏စာမျက်နှာကို ဖွင့်ရန် နှိပ်ပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada passa até o fazer. Clique para abrir a página da rede."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До входа трафик не проходит. Нажмите, чтобы открыть страницу сети."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açana kadar hiçbir trafik geçmez. Sayfasını açmak için tıklayın."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سائن ان کرنے تک کوئی ٹریفک نہیں گزرے گی۔ اس کا صفحہ کھولنے کے لیے کلک کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có lưu lượng nào đi qua cho đến khi bạn đăng nhập. Nhấp để mở trang của mạng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录之前无法传输任何流量。点击打开登录页面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入之前無法傳輸任何流量。按一下以開啟登入頁面。"
+          }
+        }
+      }
+    },
+    "Open Wi-Fi sign-in pages" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح صفحات تسجيل الدخول إلى Wi-Fi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WLAN-Anmeldeseiten öffnen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز کردن صفحهٔ ورود وای‌فای"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les portails Wi-Fi"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi ဝင်ရောက်ရန် စာမျက်နှာများကို ဖွင့်ရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir páginas de início de sessão do Wi-Fi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывать страницы входа Wi-Fi"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi oturum açma sayfalarını aç"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi سائن ان کے صفحات کھولیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở trang đăng nhập Wi-Fi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Wi-Fi 登录页面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 Wi-Fi 登入頁面"
+          }
+        }
+      }
+    },
+    "Only this window goes around the connection. It closes when you are online." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه النافذة وحدها تتجاوز الاتصال، وتُغلق عندما تصبح متصلاً بالإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur dieses Fenster umgeht die Verbindung. Es schließt sich, sobald Sie online sind."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فقط این پنجره بیرون از اتصال کار می‌کند. وقتی آنلاین شوید بسته می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seule cette fenêtre contourne la connexion. Elle se ferme dès que vous êtes en ligne."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤဝင်းဒိုးတစ်ခုတည်းသာ ချိတ်ဆက်မှုကို ကျော်သွားသည်။ အွန်လိုင်းရောက်သောအခါ ပိတ်သွားမည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só esta janela contorna a ligação. Fecha-se quando estiver online."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только это окно работает в обход подключения. Оно закроется, когда появится интернет."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bu pencere bağlantının dışından geçer. Çevrimiçi olduğunuzda kapanır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صرف یہ ونڈو کنکشن سے باہر جاتی ہے۔ آن لائن ہوتے ہی یہ بند ہو جائے گی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ cửa sổ này đi ngoài kết nối. Nó sẽ đóng khi bạn có mạng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有此窗口绕过连接。联网后它会自动关闭。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有此視窗繞過連線。連上網路後會自動關閉。"
+          }
+        }
+      }
+    },
+    "The sign-in page could not be opened." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر فتح صفحة تسجيل الدخول."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldeseite konnte nicht geöffnet werden."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صفحهٔ ورود باز نشد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le portail n’a pas pu être ouvert."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဝင်ရောက်ရန် စာမျက်နှာကို ဖွင့်၍မရပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir a página de início de sessão."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть страницу входа."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açma sayfası açılamadı."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سائن ان کا صفحہ نہیں کھل سکا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể mở trang đăng nhập."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开登录页面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟登入頁面。"
+          }
+        }
+      }
+    },
+    "Hotels, airports and trains often show a page to sign in on first. When the network changes or nothing passes, V2Mac asks a page of Apple's, and one of Google's if that answer looks wrong, directly and not through the server. If the network answers with its own page, you can open it in a window that goes around the connection. The kill switch stays on and lets through only the addresses this needs." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كثيراً ما تعرض الفنادق والمطارات والقطارات صفحة لتسجيل الدخول أولاً. عند تغيّر الشبكة أو توقف مرور البيانات، يطلب V2Mac صفحة من Apple، ثم صفحة من Google إذا بدا الرد غير صحيح، مباشرةً وليس عبر الخادم. إذا ردّت الشبكة بصفحتها الخاصة، يمكنك فتحها في نافذة تتجاوز الاتصال. يبقى مفتاح قطع الاتصال مفعّلاً ولا يسمح إلا بالعناوين اللازمة لذلك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotels, Flughäfen und Züge zeigen oft zuerst eine Anmeldeseite. Wenn sich das Netzwerk ändert oder nichts durchkommt, fragt V2Mac eine Seite von Apple und, falls die Antwort falsch aussieht, eine von Google ab, direkt und nicht über den Server. Antwortet das Netzwerk mit seiner eigenen Seite, können Sie sie in einem Fenster öffnen, das die Verbindung umgeht. Der Kill Switch bleibt aktiv und lässt nur die dafür nötigen Adressen durch."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هتل‌ها، فرودگاه‌ها و قطارها اغلب اول یک صفحهٔ ورود نشان می‌دهند. وقتی شبکه عوض شود یا ترافیکی عبور نکند، V2Mac یک صفحهٔ اپل و اگر پاسخ آن درست نبود یک صفحهٔ گوگل را مستقیم و بدون عبور از سرور می‌پرسد. اگر شبکه با صفحهٔ خودش جواب دهد، می‌توانید آن را در پنجره‌ای بیرون از اتصال باز کنید. کلید قطع اضطراری روشن می‌ماند و فقط به آدرس‌های لازم برای این کار اجازهٔ عبور می‌دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les hôtels, aéroports et trains affichent souvent d’abord une page d’identification. Quand le réseau change ou que rien ne passe, V2Mac interroge une page d’Apple, puis une de Google si la réponse semble incorrecte, directement et non par le serveur. Si le réseau répond par sa propre page, vous pouvez l’ouvrir dans une fenêtre qui contourne la connexion. Le coupe-circuit reste actif et ne laisse passer que les adresses nécessaires."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဟိုတယ်၊ လေဆိပ်နှင့် ရထားများတွင် ဝင်ရောက်ရန် စာမျက်နှာကို ဦးစွာ ပြလေ့ရှိသည်။ ကွန်ရက်ပြောင်းသောအခါ သို့မဟုတ် ဒေတာမဖြတ်သန်းသောအခါ V2Mac သည် Apple ၏ စာမျက်နှာတစ်ခုကို၊ အဖြေမှားပုံရပါက Google ၏ စာမျက်နှာတစ်ခုကို ဆာဗာမှတစ်ဆင့်မဟုတ်ဘဲ တိုက်ရိုက် မေးမြန်းသည်။ ကွန်ရက်က ၎င်း၏ကိုယ်ပိုင်စာမျက်နှာဖြင့် ဖြေပါက ချိတ်ဆက်မှုကို ကျော်သွားသော ဝင်းဒိုးတွင် ဖွင့်နိုင်သည်။ အရေးပေါ်ကွန်ရက်ပိတ်စနစ်သည် ဆက်လက်ဖွင့်ထားပြီး ဤအတွက် လိုအပ်သော လိပ်စာများကိုသာ ခွင့်ပြုသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotéis, aeroportos e comboios mostram muitas vezes primeiro uma página de início de sessão. Quando a rede muda ou nada passa, o V2Mac consulta uma página da Apple e, se a resposta parecer errada, uma da Google, diretamente e não através do servidor. Se a rede responder com a sua própria página, pode abri-la numa janela que contorna a ligação. O bloqueio de emergência continua ativo e só deixa passar os endereços necessários."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В отелях, аэропортах и поездах часто сначала нужно войти на странице сети. Когда сеть меняется или трафик не проходит, V2Mac запрашивает страницу Apple, а если ответ неверный, то и страницу Google, напрямую, минуя сервер. Если сеть отвечает своей страницей, её можно открыть в окне, работающем в обход подключения. Блокировка трафика остаётся включённой и пропускает только нужные для этого адреса."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oteller, havalimanları ve trenler çoğu zaman önce bir oturum açma sayfası gösterir. Ağ değiştiğinde veya trafik geçmediğinde V2Mac, Apple'ın bir sayfasını, yanıt doğru görünmezse Google'ın bir sayfasını sunucu üzerinden değil doğrudan sorar. Ağ kendi sayfasıyla yanıt verirse bunu bağlantının dışından geçen bir pencerede açabilirsiniz. Bağlantı kesme koruması açık kalır ve yalnızca bunun için gereken adreslere izin verir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ہوٹل، ہوائی اڈے اور ٹرینیں اکثر پہلے سائن ان کا صفحہ دکھاتی ہیں۔ جب نیٹ ورک بدلے یا ٹریفک نہ گزرے تو V2Mac ایپل کا ایک صفحہ، اور جواب غلط لگے تو گوگل کا ایک صفحہ، سرور کے بجائے براہ راست طلب کرتا ہے۔ اگر نیٹ ورک اپنا صفحہ دکھائے تو آپ اسے ایسی ونڈو میں کھول سکتے ہیں جو کنکشن سے باہر جاتی ہے۔ رابطہ منقطع ہونے پر ٹریفک کی بندش آن رہتی ہے اور صرف اس کے لیے ضروری پتوں کو گزرنے دیتی ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khách sạn, sân bay và tàu hỏa thường hiển thị một trang đăng nhập trước. Khi mạng thay đổi hoặc không có lưu lượng nào đi qua, V2Mac truy vấn trực tiếp, không qua máy chủ, một trang của Apple, rồi một trang của Google nếu câu trả lời có vẻ sai. Nếu mạng trả về trang riêng của nó, bạn có thể mở trang đó trong một cửa sổ đi ngoài kết nối. Kill switch vẫn bật và chỉ cho qua những địa chỉ cần thiết."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "酒店、机场和火车上的网络常常要求先在网页上登录。当网络变化或流量不通时，V2Mac 会直接（不经过服务器）访问 Apple 的一个页面；如果结果不对，再访问 Google 的一个页面。如果网络返回的是它自己的页面，你可以在一个绕过连接的窗口中打开它。断网保护保持开启，只放行这一过程所需的地址。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飯店、機場和火車上的網路常常要求先在網頁上登入。當網路變更或流量不通時，V2Mac 會直接（不經過伺服器）存取 Apple 的一個頁面；如果結果不對，再存取 Google 的一個頁面。如果網路傳回的是它自己的頁面，你可以在一個繞過連線的視窗中開啟它。斷網保護保持開啟，只放行此過程所需的位址。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -36,6 +36,7 @@ struct NotificationSettings: View {
                 NotificationToggle(kind: .reconnected)
                 NotificationToggle(kind: .tun)
                 NotificationToggle(kind: .network)
+                NotificationToggle(kind: .signIn)
             } header: {
                 Text("Connection")
             } footer: {

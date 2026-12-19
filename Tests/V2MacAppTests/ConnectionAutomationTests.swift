@@ -139,6 +139,27 @@ struct ConnectionAutomationTests {
         }
     }
 
+    @Test func signInAddressesAreLetThroughOnlyForAWhile() async throws {
+        try await withController { controller, directory in
+            let run = directory.appendingPathComponent("tun"), killSwitch = controller.killSwitch
+            try FileManager.default.createDirectory(at: run, withIntermediateDirectories: true)
+            func allowed() -> String { (try? String(contentsOf: run.appendingPathComponent(KillSwitch.allowFile), encoding: .utf8)) ?? "" }
+            // No block is up, so there is nothing to let through.
+            #expect(!killSwitch.allowTemporarily(["192.0.2.1"]))
+            FileManager.default.createFile(atPath: run.appendingPathComponent(KillSwitch.flag).path, contents: nil)
+            await killSwitch.allow(["192.0.2.9"])
+            #expect(killSwitch.allowTemporarily(["192.0.2.1", "192.0.2.9"]))
+            #expect(!killSwitch.allowTemporarily(["192.0.2.1"]))
+            #expect(allowed() == "192.0.2.1\n192.0.2.9\n")
+            #expect(controller.tun.privilegedState.allowedAddresses == ["192.0.2.1", "192.0.2.9"])
+            // A page cannot open the block to everything.
+            #expect(!killSwitch.allowTemporarily((0..<64).map { "198.51.100.\($0)" }))
+            killSwitch.endTemporary()
+            #expect(allowed() == "192.0.2.9\n")
+            #expect(controller.tun.privilegedState.allowedAddresses == ["192.0.2.9"])
+        }
+    }
+
     @Test func cancelledAuthorizationCanExplicitlyKeepOnlyTheLocalProxy() async throws {
         try await withController(tunEnabled: true) { controller, _ in
             controller.setActive(try server())

@@ -127,7 +127,7 @@ enum Prefs {
         case .routing: ["routingMode", "unmatchedRoute", "scenes"]
         case .connection:
             ["liveSwitch", "autoSelectServer", "switchOnDelay", "switchDelayMs", "switchOnSlowSpeed", "switchSpeedKBps",
-             "switchSpeedMinutes", "tunFailurePolicy", "killSwitch", "killSwitchBlocksLAN", "allowInsecure", "checkExit", "menuBarCountry",
+             "switchSpeedMinutes", "tunFailurePolicy", "killSwitch", "killSwitchBlocksLAN", "detectSignIn", "allowInsecure", "checkExit", "menuBarCountry",
              "menuBarSpeed", "fragmentEnabled", "fragmentPackets", "fragmentLength", "fragmentInterval", "noiseEnabled",
              "noisePacket", "noiseDelay", "dnsEnabled", "dnsServers", "dnsQueryStrategy", "outboundInterface",
              "dnsRejectPrivate", "dnsThroughProxy", "dnsDirectServers", "dnsFallbackServers", "dnsClientSubnet", "dnsHosts", "blockSTUN",
@@ -167,6 +167,7 @@ enum Prefs {
             "scenes": "",
             "killSwitch": false,
             "killSwitchBlocksLAN": false,
+            "detectSignIn": true,
             "outboundInterface": "",
             "autoUpdateSubscriptions": true,
             "subscriptionUpdateViaProxy": false,
@@ -370,6 +371,9 @@ enum Prefs {
         get { defaults.bool(forKey: "killSwitchBlocksLAN") }
         set { defaults.set(newValue, forKey: "killSwitchBlocksLAN") }
     }
+
+    /// Spec 9.11: look for a network's sign-in page.
+    static var detectSignIn: Bool { defaults.bool(forKey: "detectSignIn") }
 
     /// Changing servers swaps the outbound in the running core instead of restarting it.
     static var liveSwitch: Bool { defaults.bool(forKey: "liveSwitch") }

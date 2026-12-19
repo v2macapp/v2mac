@@ -1433,6 +1433,35 @@ the endpoint's public key (Xray pins it) and the tunnel addresses. It is used in
 Some servers refuse WARP: one checked on 2026-10-16 reset every TLS connection whose SNI was
 under `cloudflareclient.com`, so traffic through WARP never started.
 
+### 9.11 Wi-Fi sign-in pages
+
+Settings → Connection → "Open Wi-Fi sign-in pages" (`detectSignIn`), on by default. Some networks
+answer every page with their own until the user has signed in. `SignInService` notices them and lets
+that page alone past the connection; the TUN, the system proxy and the kill switch stay up.
+
+**Check** (`CaptivePortal.check`). Runs only while a connection is wanted (otherwise macOS shows the
+page itself): after a wake or network change, and when a connect fails, the exit check gets no answer
+or automatic selection finds no server (`ConnectionController.onTrouble`). It asks
+`captive.apple.com/hotspot-detect.html` and, only when that is not the right answer,
+`connectivitycheck.gstatic.com/generate_204`, both over plain HTTP. One right answer means online;
+no right one but any answer means a sign-in page; no answer at all means nothing and is tried three
+times. While a sign-in is needed the check repeats every 10 seconds, in case it is done elsewhere.
+
+**Way out** (`DirectDialer`). Connections are bound to the physical interface, and names are asked of
+the DNS servers that network handed out (`NetworkInterfaces.ownDNSServers`), not the system's, which
+the TUN may have replaced. Without such an interface nothing is sent.
+
+**Window.** "Sign In…" in the connection bar and the menu bar panel, or the notification, opens it.
+Its web view keeps nothing, loads only web addresses (no other app's links) and shows the page's
+address. Its traffic goes through `SignInRelay`, a SOCKS5 proxy on loopback with a random password,
+which lives as long as the window. WebKit does not proxy private addresses, so those go out directly.
+The check repeats every 3 seconds; once online, the window closes and the connection starts again
+unless it already passes traffic.
+
+**Kill switch.** Each address is added to `killswitch.allow` just before it is dialled
+(`allowTemporarily`, at most 64) and taken out when the check ends or the window closes. Until then
+any app can reach those addresses directly, as pf cannot tell the window's traffic from another app's.
+
 ---
 
 ## 10. Latency testing
@@ -1876,6 +1905,7 @@ launch. Each kind has a switch in Settings → Notifications:
 | Reconnected | The core is running again after a crash, sleep or network change | Off |
 | TUN mode stopped | TUN could not start or went down by itself | On |
 | Chosen network disconnected | The outgoing network picked in Settings → Connection went away, so V2Mac went back to Automatic (section 8.4) | On |
+| Wi-Fi sign-in needed | The network wants a sign-in on its own page first (section 9.11) | On |
 | Subscription expiring | 3 days and 1 day before the expiry date, and when it passes | On |
 | Traffic running out | 80%, 95% and 100% of the quota | On |
 | Automatic update failed | A scheduled update fails (first failure in a row only) | Off |
@@ -2276,6 +2306,7 @@ is in one list or the other).
 | | Switch conditions: delay over (ms); download under (KB/s) for (min) (section 9.7) | Off; 1000 ms; 100 KB/s for 2 min |
 | | If TUN fails: Keep local proxy running / Stop connection | Keep local proxy running |
 | | Kill switch (section 9.8) | Off |
+| | Open Wi-Fi sign-in pages (section 9.11) | On |
 | Connection | Allow insecure servers | Off |
 | Notifications | One switch per kind | See section 12.6 |
 | Connection | Show where traffic comes out | On |

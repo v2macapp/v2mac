@@ -4,7 +4,7 @@ import UserNotifications
 
 /// One switch in Settings → Notifications (spec 12.6). The raw value is part of the settings key.
 enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
-    case connection, reconnected, tun, network
+    case connection, reconnected, tun, network, signIn
     case expiry, traffic, updateFailed, serversChanged
     case appUpdate
     case testFinished
@@ -20,6 +20,7 @@ enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
         case .reconnected: String(localized: "Reconnected")
         case .tun: String(localized: "TUN mode stopped")
         case .network: String(localized: "Chosen network disconnected")
+        case .signIn: String(localized: "Wi-Fi sign-in needed")
         case .expiry: String(localized: "Subscription expiring")
         case .traffic: String(localized: "Traffic running out")
         case .updateFailed: String(localized: "Automatic update failed")
@@ -34,7 +35,7 @@ enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
 
     var defaultOn: Bool {
         switch self {
-        case .connection, .tun, .network, .expiry, .traffic, .appUpdate, .sandboxReady, .sandboxExitDown, .proxyFailed: true
+        case .connection, .tun, .network, .signIn, .expiry, .traffic, .appUpdate, .sandboxReady, .sandboxExitDown, .proxyFailed: true
         case .reconnected, .updateFailed, .serversChanged, .testFinished: false
         }
     }
@@ -46,6 +47,7 @@ enum NotificationKind: String, CaseIterable, Identifiable, Sendable {
         case .reconnected: "checkmark"
         case .tun: "network.slash"
         case .network: "cable.connector"
+        case .signIn: "wifi.exclamationmark"
         case .expiry: "calendar.badge.clock"
         case .traffic: "chart.pie"
         case .updateFailed: "exclamationmark.arrow.circlepath"
@@ -78,6 +80,8 @@ enum WindowRequest: Equatable, Sendable {
     case connections
     /// The Proxy Manager (spec 12.13).
     case proxies
+    /// The network's sign-in page (spec 9.11).
+    case signIn
     /// The main window with this subscription selected.
     case group(UUID)
 
@@ -87,6 +91,7 @@ enum WindowRequest: Equatable, Sendable {
         case .rules: "rules"
         case .connections: "connections"
         case .proxies: "proxies"
+        case .signIn: "signin"
         case .group(let id): "group:\(id.uuidString)"
         case .settings(let tab): "settings:\(tab.rawValue)"
         }
@@ -104,6 +109,8 @@ enum WindowRequest: Equatable, Sendable {
             self = .connections
         } else if code == "proxies" {
             self = .proxies
+        } else if code == "signin" {
+            self = .signIn
         } else {
             self = .main
         }

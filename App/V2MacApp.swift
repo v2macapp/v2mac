@@ -61,6 +61,13 @@ struct V2MacApp: App {
         .defaultSize(width: 820, height: 480)
         .launchSuppressed()
 
+        Window("Wi-Fi Sign-In", id: SignInWindow.windowID) {
+            SignInWindow()
+                .environment(model)
+        }
+        .defaultSize(width: 520, height: 680)
+        .launchSuppressed()
+
         Settings {
             SettingsView()
                 .environment(model)
@@ -86,6 +93,7 @@ struct WindowRequestHandler: View {
                 case .rules: model.openRules(openWindow)
                 case .connections: model.openConnections(openWindow)
                 case .proxies: model.openProxies(openWindow)
+                case .signIn: model.openSignIn(openWindow)
                 case .group(let id):
                     if model.group(id: id) != nil { model.sidebarSelection = .group(id) }
                     model.openMainWindow(openWindow)

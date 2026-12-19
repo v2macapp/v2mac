@@ -141,6 +141,7 @@ struct ConnectionBar: View {
                 }
             }
             subtitle
+            SignInNotice(model: model)
         }
     }
 

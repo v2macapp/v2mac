@@ -85,6 +85,8 @@ comments cite it as "spec 6.4" etc.; read the section before changing the behavi
     `~/Library/Developer/Xcode/DerivedData/v2mac-*/Build/Products/Debug/V2MacDev.app/Contents/MacOS/V2MacDev -debugConnect YES`
   - `-debugEditServer new|<row>|save` (with demo data) opens the server editor, or runs a save;
     `-debugEditProtocol <protocol>` and `-debugEditorHeight <points>` show a whole form in a snapshot.
+  - `-debugSignIn <url>` (also with demo data) runs the Wi-Fi sign-in check (spec 9.11) against that page, whose
+    host is this Mac whatever its name, and opens the window; `-debugSignInNoticeOnly YES` leaves it closed.
   - `-debugWindowRequest <settings tab>|main|rules|connections` opens that window after 2 seconds (also with demo
     data), so a snapshot can show a settings tab: `-debugWindowRequest about`. `-debugFocus <anchor>` also
     flashes that `flashTarget` spot, as a notification click does, and prints `[v2mac-debug] flash <anchor>`.

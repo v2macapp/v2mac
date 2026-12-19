@@ -216,6 +216,8 @@ struct MenuBarPanel: View {
                 .padding(.horizontal, 4)
                 .padding(.bottom, 2)
 
+            if model.signIn.state == .needed { PanelCard { SignInNotice(model: model) } }
+
             if connection.killSwitch.isBlocking, connection.phase == .off {
                 PanelCard { KillSwitchNotice(connection: connection) }
             }

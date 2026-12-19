@@ -29,6 +29,14 @@ public enum NetworkInterfaces {
         }
     }
 
+    /// The name servers the network on `interface` handed out itself, whatever the TUN or the user
+    /// put in their place: a sign-in page's name is known only to them (spec 9.11).
+    public static func ownDNSServers(on interface: String) -> [String] {
+        guard let service = serviceID(of: interface),
+              let info = SCDynamicStoreCopyValue(nil, "State:/Network/Service/\(service)/DNS" as CFString) as? [String: Any] else { return [] }
+        return ((info["ServerAddresses"] as? [String]) ?? []).filter { IPv4Address($0) != nil || IPv6Address($0) != nil }
+    }
+
     public static func exists(_ name: String) -> Bool {
         if_nametoindex(name) != 0
     }

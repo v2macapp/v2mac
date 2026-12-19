@@ -25,6 +25,7 @@ final class AppModel {
     let latency: LatencyService
     let proxyServers: ProxyServerService
     let proxies: ProxyManager
+    let signIn: SignInService
     let regionPacks = RegionPackService()
     let updates = UpdateService()
     let warp = WarpService()
@@ -128,6 +129,7 @@ final class AppModel {
         latency = LatencyService(container: container)
         proxyServers = ProxyServerService(logs: logs)
         proxies = ProxyManager(processes: proxyServers)
+        signIn = SignInService(connection: connection)
         ensureManualGroup()
         subscriptions.onMissingFavorites = { [weak self] ids in self?.missingFavoriteIDs.formUnion(ids) }
         let connection = self.connection
@@ -241,6 +243,7 @@ final class AppModel {
             revealHook()
             editorHook()
             windowRequestHook()
+            signInHook()
             backupHook()
             proxyServersHook()
             wireControls()
@@ -298,6 +301,11 @@ final class AppModel {
                                    body: String(localized: "\(NetworkInterfaces.describe(name).title) is no longer connected. V2Mac uses the automatic network again."),
                                    id: "network", open: .settings(.connection), focus: "network")
             }
+        }
+        connection.onTrouble = { [weak self] in self?.signIn.check() }
+        signIn.onNeeded = {
+            notifications.post(.signIn, title: String(localized: "This network needs you to sign in"),
+                               body: String(localized: "Nothing passes until you do. Click to open its page."), id: "signin", open: .signIn)
         }
         sandbox.onNotice = { kind, text in
             notifications.post(kind, title: kind.title, body: text, id: kind.rawValue, open: .settings(.sandbox), focus: "sandbox")
@@ -952,6 +960,12 @@ final class AppModel {
         NSApp.activate()
     }
 
+    func openSignIn(_ openWindow: OpenWindowAction) {
+        NSApp.setActivationPolicy(.regular)
+        openWindow(id: SignInWindow.windowID)
+        NSApp.activate()
+    }
+
     // MARK: Proxy Manager
 
     /// A rule profile's rules (spec 12.13); nil, or a profile that is gone, is the main rules.
@@ -1199,6 +1213,27 @@ final class AppModel {
         }
     }
 
+    /// `-debugSignIn <url>` (also with demo data): runs the sign-in check against that page, whose host is
+    /// this Mac whatever its name, and opens the window; prints each state. `-debugSignInNoticeOnly YES`
+    /// leaves the window closed.
+    private func signInHook() {
+        let defaults = UserDefaults.standard
+        guard defaults.string(forKey: "debugSignIn") != nil else { return }
+        setvbuf(stdout, nil, _IOLBF, 0)
+        signIn.check()
+        Task {
+            var last: SignInService.State?
+            while true {
+                if signIn.state != last {
+                    last = signIn.state
+                    print("[v2mac-debug] sign-in \(signIn.state)")
+                    if signIn.state == .needed, !defaults.bool(forKey: "debugSignInNoticeOnly") { open(.signIn, focus: nil) }
+                }
+                try? await Task.sleep(for: .milliseconds(200))
+            }
+        }
+    }
+
     /// `-debugWindowRequest <settings tab>|main|rules`: what a click on a notification does. Works with
     /// demo data, so `-debugSnapshot` can show a settings tab.
     private func windowRequestHook() {
@@ -1341,6 +1376,7 @@ final class AppModel {
             }
         }
         if let action = defaults.string(forKey: "debugSandbox") { sandboxHook(action) }
+        signInHook()
         windowRequestHook()
         // `-debugQueueTests <part of a subscription name>`: a speed test of that subscription, then a
         // real delay test of every other server asked for while it runs, as from the menu bar and
@@ -1384,6 +1420,7 @@ final class AppModel {
                 connection.onNotice(.reconnected(server: "Sample server"))
                 connection.onNotice(.portInUse(busy: 10808, suggested: 10809))
                 connection.onNotice(.networkGone(name: "en9"))
+                signIn.onNeeded()
                 connection.tun.onFailure("Sample TUN failure.")
                 subscriptions.onNotice(.updateFailed(groupID: UUID(), group: "Sample", message: "sample reason"))
                 subscriptions.onNotice(.serversChanged(groupID: UUID(), group: "Sample", added: 2, removed: 1, activeRemoved: true))

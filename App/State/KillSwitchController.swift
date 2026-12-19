@@ -23,6 +23,8 @@ final class KillSwitchController {
     /// Addresses handed to the helper this session. The list only grows, so a server used or
     /// tested earlier stays reachable.
     @ObservationIgnored private var allowed: Set<String> = []
+    /// Let through only while a network's sign-in page needs them (spec 9.11).
+    @ObservationIgnored private var temporary: Set<String> = []
     /// Bumped by every arm and lift, so a slower earlier one does not set the state.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var watch: Task<Void, Never>?
@@ -101,6 +103,23 @@ final class KillSwitchController {
         await add(hosts)
     }
 
+    /// Lets a sign-in page's addresses through until `endTemporary`; true when some are new, which
+    /// the helper takes a moment to load. The page chooses them, so there is a limit.
+    func allowTemporarily(_ addresses: [String]) -> Bool {
+        guard FileManager.default.fileExists(atPath: flag.path) else { return false }
+        let new = Set(addresses).subtracting(allowed).subtracting(temporary)
+        guard !new.isEmpty, temporary.count + new.count <= 64 else { return false }
+        temporary.formUnion(new)
+        publish()
+        return true
+    }
+
+    func endTemporary() {
+        guard !temporary.isEmpty else { return }
+        temporary = []
+        if FileManager.default.fileExists(atPath: flag.path) { publish() }
+    }
+
     /// Lifts the block. A helper is needed for that: when the one that put it up is gone, a new
     /// one is started without the request, and it takes the rules away.
     func lift() async {
@@ -111,6 +130,7 @@ final class KillSwitchController {
         try? FileManager.default.removeItem(at: allowFile)
         try? FileManager.default.removeItem(at: resolverFile)
         allowed = []
+        temporary = []
         session.requestKillSwitch(false)
         session.requestAllowedAddresses([])
         session.requestResolvers([])
@@ -136,8 +156,13 @@ final class KillSwitchController {
         let new = Set(await KillSwitch.addresses(of: hosts)).subtracting(allowed)
         guard !new.isEmpty else { return }
         allowed.formUnion(new)
-        session.requestAllowedAddresses(allowed.sorted())
-        try? (allowed.sorted().joined(separator: "\n") + "\n").write(to: allowFile, atomically: true, encoding: .utf8)
+        publish()
+    }
+
+    private func publish() {
+        let all = allowed.union(temporary).sorted()
+        session.requestAllowedAddresses(all)
+        try? (all.joined(separator: "\n") + "\n").write(to: allowFile, atomically: true, encoding: .utf8)
     }
 
     /// Follows the helper's read-back while the block is up: the helper checks pf every few

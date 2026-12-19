@@ -40,6 +40,8 @@ final class ConnectionController {
     }
     @ObservationIgnored var onNotice: @MainActor (Notice) -> Void = { _ in }
     @ObservationIgnored var onTunFailure: @MainActor (String) -> Void = { _ in }
+    /// The network changed or nothing passes: it may want a sign-in first (spec 9.11).
+    @ObservationIgnored var onTrouble: @MainActor () -> Void = {}
     @ObservationIgnored var automaticCandidates: @MainActor (UUID) -> [ActiveServer] = { _ in [] }
     @ObservationIgnored var onAutomaticResults: @MainActor ([LatencyResult]) async -> Void = { _ in }
     private(set) var isSelectingAutomatically = false
@@ -129,7 +131,7 @@ final class ConnectionController {
     private var running: (options: RunOptions, plan: RoutingPlan, custom: CustomRules)?
     private var statsTask: Task<Void, Never>?
     private var queue: Task<Void, Never>?
-    private var userWantsRunning = false
+    private(set) var userWantsRunning = false
     private var crashCount = 0
     private var recoveryTask: Task<Void, Never>?
     private var stableTask: Task<Void, Never>?
@@ -381,7 +383,18 @@ final class ConnectionController {
         return true
     }
 
+    /// The network lets traffic out now: a connection that could not pass any starts again.
+    func networkOpened() {
+        guard userWantsRunning, activeServer != nil else { return }
+        if case .known = exit { return }
+        logs.append("[v2mac] Signed in to the network; reconnecting")
+        cancelRecovery()
+        announceReconnect = true
+        connectActive()
+    }
+
     private func systemEvent(_ reason: String) {
+        onTrouble()
         let lostNetwork = Prefs.outboundInterface != nil && chosenInterface() == nil
         let sceneChanged = adoptScene()
         // In TUN mode, or on a chosen network that went away, the core is bound to an interface,
@@ -477,6 +490,7 @@ final class ConnectionController {
                 }
             }
             self?.exit = .failed
+            self?.onTrouble()
             self?.logs.append("[v2mac] Nothing answered through the server: traffic is not passing")
             #if DEBUG
             print("[v2mac-debug] exit: failed")
@@ -579,6 +593,7 @@ final class ConnectionController {
                     return true
                 }) {
                     self.healthFailed = true
+                    self.onTrouble()
                     self.logs.append("[v2mac] \(Self.noWorkingServer)")
                     if self.coreState != .running {
                         self.localError = Self.noWorkingServer
@@ -834,6 +849,7 @@ final class ConnectionController {
             }
             startHealthChecks()
         } catch {
+            onTrouble()
             tun.down()
             if Prefs.autoSelectServer, !isRecovering { startHealthChecks() }
             if case CoreError.portInUse(let busy) = error {
