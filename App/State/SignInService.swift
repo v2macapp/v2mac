@@ -148,10 +148,13 @@ final class SignInService {
         if let host = Self.debugURL?.host() { return DirectDialer(interface: nil, resolvers: [], hosts: [host: "127.0.0.1"]) }
         #endif
         guard let name = connection.testInterface ?? NetworkInterfaces.primary(excluding: connection.tun.interfaceName),
-              let interface = await NetworkInterfaces.nwInterface(named: name) else { return nil }
+              let interface = await NetworkInterfaces.nwInterface(named: name),
+              // A check that was stopped meanwhile must not take over from the one after it.
+              !Task.isCancelled else { return nil }
         let killSwitch = connection.killSwitch
-        return DirectDialer(interface: interface, resolvers: NetworkInterfaces.ownDNSServers(on: name)) { addresses in
-            await killSwitch.allowTemporarily(addresses)
-        }
+        let token = killSwitch.beginTemporary()
+        return DirectDialer(interface: interface, resolvers: NetworkInterfaces.ownDNSServers(on: name),
+                            allow: { await killSwitch.allowTemporarily($0, token: token) },
+                            allowResolvers: { await killSwitch.allowResolversTemporarily($0, token: token) })
     }
 }

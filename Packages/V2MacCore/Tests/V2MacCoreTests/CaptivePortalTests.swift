@@ -27,6 +27,17 @@ import Testing
         #expect(await CaptivePortal.check(DirectDialer(interface: nil, resolvers: [])) == .unknown)
     }
 
+    @Test func nameServersAreLetThroughApartFromThePage() async {
+        let asked = OSAllocatedUnfairLock(initialState: (resolvers: [String](), pages: [String]()))
+        // Too long a name to be asked for, so no name server is needed.
+        let dialer = DirectDialer(interface: nil, resolvers: ["127.0.0.1"],
+                                  allow: { new in asked.withLock { $0.pages += new }; return false },
+                                  allowResolvers: { new in asked.withLock { $0.resolvers += new }; return false })
+        #expect(await dialer.addresses(of: String(repeating: "a", count: 64)) == [])
+        #expect(asked.withLock { $0.resolvers } == ["127.0.0.1"])
+        #expect(asked.withLock { $0.pages } == [])
+    }
+
     @Test func judgesAnswers() {
         #expect(CaptivePortal.isRight(.init(status: 204, body: "")))
         #expect(!CaptivePortal.isRight(.init(status: 511, body: "<TITLE>Success</TITLE>")))

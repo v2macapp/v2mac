@@ -36,6 +36,12 @@ import Testing
         #expect(throws: (any Error).self) { try PrivilegedSessionState.decode(Data("{}".utf8)) }
     }
 
+    @Test func addressesANetworkChoseAreMadeFitForTheHelper() throws {
+        let usable = KillSwitch.usable(["fe80::1%en0", "10.0.0.1", "example.com", "1.1.1.1\npass all", ""])
+        #expect(usable == ["fe80::1", "10.0.0.1"])
+        try PrivilegedSessionState(tunEnabled: true, proxyPort: nil, killSwitchEnabled: true, allowedAddresses: usable).validate()
+    }
+
     @Test func writesValidatedRequestsAndClearsAllPrivilegesOnStop() throws {
         let directory = try TestSupport.makeTempDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }

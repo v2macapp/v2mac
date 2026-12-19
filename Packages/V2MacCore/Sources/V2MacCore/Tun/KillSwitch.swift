@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import Network
 
 /// Spec 9.8. The kill switch is a pf anchor the root helper loads while the app wants a
 /// connection: everything that leaves this Mac is refused except loopback, the session's TUN,
@@ -69,6 +70,19 @@ public enum KillSwitch {
     public static func hosts(in config: JSONValue, kind: ProfileKind) -> [String] {
         let outbounds = kind == .custom ? (config["outbounds"]?.arrayValue ?? []) : [config]
         return Array(Set(outbounds.flatMap(ConfigBuilder.dialedHosts))).sorted()
+    }
+
+    /// Only a bare address: the helper refuses a whole request with anything else in it.
+    static func isUsable(_ address: String) -> Bool {
+        address.utf8.count <= 45 && address.utf8.allSatisfy({ byte in
+            (48...57).contains(byte) || (65...70).contains(byte) || (97...102).contains(byte) || byte == 46 || byte == 58
+        }) && (IPv4Address(address) != nil || IPv6Address(address) != nil)
+    }
+
+    /// Addresses a network chose, made fit for the helper: without their interface (`fe80::1%en0`),
+    /// which pf does not take, and without what is no address.
+    public static func usable(_ addresses: [String]) -> [String] {
+        addresses.map { String($0.prefix { $0 != "%" }) }.filter(isUsable)
     }
 
     /// What `hosts` resolve to now, IPv4 and IPv6; addresses are kept as they are.

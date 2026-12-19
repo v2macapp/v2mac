@@ -64,12 +64,16 @@ public struct DirectDialer: Sendable {
     /// Called with the addresses before they are dialled. True when the kill switch has to let new
     /// ones through first, which takes its helper a moment.
     let allow: @Sendable ([String]) async -> Bool
+    /// The same for the name servers, which are only asked on port 53.
+    let allowResolvers: @Sendable ([String]) async -> Bool
 
     public init(interface: NWInterface?, resolvers: [String], hosts: [String: String] = [:],
-                allow: @escaping @Sendable ([String]) async -> Bool = { _ in false }) {
+                allow: @escaping @Sendable ([String]) async -> Bool = { _ in false },
+                allowResolvers: @escaping @Sendable ([String]) async -> Bool = { _ in false }) {
         self.interface = interface
         self.resolvers = resolvers
         self.hosts = hosts
+        self.allowResolvers = allowResolvers
         self.allow = allow
     }
 
@@ -77,7 +81,7 @@ public struct DirectDialer: Sendable {
         if let known = hosts[host] { return [known] }
         let host = host.trimmingCharacters(in: ["[", "]"])
         if IPv4Address(host) != nil || IPv6Address(host) != nil { return [host] }
-        let wait = await allow(resolvers)
+        let wait = await allowResolvers(resolvers)
         for attempt in 0..<(wait ? 3 : 2) {
             if attempt > 0 { try? await Task.sleep(for: .milliseconds(500)) }
             for type in [DNSMessage.a, DNSMessage.aaaa] {

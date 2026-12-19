@@ -25,6 +25,11 @@ final class KillSwitchController {
     @ObservationIgnored private var allowed: Set<String> = []
     /// Let through only while a network's sign-in page needs them (spec 9.11).
     @ObservationIgnored private var temporary: Set<String> = []
+    /// The core's resolvers, and that network's own, which are open only as long as `temporary`.
+    @ObservationIgnored private var resolvers: [String] = []
+    @ObservationIgnored private var temporaryResolvers: Set<String> = []
+    /// Whose addresses are taken: a look-up that ends after `endTemporary` must not open anything again.
+    @ObservationIgnored private var temporaryToken: UUID?
     /// Bumped by every arm and lift, so a slower earlier one does not set the state.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var watch: Task<Void, Never>?
@@ -65,8 +70,8 @@ final class KillSwitchController {
         generation += 1
         let current = generation
         await add(hosts)
-        session.requestResolvers(resolvers)
-        try? (resolvers.joined(separator: "\n") + "\n").write(to: resolverFile, atomically: true, encoding: .utf8)
+        self.resolvers = resolvers
+        publishResolvers()
         if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) { return true }
         state = .arming
         // A block left from before is replaced; the helper's read-back of the new one is newer than this.
@@ -103,21 +108,43 @@ final class KillSwitchController {
         await add(hosts)
     }
 
+    /// Starts a sign-in check or window; what an earlier one let through ends.
+    func beginTemporary() -> UUID {
+        endTemporary()
+        let token = UUID()
+        temporaryToken = token
+        return token
+    }
+
     /// Lets a sign-in page's addresses through until `endTemporary`; true when some are new, which
     /// the helper takes a moment to load. The page chooses them, so there is a limit.
-    func allowTemporarily(_ addresses: [String]) -> Bool {
-        guard FileManager.default.fileExists(atPath: flag.path) else { return false }
-        let new = Set(addresses).subtracting(allowed).subtracting(temporary)
+    func allowTemporarily(_ addresses: [String], token: UUID) -> Bool {
+        guard token == temporaryToken, FileManager.default.fileExists(atPath: flag.path) else { return false }
+        let new = Set(KillSwitch.usable(addresses)).subtracting(allowed).subtracting(temporary)
         guard !new.isEmpty, temporary.count + new.count <= 64 else { return false }
         temporary.formUnion(new)
         publish()
         return true
     }
 
+    /// The same for the network's name servers, on port 53 only.
+    func allowResolversTemporarily(_ addresses: [String], token: UUID) -> Bool {
+        guard token == temporaryToken, FileManager.default.fileExists(atPath: flag.path) else { return false }
+        let new = Set(KillSwitch.usable(addresses)).subtracting(resolvers).subtracting(temporaryResolvers)
+        guard !new.isEmpty, temporaryResolvers.count + new.count <= 16 else { return false }
+        temporaryResolvers.formUnion(new)
+        publishResolvers()
+        return true
+    }
+
     func endTemporary() {
-        guard !temporary.isEmpty else { return }
+        temporaryToken = nil
+        let hadAddresses = !temporary.isEmpty, hadResolvers = !temporaryResolvers.isEmpty
         temporary = []
-        if FileManager.default.fileExists(atPath: flag.path) { publish() }
+        temporaryResolvers = []
+        guard FileManager.default.fileExists(atPath: flag.path) else { return }
+        if hadAddresses { publish() }
+        if hadResolvers { publishResolvers() }
     }
 
     /// Lifts the block. A helper is needed for that: when the one that put it up is gone, a new
@@ -131,6 +158,8 @@ final class KillSwitchController {
         try? FileManager.default.removeItem(at: resolverFile)
         allowed = []
         temporary = []
+        resolvers = []
+        temporaryResolvers = []
         session.requestKillSwitch(false)
         session.requestAllowedAddresses([])
         session.requestResolvers([])
@@ -163,6 +192,12 @@ final class KillSwitchController {
         let all = allowed.union(temporary).sorted()
         session.requestAllowedAddresses(all)
         try? (all.joined(separator: "\n") + "\n").write(to: allowFile, atomically: true, encoding: .utf8)
+    }
+
+    private func publishResolvers() {
+        let all = resolvers + temporaryResolvers.subtracting(resolvers).sorted()
+        session.requestResolvers(all)
+        try? (all.joined(separator: "\n") + "\n").write(to: resolverFile, atomically: true, encoding: .utf8)
     }
 
     /// Follows the helper's read-back while the block is up: the helper checks pf every few

@@ -1459,7 +1459,9 @@ The check repeats every 3 seconds; once online, the window closes and the connec
 unless it already passes traffic.
 
 **Kill switch.** Each address is added to `killswitch.allow` just before it is dialled
-(`allowTemporarily`, at most 64) and taken out when the check ends or the window closes. Until then
+(`allowTemporarily`, at most 64) and taken out when the check ends or the window closes. The network's
+name servers go to `killswitch.dns` instead, so only port 53 is open to them. Each check or window has
+a token, so a look-up that ends after it cannot open anything again. Until then
 any app can reach those addresses directly, as pf cannot tell the window's traffic from another app's.
 
 ---

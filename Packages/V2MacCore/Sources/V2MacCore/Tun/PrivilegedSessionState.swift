@@ -29,11 +29,7 @@ public struct PrivilegedSessionState: Codable, Equatable, Sendable {
         guard proxyPort.map({ (1024...65535).contains($0) }) ?? true,
               allowedAddresses.count <= 4096, resolverAddresses.count <= 64,
               apps.count <= TunApps.limit, apps.allSatisfy(TunApps.isUsable),
-              (allowedAddresses + resolverAddresses).allSatisfy({ address in
-                  address.utf8.count <= 45 && address.utf8.allSatisfy({ byte in
-                      (48...57).contains(byte) || (65...70).contains(byte) || (97...102).contains(byte) || byte == 46 || byte == 58
-                  }) && (IPv4Address(address) != nil || IPv6Address(address) != nil)
-              })
+              (allowedAddresses + resolverAddresses).allSatisfy(KillSwitch.isUsable)
         else { throw CocoaError(.coderInvalidValue) }
     }
 

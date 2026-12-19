@@ -144,16 +144,17 @@ struct ConnectionAutomationTests {
             let run = directory.appendingPathComponent("tun"), killSwitch = controller.killSwitch
             try FileManager.default.createDirectory(at: run, withIntermediateDirectories: true)
             func allowed() -> String { (try? String(contentsOf: run.appendingPathComponent(KillSwitch.allowFile), encoding: .utf8)) ?? "" }
+            let token = killSwitch.beginTemporary()
             // No block is up, so there is nothing to let through.
-            #expect(!killSwitch.allowTemporarily(["192.0.2.1"]))
+            #expect(!killSwitch.allowTemporarily(["192.0.2.1"], token: token))
             FileManager.default.createFile(atPath: run.appendingPathComponent(KillSwitch.flag).path, contents: nil)
             await killSwitch.allow(["192.0.2.9"])
-            #expect(killSwitch.allowTemporarily(["192.0.2.1", "192.0.2.9"]))
-            #expect(!killSwitch.allowTemporarily(["192.0.2.1"]))
+            #expect(killSwitch.allowTemporarily(["192.0.2.1", "192.0.2.9"], token: token))
+            #expect(!killSwitch.allowTemporarily(["192.0.2.1"], token: token))
             #expect(allowed() == "192.0.2.1\n192.0.2.9\n")
             #expect(controller.tun.privilegedState.allowedAddresses == ["192.0.2.1", "192.0.2.9"])
             // A page cannot open the block to everything.
-            #expect(!killSwitch.allowTemporarily((0..<64).map { "198.51.100.\($0)" }))
+            #expect(!killSwitch.allowTemporarily((0..<64).map { "198.51.100.\($0)" }, token: token))
             killSwitch.endTemporary()
             #expect(allowed() == "192.0.2.9\n")
             #expect(controller.tun.privilegedState.allowedAddresses == ["192.0.2.9"])

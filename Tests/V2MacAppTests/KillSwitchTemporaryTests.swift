@@ -1,0 +1,54 @@
+import Foundation
+import Testing
+import V2MacCore
+
+/// Spec 9.11: what a sign-in page's network gets from the kill switch, and for how long.
+@MainActor @Suite struct KillSwitchTemporaryTests {
+    private func withArmed(_ body: (KillSwitchController, TunController, URL) throws -> Void) throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("v2mac-ks-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let state = directory.appendingPathComponent("state")
+        let tun = TunController(logs: LogStore(), stateDirectory: state, rootDirectory: directory.appendingPathComponent("helper"),
+                                authorize: { _ in .cancelled })
+        let killSwitch = KillSwitchController(session: tun, marker: directory.appendingPathComponent("marker"))
+        try FileManager.default.createDirectory(at: state, withIntermediateDirectories: true)
+        try Data().write(to: state.appendingPathComponent(KillSwitch.flag))
+        try body(killSwitch, tun, state)
+    }
+
+    @Test func aScopedAddressNeverMakesTheRequestInvalid() throws {
+        try withArmed { killSwitch, tun, _ in
+            let token = killSwitch.beginTemporary()
+            #expect(killSwitch.allowResolversTemporarily(["fe80::1%en0"], token: token))
+            #expect(killSwitch.allowTemporarily(["fe80::2%en0", "not an address"], token: token))
+            #expect(tun.privilegedState.resolverAddresses == ["fe80::1"])
+            #expect(tun.privilegedState.allowedAddresses == ["fe80::2"])
+            try tun.privilegedState.validate()
+        }
+    }
+
+    @Test func nameServersGetOnlyTheResolverList() throws {
+        try withArmed { killSwitch, tun, state in
+            #expect(killSwitch.allowResolversTemporarily(["9.9.9.9"], token: killSwitch.beginTemporary()))
+            #expect(tun.privilegedState.allowedAddresses == [])
+            let file = try String(contentsOf: state.appendingPathComponent(KillSwitch.resolverFile), encoding: .utf8)
+            #expect(file == "9.9.9.9\n")
+            killSwitch.endTemporary()
+            #expect(tun.privilegedState.resolverAddresses == [])
+        }
+    }
+
+    @Test func nothingIsLetThroughAfterTheEnd() throws {
+        try withArmed { killSwitch, tun, _ in
+            let old = killSwitch.beginTemporary()
+            #expect(killSwitch.allowTemporarily(["203.0.113.1"], token: old))
+            killSwitch.endTemporary()
+            #expect(!killSwitch.allowTemporarily(["203.0.113.2"], token: old))
+            let new = killSwitch.beginTemporary()
+            #expect(!killSwitch.allowResolversTemporarily(["203.0.113.3"], token: old))
+            #expect(tun.privilegedState.allowedAddresses == [])
+            #expect(tun.privilegedState.resolverAddresses == [])
+            #expect(killSwitch.allowTemporarily(["203.0.113.4"], token: new))
+        }
+    }
+}
