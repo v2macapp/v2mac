@@ -151,12 +151,12 @@ final class TunController {
     }
 
     /// Root is at hand without the administrator prompt.
-    var startsWithoutAsking: Bool { isSessionAlive }
+    var startsWithoutAsking: Bool { isSessionAlive || (authorize == nil && PrivilegedHelperService.shared.isReady) }
 
     var isSessionAlive: Bool { port != nil && helperIsAlive(rootDirectory) }
 
-    /// One root session serves TUN, proxy and firewall. Signed builds use SMAppService;
-    /// ad-hoc builds use the system dialog. Concurrent callers share one start.
+    /// One root session serves TUN, proxy and firewall. Signed builds use the installed helper;
+    /// ad-hoc builds, and Macs where it does not work, the system dialog. Concurrent callers share one start.
     func startSession() async -> LaunchResult {
         if isSessionAlive { return .started }
         if let starting { return await starting.value }
@@ -173,11 +173,11 @@ final class TunController {
         do {
             let newPort = Self.pickPort()
             let name = NetworkInterfaces.freeUtunName()
-            let authorization: LaunchResult
+            var managed: LaunchResult?
             if authorize == nil, PrivilegedHelperService.shared.isSupported {
                 try prepareSessionFlags()
-                logs.append("[v2mac] Starting the managed privileged helper")
-                authorization = await PrivilegedHelperService.shared.startSession(port: newPort, interfaceName: name, snapshot: { [weak self] in
+                logs.append("[v2mac] Starting the installed privileged helper")
+                managed = await PrivilegedHelperService.shared.startSession(port: newPort, interfaceName: name, snapshot: { [weak self] in
                     self?.privilegedState ?? PrivilegedSessionState(tunEnabled: false, proxyPort: nil, killSwitchEnabled: false, allowedAddresses: [])
                 }) { [weak self] message in
                     self?.port = nil
@@ -185,7 +185,10 @@ final class TunController {
                     if let self { try? FileManager.default.removeItem(at: stateDirectory.appendingPathComponent(KillSwitch.flag)) }
                     self?.fail(message)
                 }
-            } else {
+                if managed == nil { logs.append("[v2mac] The installed helper cannot be used. \(PrivilegedHelperService.shared.errorMessage ?? "")") }
+            }
+            let authorization: LaunchResult
+            if let managed { authorization = managed } else {
                 let command = try await sessionCommand(port: newPort, interface: name)
                 logs.append("[v2mac] Asking macOS for administrator access")
                 if let authorize { authorization = await authorize(command) }
@@ -331,8 +334,12 @@ final class TunController {
 
     /// macOS handles administrator authentication; V2Mac never receives the password.
     static func runAsRoot(_ command: String) async -> LaunchResult {
-        let prompt = String(localized: "V2Mac needs administrator access for TUN mode, the system proxy or the kill switch.")
         guard AdminConsent.confirm() else { return .cancelled }
+        return await askForRoot(command)
+    }
+
+    static func askForRoot(_ command: String) async -> LaunchResult {
+        let prompt = String(localized: "V2Mac needs administrator access for TUN mode, the system proxy or the kill switch.")
         return await osascript(TunHelper.appleScript(command: command, prompt: prompt))
     }
 

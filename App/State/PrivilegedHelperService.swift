@@ -1,82 +1,94 @@
-import AppKit
 import Foundation
 import Observation
 import os
-import ServiceManagement
 import V2MacCore
 
+/// Spec 9.5: the root helper that stays installed, so the administrator password is asked for once.
+/// Needs a build signed with an Apple certificate, whose team ID tells the helper which app is
+/// genuine; ad-hoc builds use the prompt of `TunController` at every launch.
 @MainActor @Observable
 final class PrivilegedHelperService {
     static let shared = PrivilegedHelperService()
-    private(set) var status: SMAppService.Status = .notRegistered
+    enum Status { case notInstalled, outdated, installed }
+    private(set) var status: Status = .notInstalled
     private(set) var errorMessage: String?
-    #if DEBUG
     let teamIdentifier = PeerCodeSigning.teamIdentifier()
-    #else
-    // A release signed with an Apple Development certificate (for Shortcuts) keeps the osascript helper.
-    let teamIdentifier = PeerCodeSigning.isDeveloperID() ? PeerCodeSigning.teamIdentifier() : nil
-    #endif
     var isSupported: Bool { teamIdentifier != nil }
-    @ObservationIgnored private let service = SMAppService.daemon(plistName: PrivilegedHelperIdentity.plistName)
     @ObservationIgnored private var connection: NSXPCConnection?
     @ObservationIgnored private var synchronizer: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var stopError: String?
+    /// The installed helper did not answer: this app session goes on with the prompted one.
+    @ObservationIgnored private var unreachable = false
+    /// The version macOS did not accept, so the next launch does not ask for a password in vain.
+    @ObservationIgnored private var refusedVersion: Int {
+        get { UserDefaults.standard.integer(forKey: "helperRefusedVersion") }
+        set { UserDefaults.standard.set(newValue, forKey: "helperRefusedVersion") }
+    }
 
-    func refresh() { status = service.status }
+    /// The installed copy must be this publisher's, of the version this app speaks to.
+    func refresh() {
+        let label = PrivilegedHelperIdentity.serviceName
+        guard let teamIdentifier, let version = HelperInstaller.installedVersion(label: label) else { status = .notInstalled; return }
+        let valid = (try? PeerCodeSigning.validate(HelperInstaller.tool(label: label), identifier: label, team: teamIdentifier)) != nil
+        status = valid && version == HelperInstaller.version ? .installed : .outdated
+    }
 
+    /// True when a session starts without a password.
+    var isReady: Bool {
+        refresh()
+        return !unreachable && status == .installed
+    }
+
+    /// Asks for the administrator password; macOS shows the dialog and V2Mac never sees it.
     @discardableResult
-    func register() -> Bool {
-        guard isSupported else { return false }
-        refresh()
-        if status == .enabled { errorMessage = nil; return true }
-        if status == .requiresApproval { SMAppService.openSystemSettingsLoginItems(); return false }
-        NSApp.activate()
-        let alert = NSAlert()
-        alert.messageText = String(localized: "Enable the privileged helper?")
-        alert.informativeText = String(localized: "macOS will ask you to approve a background helper for TUN mode, the system proxy and the kill switch. Approval stays in System Settings across app restarts. The helper changes network settings only when V2Mac requests it. V2Mac never receives your administrator password. You can remove the helper here later.")
-        alert.addButton(withTitle: String(localized: "Continue"))
-        alert.addButton(withTitle: String(localized: "Cancel"))
-        guard alert.runModal() == .alertFirstButtonReturn else { return false }
+    func install() async -> TunController.LaunchResult {
+        errorMessage = nil
+        guard AdminConsent.confirm() else { return .cancelled }
+        let result: TunController.LaunchResult
         do {
-            try service.register()
-            refresh()
-            errorMessage = nil
-            if status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
-            return status == .enabled
-        } catch {
-            refresh()
-            errorMessage = error.localizedDescription
-            return false
+            guard let teamIdentifier else { throw CocoaError(.executableNotLoadable) }
+            let label = PrivilegedHelperIdentity.serviceName
+            let source = Bundle.main.bundleURL.appendingPathComponent("Contents/Library/HelperTools/V2MacPrivilegedHelper")
+            try PeerCodeSigning.validate(source, identifier: label, team: teamIdentifier)
+            let command = try HelperInstaller.installCommand(
+                source: source, sha256: try await TunHelper.sha256(of: source), label: label,
+                appIdentifier: PrivilegedHelperIdentity.appIdentifier,
+                requirement: try PeerCodeSigning.requirement(identifier: label, team: teamIdentifier))
+            result = await TunController.askForRoot(command)
+        } catch { result = .failed(error.localizedDescription) }
+        refresh()
+        switch result {
+        case .started: refusedVersion = 0; unreachable = false
+        case .cancelled: break
+        case .failed(let message): refusedVersion = HelperInstaller.version; errorMessage = message
         }
+        return result
     }
 
-    func unregister() async {
+    func remove() async {
         if let error = await endSession() { errorMessage = error; return }
-        do {
-            try await service.unregister()
-            errorMessage = nil
-        } catch { errorMessage = error.localizedDescription }
+        errorMessage = nil
+        if case .failed(let message) = await TunController.askForRoot(HelperInstaller.removeCommand(label: PrivilegedHelperIdentity.serviceName)) {
+            errorMessage = message
+        }
         refresh()
     }
 
+    /// nil when the helper cannot be used on this Mac: the caller asks for this app session instead.
     func startSession(port: Int, interfaceName: String, snapshot: @escaping @MainActor () -> PrivilegedSessionState,
-                      onFailure: @escaping @MainActor (String) -> Void) async -> TunController.LaunchResult {
+                      onFailure: @escaping @MainActor (String) -> Void) async -> TunController.LaunchResult? {
         generation += 1
         let current = generation
+        guard isSupported, !unreachable else { return nil }
         refresh()
-        if status == .notFound {
-            let message = String(localized: "The privileged helper is missing. Reinstall V2Mac.")
-            errorMessage = message
-            return .failed(message)
-        }
-        if status == .notRegistered, !register() {
-            if status != .requiresApproval, errorMessage == nil { return .cancelled }
-        }
-        guard status == .enabled else {
-            let message = errorMessage ?? String(localized: "Approve V2Mac's privileged helper in System Settings → General → Login Items & Extensions, then reconnect.")
-            errorMessage = message
-            return .failed(message)
+        if status != .installed {
+            guard refusedVersion != HelperInstaller.version else { return nil }
+            switch await install() {
+            case .started: break
+            case .cancelled: return .cancelled
+            case .failed: return nil
+            }
         }
         guard generation == current else { return .cancelled }
         do {
@@ -89,6 +101,15 @@ final class PrivilegedHelperService {
             connection.setCodeSigningRequirement(try PeerCodeSigning.requirement(identifier: PrivilegedHelperIdentity.serviceName, team: teamIdentifier))
             connection.resume()
             self.connection = connection
+            // It answers this at once, or launchd has no helper to start (it was turned off in Login Items).
+            if await call({ $0.stopSession(withReply: $1) }) != nil {
+                connection.invalidate()
+                guard generation == current else { return .cancelled }
+                self.connection = nil
+                unreachable = true
+                errorMessage = String(localized: "The privileged helper did not answer.")
+                return nil
+            }
             let error = await call { $0.startSession(port: port, interfaceName: interfaceName, state: state, withReply: $1) }
             guard generation == current else { connection.invalidate(); return .cancelled }
             if let error {

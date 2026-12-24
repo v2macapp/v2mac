@@ -2361,6 +2361,82 @@
         }
       }
     },
+    "Handles TUN mode, DNS changes, the system proxy and the kill switch. macOS asks for your password once to install it, and it stays installed across app restarts. V2Mac never collects your administrator password. Removing it stops the current connection." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يدير وضع TUN وتغييرات DNS ووكيل النظام ومفتاح قطع الاتصال. يطلب macOS كلمة مرورك مرة واحدة لتثبيته، ويبقى مثبتًا بعد إعادة تشغيل التطبيق. لا يجمع V2Mac كلمة مرور المسؤول أبدًا. تؤدي إزالته إلى إيقاف الاتصال الحالي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwaltet TUN-Modus, DNS-Änderungen, System-Proxy und Kill Switch. macOS fragt zur Installation einmal nach Ihrem Passwort; danach bleibt der Dienst auch nach App-Neustarts installiert. V2Mac erfasst niemals Ihr Administratorpasswort. Das Entfernen beendet die aktuelle Verbindung."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالت TUN، تغییرات DNS، پروکسی سیستم و کلید قطع اضطراری را مدیریت می‌کند. macOS برای نصب آن یک بار رمزتان را می‌پرسد و پس از اجرای دوباره برنامه هم نصب می‌ماند. V2Mac هرگز رمز مدیر شما را دریافت نمی‌کند. حذف کمک‌برنامه اتصال فعلی را متوقف می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gère le mode TUN, les changements DNS, le proxy système et le kill switch. macOS demande votre mot de passe une seule fois pour l’installer, et il reste installé après le redémarrage de l’app. V2Mac ne recueille jamais votre mot de passe administrateur. Sa suppression interrompt la connexion en cours."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TUN မုဒ်၊ DNS ပြောင်းလဲမှုများ၊ စနစ်ပရောက်စီနှင့် အရေးပေါ်ကွန်ရက်ပိတ်စနစ်ကို ကိုင်တွယ်သည်။ ထည့်သွင်းရန် macOS က စကားဝှက်ကို တစ်ကြိမ်တောင်းပြီး အက်ပ်ပြန်ဖွင့်သည့်တိုင် ဆက်ရှိနေမည်။ V2Mac သည် သင့်စီမံခန့်ခွဲသူစကားဝှက်ကို မည်သည့်အခါမျှ မကောက်ယူပါ။ ၎င်းကိုဖယ်ရှားလျှင် လက်ရှိချိတ်ဆက်မှု ရပ်မည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gere o modo TUN, as alterações de DNS, o proxy do sistema e o bloqueio de tráfego. O macOS pede a sua palavra-passe uma vez para o instalar, e ele continua instalado após reiniciar a aplicação. O V2Mac nunca recolhe a sua palavra-passe de administrador. A sua remoção interrompe a ligação atual."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управляет TUN, изменениями DNS, системным прокси и блокировкой трафика. macOS один раз запросит пароль для установки, и помощник останется установленным после перезапуска приложения. V2Mac никогда не получает пароль администратора. Удаление остановит текущее соединение."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TUN modunu, DNS değişikliklerini, sistem proxy'sini ve bağlantı kesme korumasını yönetir. macOS kurulum için parolanızı bir kez sorar; uygulama yeniden başlatıldığında da kurulu kalır. V2Mac yönetici parolanızı asla toplamaz. Kaldırmak mevcut bağlantıyı durdurur."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TUN وضع، DNS کی تبدیلیاں، سسٹم پراکسی اور رابطہ منقطع ہونے پر ٹریفک کی بندش سنبھالتا ہے۔ اسے انسٹال کرنے کے لیے macOS ایک بار آپ کا پاس ورڈ پوچھتا ہے، اور یہ ایپ دوبارہ کھولنے کے بعد بھی انسٹال رہتا ہے۔ V2Mac آپ کا منتظم پاس ورڈ کبھی حاصل نہیں کرتا۔ اسے ہٹانے سے موجودہ رابطہ منقطع ہو جائے گا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xử lý chế độ TUN, thay đổi DNS, proxy hệ thống và ngắt mạng khẩn cấp. macOS hỏi mật khẩu một lần để cài đặt, và trình trợ giúp vẫn được giữ lại sau khi mở lại ứng dụng. V2Mac không bao giờ thu thập mật khẩu quản trị viên. Gỡ bỏ sẽ dừng kết nối hiện tại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "负责 TUN 模式、DNS 更改、系统代理和断网保护。安装时 macOS 会询问一次密码，重启应用后仍保持安装。V2Mac 绝不会收集管理员密码。移除它将停止当前连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負責 TUN 模式、DNS 更改、系統代理和斷網保護。安裝時 macOS 會詢問一次密碼，重啓應用後仍保持安裝。V2Mac 絕不會收集管理員密碼。移除它將停止當前連線。"
+          }
+        }
+      }
+    },
     "How the group's traffic is spread over its servers. Servers that stop answering are skipped." : {
       "localizations" : {
         "ar" : {
@@ -2737,6 +2813,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS 未回應。"
+          }
+        }
+      }
+    },
+    "Needs an update" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج إلى تحديث"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisierung erforderlich"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیاز به به‌روزرسانی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour nécessaire"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အပ်ဒိတ်လိုအပ်သည်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de atualização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется обновление"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme gerekiyor"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپ ڈیٹ درکار ہے"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cần cập nhật"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要更新"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要更新"
           }
         }
       }
@@ -4716,6 +4868,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Sandbox benötigt eine neuere Version von V2Mac. Aktualisiere V2Mac, um sie zu verwenden."
+          }
+        }
+      }
+    },
+    "Update Helper…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث المساعد…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfsdienst aktualisieren…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به‌روزرسانی کمک‌برنامه…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour l’assistant…"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အကူပရိုဂရမ် အပ်ဒိတ်လုပ်ရန်…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizar auxiliar…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновить помощник…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yardımcıyı Güncelle…"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاون پروگرام اپ ڈیٹ کریں…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cập nhật trình trợ giúp…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新辅助程序…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新輔助程序…"
           }
         }
       }
@@ -17825,82 +18053,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erlauben Sie V2Mac unter Systemeinstellungen → Anmeldeobjekte."
-          }
-        }
-      }
-    },
-    "Approve V2Mac's privileged helper in System Settings → General → Login Items & Extensions, then reconnect." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کمک‌برنامه دارای دسترسی مدیر V2Mac را در تنظیمات سیستم ← عمومی ← موارد ورود و افزونه‌ها تأیید کنید، سپس دوباره وصل شوید."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Одобрите привилегированный помощник V2Mac в Системные настройки → Основные → Объекты входа и расширения, затем подключитесь снова."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在系统设置 → 通用 → 登录项与扩展中批准 V2Mac 的特权辅助程序，然后重新连接。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وافق على مساعد V2Mac ذي الصلاحيات من إعدادات النظام ← عام ← عناصر تسجيل الدخول والملحقات، ثم أعد الاتصال."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hãy phê duyệt trình trợ giúp đặc quyền của V2Mac trong Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập & Phần mở rộng, rồi kết nối lại."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在系統設定 → 通用 → 登錄項與擴展中批准 V2Mac 的特權輔助程序，然後重新連線。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "စနစ်ဆက်တင်များ → အထွေထွေ → အကောင့်ဝင်ချိန် စတင်မည့်အရာများနှင့် တိုးချဲ့မှုများတွင် V2Mac ၏ အထူးအခွင့်အရေးရှိ အကူပရိုဂရမ်ကို ခွင့်ပြုပြီး ပြန်ချိတ်ဆက်ပါ။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sistem Ayarları → Genel → Giriş Öğeleri ve Genişletmeler'de V2Mac'in ayrıcalıklı yardımcısını onaylayıp yeniden bağlanın."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorisez l’utilitaire privilégié de V2Mac dans Réglages Système → Général → Ouverture et extensions, puis reconnectez-vous."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سسٹم کی ترتیبات → عمومی → لاگ اِن آئٹمز اور ایکسٹینشنز میں V2Mac کے بااختیار معاون کو منظوری دیں، پھر دوبارہ جڑیں۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorize o auxiliar privilegiado de V2Mac em Definições do Sistema → Geral → Itens de início de sessão e extensões e volte a ligar."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlauben Sie den privilegierten V2Mac-Hilfsdienst unter Systemeinstellungen → Allgemein → Anmeldeobjekte & Erweiterungen und verbinden Sie sich erneut."
           }
         }
       }
@@ -35120,82 +35272,6 @@
         }
       }
     },
-    "Enable the privileged helper?" : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کمک‌برنامه دارای دسترسی مدیر فعال شود؟"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включить привилегированный помощник?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用特权辅助程序？"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هل تريد تفعيل المساعد ذي الصلاحيات؟"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enable privileged trình trợ giúp?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "啓用特權輔助程序？"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "အထူးအခွင့်အရေးရှိ အကူပရိုဂရမ်ကို ဖွင့်မလား?"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ayrıcalıklı yardımcı etkinleştirilsin mi?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activer l’assistant privilégié ?"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خصوصی اختیارات والا معاون پروگرام فعال کریں؟"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ativar o auxiliar com privilégios?"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privilegierten Hilfsdienst aktivieren?"
-          }
-        }
-      }
-    },
     "Enabled" : {
       "localizations" : {
         "fa" : {
@@ -40926,82 +41002,6 @@
     "h3" : {
       "shouldTranslate" : false
     },
-    "Handles TUN mode, DNS changes, the system proxy and the kill switch. Approve it once in macOS to use it across app restarts. V2Mac never collects your administrator password. Removing it stops the current connection." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حالت TUN، تغییرات DNS، پروکسی سیستم و کلید قطع اضطراری را مدیریت می‌کند. یک بار در macOS تأییدش کنید تا پس از اجرای دوباره برنامه هم قابل استفاده باشد. V2Mac هرگز رمز مدیر شما را دریافت نمی‌کند. حذف کمک‌برنامه اتصال فعلی را متوقف می‌کند."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Управляет TUN, изменениями DNS, системным прокси и блокировкой трафика. Одобрите его один раз в macOS, чтобы использовать после перезапуска приложения. V2Mac никогда не запрашивает пароль администратора в своём интерфейсе. Удаление остановит текущее соединение."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "负责 TUN 模式、DNS 更改、系统代理和断网保护。在 macOS 中批准一次后，重启应用仍可使用。V2Mac 绝不会收集管理员密码。移除它将停止当前连接。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يدير وضع TUN وتغييرات DNS ووكيل النظام ومفتاح قطع الاتصال. وافق عليه مرة في macOS لاستخدامه بعد إعادة تشغيل التطبيق. لا يجمع V2Mac كلمة مرور المسؤول أبدًا. تؤدي إزالته إلى إيقاف الاتصال الحالي."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Handles TUN chế độ, DNS changes, proxy hệ thống và kill switch. Approve it once trong macOS đến dùng it across ứng dụng restarts. V2Mac never collects của bạn administrator mật khẩu. Removing it stops hiện tại kết nối."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "負責 TUN 模式、DNS 更改、系統代理和斷網保護。在 macOS 中批准一次後，重啓應用仍可使用。V2Mac 絕不會收集管理員密碼。移除它將停止當前連線。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TUN မုဒ်၊ DNS ပြောင်းလဲမှုများ၊ စနစ်ပရောက်စီနှင့် အရေးပေါ်ကွန်ရက်ပိတ်စနစ်ကို ကိုင်တွယ်သည်။ အက်ပ်ပြန်ဖွင့်တိုင်း သုံးနိုင်ရန် macOS တွင် တစ်ကြိမ်ခွင့်ပြုပါ။ V2Mac သည် သင့်စီမံခန့်ခွဲသူစကားဝှက်ကို မည်သည့်အခါမျှ မကောက်ယူပါ။ ၎င်းကိုဖယ်ရှားလျှင် လက်ရှိချိတ်ဆက်မှု ရပ်မည်။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TUN modunu, DNS değişikliklerini, sistem proxy'sini ve bağlantı kesme korumasını yönetir. Uygulama yeniden başlatıldığında da kullanmak için macOS'te bir kez onaylayın. V2Mac yönetici parolanızı asla toplamaz. Kaldırmak mevcut bağlantıyı durdurur."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gère le mode TUN, les changements DNS, le proxy système et le kill switch. Autorisez-le une fois dans macOS pour qu’il reste disponible après le redémarrage de l’app. V2Mac ne recueille jamais votre mot de passe administrateur. Sa suppression interrompt la connexion en cours."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TUN وضع، DNS کی تبدیلیاں، سسٹم پراکسی اور رابطہ منقطع ہونے پر ٹریفک کی بندش سنبھالتا ہے۔ ایپ دوبارہ کھولنے کے بعد بھی اسے استعمال کرنے کے لیے macOS میں ایک بار منظوری دیں۔ V2Mac آپ کا منتظم پاس ورڈ کبھی حاصل نہیں کرتا۔ اسے ہٹانے سے موجودہ رابطہ منقطع ہو جائے گا۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gere o modo TUN, as alterações de DNS, o proxy do sistema e o bloqueio de tráfego. Autorize-o uma vez no macOS para continuar a utilizá-lo após reiniciar a aplicação. O V2Mac nunca recolhe a sua palavra-passe de administrador. A sua remoção interrompe a ligação atual."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verwaltet TUN-Modus, DNS-Änderungen, System-Proxy und Kill Switch. Erlauben Sie ihn einmal in macOS, damit er auch nach App-Neustarts verfügbar ist. V2Mac erfasst niemals Ihr Administratorpasswort. Das Entfernen beendet die aktuelle Verbindung."
-          }
-        }
-      }
-    },
     "Has warnings" : {
       "localizations" : {
         "fa" : {
@@ -41150,82 +41150,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Header"
-          }
-        }
-      }
-    },
-    "Helper not found" : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کمک‌برنامه پیدا نشد"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Помощник не найден"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未找到辅助程序"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لم يُعثر على المساعد"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không tìm thấy trình trợ giúp"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未找到輔助程序"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "အကူပရိုဂရမ် မတွေ့ပါ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yardımcı bulunamadı"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Service auxiliaire introuvable"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "معاون پروگرام نہیں ملا"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auxiliar não encontrado"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hilfsdienst nicht gefunden"
           }
         }
       }
@@ -46741,82 +46665,6 @@
         }
       }
     },
-    "macOS will ask you to approve a background helper for TUN mode, the system proxy and the kill switch. Approval stays in System Settings across app restarts. The helper changes network settings only when V2Mac requests it. V2Mac never receives your administrator password. You can remove the helper here later." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS تأیید یک کمک‌برنامه پس‌زمینه برای حالت TUN، پروکسی سیستم و کلید قطع اضطراری را می‌خواهد. این تأیید در تنظیمات سیستم پس از اجرای دوباره برنامه باقی می‌ماند. کمک‌برنامه فقط به درخواست V2Mac تنظیمات شبکه را تغییر می‌دهد. V2Mac هرگز رمز مدیر شما را دریافت نمی‌کند. بعداً می‌توانید کمک‌برنامه را از همین‌جا حذف کنید."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS попросит одобрить фоновый помощник для TUN, системного прокси и блокировки трафика. Одобрение сохраняется в Системных настройках после перезапуска приложения. Помощник меняет настройки сети только по запросу V2Mac. V2Mac никогда не получает пароль администратора. Позже помощник можно удалить здесь."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS 将要求你批准用于 TUN 模式、系统代理和断网保护的后台辅助程序。批准保存在系统设置中，重启应用后仍然有效。辅助程序仅在 V2Mac 请求时修改网络设置。V2Mac 绝不会接收管理员密码。你可以稍后在此移除辅助程序。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سيطلب macOS موافقتك على مساعد في الخلفية لوضع TUN ووكيل النظام ومفتاح قطع الاتصال. تبقى الموافقة في إعدادات النظام بعد إعادة تشغيل التطبيق. لا يغير المساعد إعدادات الشبكة إلا بطلب V2Mac. لا يتلقى V2Mac كلمة مرور المسؤول أبدًا. يمكنك إزالة المساعد هنا لاحقًا."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS sẽ yêu cầu bạn cho phép trình trợ giúp nền phục vụ chế độ TUN, proxy hệ thống và ngắt mạng khẩn cấp. Quyền này được giữ trong Cài đặt hệ thống qua các lần khởi động lại ứng dụng. Trình trợ giúp chỉ đổi thiết lập mạng khi V2Mac yêu cầu. V2Mac không bao giờ nhận mật khẩu quản trị viên của bạn. Bạn có thể gỡ trình trợ giúp tại đây sau."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS 將要求你批准用於 TUN 模式、系統代理和斷網保護的後台輔助程序。批准保存在系統設定中，重啓應用後仍然有效。輔助程序僅在 V2Mac 請求時修改網路設定。V2Mac 絕不會接收管理員密碼。你可以稍後在此移除輔助程序。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS က TUN မုဒ်၊ စနစ်ပရောက်စီနှင့် အရေးပေါ်ကွန်ရက်ပိတ်စနစ်အတွက် နောက်ခံအကူပရိုဂရမ်ကို ခွင့်ပြုရန် တောင်းမည်။ ခွင့်ပြုချက်ကို စနစ်ဆက်တင်များတွင် သိမ်းထားပြီး အက်ပ်ပြန်ဖွင့်လည်း ဆက်ရှိမည်။ V2Mac က တောင်းဆိုမှသာ အကူပရိုဂရမ်သည် ကွန်ရက်ဆက်တင်များကို ပြောင်းသည်။ V2Mac သည် သင့်စီမံခန့်ခွဲသူစကားဝှက်ကို မည်သည့်အခါမျှ မရရှိပါ။ အကူပရိုဂရမ်ကို နောက်မှ ဤနေရာတွင် ဖယ်ရှားနိုင်သည်။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS; TUN modu, sistem proxy'si ve bağlantı kesme koruması için arka plan yardımcısını onaylamanızı ister. Onay, uygulama yeniden başlatılsa da Sistem Ayarları'nda kalır. Yardımcı, ağ ayarlarını yalnızca V2Mac istediğinde değiştirir. V2Mac yönetici parolanızı asla almaz. Yardımcıyı daha sonra buradan kaldırabilirsiniz."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS vous demandera d’autoriser un service auxiliaire en arrière-plan pour le mode TUN, le proxy système et le coupe-circuit. Cette autorisation reste enregistrée dans Réglages Système après le redémarrage de l’app. Le service ne modifie les réglages réseau qu’à la demande de V2Mac. V2Mac ne reçoit jamais votre mot de passe administrateur. Vous pourrez supprimer ce service ici ultérieurement."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS آپ سے TUN وضع، سسٹم پراکسی اور رابطہ منقطع ہونے پر ٹریفک کی بندش کے لیے پس منظر کے معاون پروگرام کی منظوری مانگے گا۔ ایپ دوبارہ کھولنے کے بعد بھی منظوری سسٹم کی ترتیبات میں برقرار رہتی ہے۔ معاون پروگرام صرف V2Mac کی درخواست پر نیٹ ورک کی ترتیبات بدلتا ہے۔ V2Mac کو آپ کا منتظم پاس ورڈ کبھی نہیں ملتا۔ آپ بعد میں یہاں سے معاون پروگرام ہٹا سکتے ہیں۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS irá pedir autorização para um serviço auxiliar em segundo plano para o modo TUN, o proxy do sistema e o bloqueio de emergência. A autorização mantém-se nas Definições do Sistema mesmo após reiniciar a aplicação. O serviço auxiliar só altera as definições de rede quando o V2Mac o solicita. O V2Mac nunca recebe a sua palavra-passe de administrador. Pode remover o serviço auxiliar aqui mais tarde."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS wird Sie bitten, einen Hintergrunddienst für TUN-Modus, System-Proxy und Kill Switch zu erlauben. Die Erlaubnis bleibt in den Systemeinstellungen auch nach App-Neustarts erhalten. Der Hilfsdienst ändert Netzwerkeinstellungen nur auf Anfrage von V2Mac. V2Mac erhält niemals Ihr Administratorpasswort. Sie können den Hilfsdienst hier später entfernen."
-          }
-        }
-      }
-    },
     "Made by" : {
       "localizations" : {
         "fa" : {
@@ -49572,82 +49420,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name"
-          }
-        }
-      }
-    },
-    "Needs approval in System Settings" : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نیازمند تأیید در تنظیمات سیستم"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Требуется одобрение в Системных настройках"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要在系统设置中批准"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يحتاج إلى موافقة في إعدادات النظام"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cần approval trong System cài đặt"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要在系統設定中批准"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "စနစ်ဆက်တင်များတွင် ခွင့်ပြုရန် လိုသည်"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sistem Ayarları'nda onay gerekiyor"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorisation requise dans Réglages Système"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سسٹم کی ترتیبات میں منظوری درکار ہے"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Requer aprovação nas Definições do Sistema"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erfordert Erlaubnis in den Systemeinstellungen"
           }
         }
       }
@@ -82142,82 +81914,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der privilegierte Hilfsdienst hat nicht geantwortet."
-          }
-        }
-      }
-    },
-    "The privileged helper is missing. Reinstall V2Mac." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کمک‌برنامه دارای دسترسی مدیر پیدا نشد. V2Mac را دوباره نصب کنید."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Привилегированный помощник отсутствует. Переустановите V2Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "缺少特权辅助程序。请重新安装 V2Mac。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المساعد ذو الصلاحيات مفقود. أعد تثبيت V2Mac."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privileged trình trợ giúp là thiếu. Reinstall V2Mac."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "缺少特權輔助程序。請重新安裝 V2Mac。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "အထူးခွင့်ပြုချက်ရှိ အကူပရိုဂရမ် မရှိပါ။ V2Mac ကို ပြန်တပ်ဆင်ပါ။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ayrıcalıklı yardımcı eksik. V2Mac'i yeniden yükleyin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le service auxiliaire privilégié est absent. Réinstallez V2Mac."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خصوصی اختیارات والا معاون پروگرام موجود نہیں۔ V2Mac دوبارہ نصب کریں۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O auxiliar com privilégios está em falta. Reinstale o V2Mac."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der privilegierte Hilfsdienst fehlt. Installieren Sie V2Mac neu."
           }
         }
       }

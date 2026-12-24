@@ -204,8 +204,10 @@ its own switch (`notify_<kind>`) in Settings → Notifications. A new one needs 
 mode and the kill switch (`KillSwitchController`, spec 9.8). The system proxy
 (`SystemProxyController`, spec 9.9) is set as the user by `UserProxyAgent` and uses root only where macOS refuses. It reads only flag files and checked data from `run/`.
 When the app is signed with a team ID, `TunController` uses the managed privileged helper instead:
-an `SMAppService` launch daemon (`PrivilegedHelper/`, embedded by `Scripts/embed-privileged-helper.sh`,
-XPC protocol in `Shared/`, driven by `PrivilegedHelperService`). Ad-hoc builds (CI, local DMG) keep
+a launch daemon installed once with the administrator password (`HelperInstaller` in the package;
+`PrivilegedHelper/`, embedded by `Scripts/embed-privileged-helper.sh`, XPC protocol in `Shared/`, driven by
+`PrivilegedHelperService`). The installed copy outlives app updates: **raise `HelperInstaller.version` with
+any change to what it runs**, and only then, since every user is asked for the password again. Ad-hoc builds (CI, local DMG) keep
 the `osascript` script. `Scripts/check-tun.sh` (sudo) checks a running TUN session for leaks.
 
 **TUN mode** (spec 9.5) runs two Xray processes: the normal core as the user, and a root

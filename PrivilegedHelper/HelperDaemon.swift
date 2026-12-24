@@ -25,12 +25,18 @@ final class HelperCoordinator: @unchecked Sendable {
     private var sessions: [uid_t: Session] = [:]
     private var clients: Set<UUID> = []
     private var isShuttingDown = false
-    private let appBundle: URL
     private let team: String
 
-    init(appBundle: URL, team: String) {
-        self.appBundle = appBundle
-        self.team = team
+    init(team: String) { self.team = team }
+
+    /// The client's bundle (`…/V2Mac.app/Contents/MacOS/V2Mac`), for its copy of the core. Only a place
+    /// to copy from: the copy is checked against the publisher's signature before anything runs it.
+    private static func appBundle(pid: pid_t) throws -> URL {
+        var buffer = [UInt8](repeating: 0, count: 4 * Int(MAXPATHLEN))
+        let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
+        guard length > 0 else { throw CocoaError(.executableLoad) }
+        return URL(fileURLWithPath: String(decoding: buffer.prefix(Int(length)), as: UTF8.self))
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     }
 
     func connected(_ token: UUID) { queue.async { self.clients.insert(token) } }
@@ -76,7 +82,7 @@ final class HelperCoordinator: @unchecked Sendable {
                 try fm.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
                 preparedDirectory = directory
                 let copiedCore = directory.appendingPathComponent("xray")
-                try fm.copyItem(at: self.appBundle.appendingPathComponent("Contents/Helpers/xray"), to: copiedCore)
+                try fm.copyItem(at: Self.appBundle(pid: pid).appendingPathComponent("Contents/Helpers/xray"), to: copiedCore)
                 guard try fm.attributesOfItem(atPath: copiedCore.path)[.type] as? FileAttributeType == .typeRegular else {
                     throw CocoaError(.executableNotLoadable)
                 }
@@ -226,22 +232,8 @@ final class HelperListener: NSObject, NSXPCListenerDelegate {
 
 @main enum PrivilegedHelperMain {
     static func main() {
-        guard let executable = Bundle.main.executableURL else { exit(EXIT_FAILURE) }
-        let appBundle = executable.deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-        // Packaging check is safe to run without registering or elevating the helper.
-        if CommandLine.arguments.contains("--check-bundle") {
-            let plist = appBundle.appendingPathComponent("Contents/Library/LaunchDaemons/\(PrivilegedHelperIdentity.plistName)")
-            guard Bundle(url: appBundle)?.bundleIdentifier == PrivilegedHelperIdentity.appIdentifier,
-                  FileManager.default.fileExists(atPath: plist.path),
-                  FileManager.default.isExecutableFile(atPath: appBundle.appendingPathComponent("Contents/Helpers/xray").path),
-                  (try? PeerCodeSigning.requirement(identifier: PrivilegedHelperIdentity.appIdentifier, team: "TESTTEAM12")) != nil
-            else { exit(EXIT_FAILURE) }
-            print("Privileged helper bundle layout and signing requirement are valid.")
-            return
-        }
         guard geteuid() == 0, let team = PeerCodeSigning.teamIdentifier() else { exit(EXIT_FAILURE) }
-        let coordinator = HelperCoordinator(appBundle: appBundle, team: team)
+        let coordinator = HelperCoordinator(team: team)
         let delegate = HelperListener(coordinator: coordinator)
         let listener = NSXPCListener(machServiceName: PrivilegedHelperIdentity.serviceName)
         do {

@@ -1,29 +1,35 @@
-import ServiceManagement
+import AppKit
 import SwiftUI
 
 struct PrivilegedHelperSection: View {
     @Environment(AppModel.self) private var model
     private let helper = PrivilegedHelperService.shared
-    @State private var removing = false
+    @State private var working = false
 
     var body: some View {
         Section {
             if helper.isSupported {
                 LabeledContent("Status") { Text(status) }
-                if helper.status == .enabled {
-                    Button("Remove Helper") {
-                        removing = true
+                if helper.status != .installed {
+                    Button(helper.status == .outdated ? "Update Helper…" : "Enable Helper…") {
+                        working = true
                         Task {
-                            await model.connection.shutdown()
-                            await helper.unregister()
-                            removing = false
+                            await helper.install()
+                            working = false
                         }
                     }
-                    .disabled(removing)
-                } else if helper.status == .requiresApproval {
-                    Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() }
-                } else {
-                    Button("Enable Helper…") { helper.register() }
+                    .disabled(working)
+                }
+                if helper.status != .notInstalled {
+                    Button("Remove Helper") {
+                        working = true
+                        Task {
+                            await model.connection.shutdown()
+                            await helper.remove()
+                            working = false
+                        }
+                    }
+                    .disabled(working)
                 }
             } else {
                 Text("This build uses the macOS administrator dialog each session. The managed helper requires an Apple-signed build.")
@@ -33,7 +39,7 @@ struct PrivilegedHelperSection: View {
         } header: {
             Text("Privileged helper")
         } footer: {
-            Text("Handles TUN mode, DNS changes, the system proxy and the kill switch. Approve it once in macOS to use it across app restarts. V2Mac never collects your administrator password. Removing it stops the current connection.")
+            Text("Handles TUN mode, DNS changes, the system proxy and the kill switch. macOS asks for your password once to install it, and it stays installed across app restarts. V2Mac never collects your administrator password. Removing it stops the current connection.")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .onAppear { helper.refresh() }
@@ -42,11 +48,9 @@ struct PrivilegedHelperSection: View {
 
     private var status: LocalizedStringKey {
         switch helper.status {
-        case .enabled: "Enabled"
-        case .requiresApproval: "Needs approval in System Settings"
-        case .notRegistered: "Not enabled"
-        case .notFound: "Helper not found"
-        @unknown default: "Unavailable"
+        case .installed: "Enabled"
+        case .outdated: "Needs an update"
+        case .notInstalled: "Not enabled"
         }
     }
 }

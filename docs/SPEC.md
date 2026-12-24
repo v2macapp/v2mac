@@ -84,7 +84,7 @@ Answers given during the design interview.
 | 30 | Licence | GPL-3.0. |
 | 31 | Release | Ad-hoc signed DMG on GitHub Releases; update check via GitHub; notarization later. |
 | 32 | Project layout | Thin app target + local Swift package `V2MacCore`; XcodeGen; Swift Testing. |
-| 33 | TUN mode | Off by default. Apple-signed builds use an approved SMAppService daemon; ad-hoc builds use the macOS administrator dialog each session. No Network Extension. |
+| 33 | TUN mode | Off by default. Builds signed with an Apple certificate install a root helper once; ad-hoc builds use the macOS administrator dialog each session. No Network Extension. |
 
 ### 2.1 Defaults chosen by the author (not asked; change freely)
 
@@ -1056,11 +1056,10 @@ sent: the user copies it and pastes it into a GitHub issue.
 **Asking for access.** TUN mode defaults off and keeps its choice across launches
 (`tunEnabled`). The active server and previous running state are restored too;
 with Reconnect on launch enabled, a previously running connection resumes with
-the saved TUN setting. The system proxy and the kill switch keep their settings too. Apple-signed builds use
-`SMAppService.daemon`: a cancellable notice precedes registration, followed by
-approval in System Settings → General → Login Items & Extensions. Approval is
-retained across launches. Ad-hoc builds retain the macOS administrator dialog;
-`AdminConsent` explains it first, links to the source, and offers Not Now and
+the saved TUN setting. The system proxy and the kill switch keep their settings too. Builds signed with
+an Apple certificate (any with a team ID; releases have an Apple Development one, there is no
+Developer ID) ask for the administrator password once, to install the helper. Ad-hoc builds ask
+in every app session. `AdminConsent` explains the macOS dialog first, links to the source, and offers Not Now and
 "Don't show this again" (`adminConsentShown`). Neither path collects a password.
 
 Off by default. A switch in the connection bar and in the menu bar panel turns
@@ -1090,19 +1089,31 @@ of a custom profile that named its proxy inbounds also apply to `tun-in`.
 Traffic counters are the sum of `mixed-in` and `tun-in`.
 
 **Managed root helper.** `V2MacPrivilegedHelper` is embedded at
-`Contents/Library/HelperTools/`, with its launchd plist in
-`Contents/Library/LaunchDaemons/`. The Mach service and plist label are the app's
-bundle identifier plus `.privileged`; Debug has its own identifier and files.
-`SMAppService` launches it on demand after macOS approval. Its XPC listener and
-the app's XPC connection enforce the exact peer identifier and the same Apple
-certificate Team ID on every message; Release also rejects debugging entitlements.
+`Contents/Library/HelperTools/`. `SMAppService` daemons need a Developer ID, so `HelperInstaller`
+builds one root command for the administrator dialog instead. It copies the helper to
+`/Library/PrivilegedHelperTools/`, checks the root-owned copy's SHA-256 (taken before the prompt)
+and its signature (identifier and team), writes `/Library/LaunchDaemons/<label>.plist` and
+bootstraps it. The Mach service and plist label are the app's bundle identifier plus
+`.privileged`; Debug has its own identifier and files. launchd starts it on demand, also after a
+reboot. Its XPC listener and the app's XPC connection enforce the exact peer identifier and the
+same Apple certificate Team ID on every message; Release also rejects debugging entitlements.
+
+The installed copy does not follow app updates. The plist carries `HelperInstaller.version`; the
+app asks to install again only when that number or the signing team differs from its own. **Raise
+it with every change to what the helper runs** (a test holds the script's digest). Settings →
+General → Privileged helper installs, updates and removes it; removing asks for the password.
+When the install fails, or the helper does not answer (turned off in Login Items), the app falls
+back to the prompt per session; a version macOS refused is not tried again by itself
+(`helperRefusedVersion`).
+
 No caller-supplied command, executable path, configuration JSON, UID or PID is accepted.
 The UID and PID come from the authenticated connection; the PID is used only for
 session lifetime, never for code-signing authorization.
 
 The daemon accepts only validated ports, `utun100`–`utun65535` names, booleans,
 and at most 4096 literal IP addresses in a bounded message. It builds the fixed
-forwarder and firewall configuration itself. It copies the bundled Xray into a
+forwarder and firewall configuration itself. It finds the app through the connected process
+(`proc_pidpath`, only as a place to copy from) and copies its bundled Xray into a
 root-owned 0700 staging directory, rejects symlinks, enforces root ownership and
 checks the copy's signature against the same publisher and the app's `.xray`
 identifier before hashing or executing it. In-app downloaded cores remain
@@ -2304,7 +2315,7 @@ is in one list or the other).
 | | Count traffic usage (section 12.8) | On |
 | | Check for app updates | On |
 | | Install updates automatically (11.3; dimmed while the check is off) | On |
-| | Privileged helper: status, Enable Helper…, Open Login Items, Remove Helper. Removal stops the current connection; ad-hoc builds explain the per-session fallback | Not registered |
+| | Privileged helper: status, Enable Helper… or Update Helper…, Remove Helper. Removal stops the current connection; ad-hoc builds explain the per-session fallback | Not enabled |
 | | Store secrets in Apple Keychain: opt in after a notice about the macOS password prompt; otherwise use the encrypted local file | Off |
 | | Ask for Touch ID before sharing servers: copying a share link, showing its QR code and exporting a backup ask for Touch ID or the login password first (`OwnerCheck`, LocalAuthentication); one check covers a minute, and turning it off needs one too. Not in backups | Off |
 | | Backup: Export Backup…, Restore Backup… (section 12.9) | — |
@@ -2435,7 +2446,6 @@ Debug uses its own bundle id and data directory.
 v2mac.app/Contents/
 ├─ MacOS/v2mac
 ├─ Library/HelperTools/V2MacPrivilegedHelper
-├─ Library/LaunchDaemons/io.github.lordversa.v2mac.privileged.plist
 ├─ Helpers/xray
 └─ Resources/geoip.dat, geosite.dat, RegionPacks.json
 ```
