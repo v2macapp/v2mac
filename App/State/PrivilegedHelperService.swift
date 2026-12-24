@@ -172,7 +172,8 @@ final class PrivilegedHelperService {
                 let continuation = pending.withLock { value in let old = value; value = nil; return old }
                 continuation?.resume(returning: error)
             }
-            guard let proxy = connection.remoteObjectProxyWithErrorHandler({ finish($0.localizedDescription) }) as? PrivilegedHelperProtocol else {
+            // `@Sendable`: XPC calls it on its own queue, where main-actor code would trap.
+            guard let proxy = connection.remoteObjectProxyWithErrorHandler({ @Sendable in finish($0.localizedDescription) }) as? PrivilegedHelperProtocol else {
                 finish(String(localized: "The privileged helper connection is unavailable."))
                 return
             }
