@@ -154,7 +154,7 @@ final class ConnectionController {
 
     init(logs: LogStore, executable: @escaping @MainActor () -> URL = { AppPaths.coreExecutable },
          assetDirectory: URL = AppPaths.assetsDirectory, runDirectory: URL = AppPaths.runDirectory,
-         tun: TunController? = nil, monitorsLifecycle: Bool = true, healthInterval: Duration = .seconds(30)) {
+         tun: TunController? = nil, proxyAgent: UserProxyAgent = UserProxyAgent(), monitorsLifecycle: Bool = true, healthInterval: Duration = .seconds(30)) {
         self.logs = logs
         self.executable = executable
         self.assetDirectory = assetDirectory
@@ -163,7 +163,7 @@ final class ConnectionController {
         self.tun = tun
         killSwitch = KillSwitchController(session: tun)
         killSwitch.blocksLAN = Prefs.killSwitchBlocksLAN
-        systemProxy = SystemProxyController(session: tun)
+        systemProxy = SystemProxyController(session: tun, agent: proxyAgent)
         runner = CoreRunner(
             executable: executable(),
             assetDirectory: assetDirectory,
@@ -454,6 +454,7 @@ final class ConnectionController {
         commandGeneration += 1
         cancelAutomation()
         cancelRecovery()
+        await systemProxy.shutdown()
         await tun.endSession()
         await queue?.value
         await runner.stop()

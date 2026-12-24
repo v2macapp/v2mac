@@ -201,8 +201,8 @@ its own switch (`notify_<kind>`) in Settings → Notifications. A new one needs 
 
 **Root helper** (spec 9.5). One root shell script per app session, started through
 `osascript` (or with a saved administrator account) by `TunController.startSession`, serves TUN
-mode, the system proxy (`SystemProxyController`, spec 9.9) and the kill switch
-(`KillSwitchController`, spec 9.8). It reads only flag files and checked data from `run/`.
+mode and the kill switch (`KillSwitchController`, spec 9.8). The system proxy
+(`SystemProxyController`, spec 9.9) is set as the user by `UserProxyAgent` and uses root only where macOS refuses. It reads only flag files and checked data from `run/`.
 When the app is signed with a team ID, `TunController` uses the managed privileged helper instead:
 an `SMAppService` launch daemon (`PrivilegedHelper/`, embedded by `Scripts/embed-privileged-helper.sh`,
 XPC protocol in `Shared/`, driven by `PrivilegedHelperService`). Ad-hoc builds (CI, local DMG) keep

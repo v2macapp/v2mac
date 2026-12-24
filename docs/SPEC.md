@@ -1056,8 +1056,7 @@ sent: the user copies it and pastes it into a GitHub issue.
 **Asking for access.** TUN mode defaults off and keeps its choice across launches
 (`tunEnabled`). The active server and previous running state are restored too;
 with Reconnect on launch enabled, a previously running connection resumes with
-the saved TUN setting. The system proxy starts off (`Prefs.registerDefaults`
-clears `systemProxy`); the kill switch keeps its setting. Apple-signed builds use
+the saved TUN setting. The system proxy and the kill switch keep their settings too. Apple-signed builds use
 `SMAppService.daemon`: a cancellable notice precedes registration, followed by
 approval in System Settings → General → Login Items & Extensions. Approval is
 retained across launches. Ad-hoc builds retain the macOS administrator dialog;
@@ -1373,15 +1372,24 @@ local network stay reachable, so a network can still see which names are looked 
 ### 9.9 System proxy
 
 A switch in the connection bar ("Proxy"), the menu bar panel ("System Proxy") and
-Settings → Proxy, off by default. While it is on and the core runs, the root helper
-(9.5) points the web, secure web and SOCKS proxies of every enabled network service
-that has a device (Wi-Fi, Ethernet, …; VPN services are left alone) at
-`127.0.0.1:<port>` with `networksetup`, with local addresses and `*.local` bypassed.
-The app asks for it by writing the port to `run/proxy.on`; the helper reads it with
-shell builtins on each turn of its loop and takes only a port between 1024 and 65535.
-Disconnecting, turning the switch off, quitting and a helper that ends turn the three
-proxies off again. With credentials set (section 13) apps must send them too; browsers
-ask once.
+Settings → Proxy, off by default and remembered. While it is on and the core runs, the web,
+secure web and SOCKS proxies of every enabled network service that has a device (Wi-Fi,
+Ethernet, …; VPN services are left alone) point at `127.0.0.1:<port>`, set with `networksetup`,
+with local addresses and `*.local` bypassed. Disconnecting, turning the switch off and quitting
+turn the three proxies off again. With credentials set (section 13) apps must send them too;
+browsers ask once.
+
+**Without root first.** macOS lets an administrator account run `networksetup` without a
+password, so `UserProxyAgent` starts a shell as the user that takes one line per request on
+standard input (a port or `off`), reads the setting back and answers `set` or `denied`. The end
+of its input, also when the app crashes, turns the proxies off.
+
+**Root where macOS refuses** (a standard account, or a Mac that requires a password for
+system-wide settings): the root helper (9.5) does the same. The app asks for it by writing the
+port to `run/proxy.on`; the helper reads it with shell builtins on each turn of its loop, takes
+only a port between 1024 and 65535, and turns the proxies off when it ends. The administrator
+prompt comes up only after the user's own click in this app session. A remembered switch at
+launch, or a prompt that was closed, shows **Give Access** instead (`needsAccess`).
 
 Beside each switch a dot shows where the system's settings point now
 (`SCDynamicStoreCopyProxies`, read every two seconds while it is on screen): green when

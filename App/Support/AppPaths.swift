@@ -91,8 +91,6 @@ enum Prefs {
     @MainActor static func registerDefaults() {
         defaults.register(defaults: defaultValues)
         migrateCustomRules()
-        // Keep the TUN choice for reconnect-on-launch; the system proxy starts off.
-        defaults.set(false, forKey: "systemProxy")
         defaults.register(defaults: Dictionary(uniqueKeysWithValues: NotificationKind.allCases.map { ($0.key, $0.defaultOn) }))
         if defaults.string(forKey: "speedTestURL") == retiredSpeedURL { defaults.removeObject(forKey: "speedTestURL") }
         // Remove the old plaintext preference only after the selected secret store saves it.

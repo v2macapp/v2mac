@@ -2665,6 +2665,82 @@
         }
       }
     },
+    "macOS did not answer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يستجب macOS."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS hat nicht geantwortet."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS پاسخ نداد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS n’a pas répondu."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS က မတုံ့ပြန်ပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS não respondeu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не ответила."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS yanıt vermedi."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS نے جواب نہیں دیا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS không phản hồi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 未响应。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 未回應。"
+          }
+        }
+      }
+    },
     "New ID" : {
       "localizations" : {
         "ar" : {
@@ -3649,6 +3725,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servernamen und -adressen, Abonnementlinks, Schlüssel, besuchte Websites und dein Accountname wurden entfernt. Es wird nichts gesendet: V2Mac kopiert diesen Text und öffnet GitHub, wo du ihn einfügst. Lies ihn vorher durch und lösche alles, was du nicht teilen möchtest."
+          }
+        }
+      }
+    },
+    "Setting the system proxy needs administrator access on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتطلب ضبط وكيل النظام على هذا الـ Mac صلاحية المسؤول."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Festlegen des System-Proxys erfordert auf diesem Mac Administratorzugriff."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنظیم پروکسی سیستم در این مک به دسترسی مدیر نیاز دارد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La configuration du proxy système nécessite des droits d’administrateur sur ce Mac."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤ Mac တွင် စနစ်ပရောက်စီသတ်မှတ်ရန် စီမံခန့်ခွဲသူခွင့်ပြုချက် လိုအပ်သည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir o proxy do sistema neste Mac requer acesso de administrador."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы задать системный прокси на этом Mac, нужен доступ администратора."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac'te sistem proxy'sini ayarlamak yönetici erişimi gerektirir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس Mac پر سسٹم پراکسی مقرر کرنے کے لیے منتظم کی رسائی درکار ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt proxy hệ thống trên máy Mac này cần quyền quản trị viên."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这台 Mac 上设置系统代理需要管理员权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在這台 Mac 上設定系統代理需要管理員權限。"
           }
         }
       }
@@ -4792,6 +4944,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Während V2Mac verbunden ist oder die Verbindung wiederherstellt, kann dieser Mac nur den Server, das lokale Netzwerk und dessen Nameserver erreichen. Alles andere bleibt blockiert, bis du die Verbindung trennst – auch bei einem Verbindungsabbruch oder wenn V2Mac unerwartet beendet wird. Bei aktiviertem Kill Switch haben der Direktmodus und ausgenommene Regionen keinen Internetzugriff. Nach jedem Öffnen von V2Mac sind einmalig Administratorrechte erforderlich."
+          }
+        }
+      }
+    },
+    "While V2Mac is connected, the web, secure web and SOCKS proxies of every network service point at 127.0.0.1:%@, and they are turned off again when you disconnect or quit. Apps that follow the system settings, such as Safari, then use the connection. The switch is remembered. macOS asks for a password only on a standard account, or when this Mac requires one for system-wide settings." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تا وقتی V2Mac متصل است، پروکسی‌های وب، وب امن و SOCKS همه سرویس‌های شبکه روی ‎127.0.0.1:%@‎ قرار می‌گیرند و با قطع اتصال یا خروج دوباره خاموش می‌شوند. برنامه‌هایی که از تنظیمات سیستم پیروی می‌کنند، مثل Safari، از اتصال استفاده می‌کنند. این کلید به خاطر سپرده می‌شود. macOS فقط در حساب کاربری عادی، یا وقتی این مک برای تنظیمات کل سیستم رمز بخواهد، رمز می‌پرسد."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока V2Mac подключён, веб-прокси, защищённый веб-прокси и SOCKS-прокси всех сетевых служб указывают на 127.0.0.1:%@ и выключаются при отключении или выходе. Приложения, следующие системным настройкам, например Safari, используют подключение. Положение переключателя запоминается. macOS запрашивает пароль, только если у вас обычная учётная запись или если этот Mac требует его для общесистемных настроек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac 连接期间，每个网络服务的网页代理、安全网页代理和 SOCKS 代理都会指向 127.0.0.1:%@，断开或退出时再关闭。遵循系统设置的应用（如 Safari）会使用该连接。此开关会被记住。只有使用普通账户，或这台 Mac 要求为系统范围的设置输入密码时，macOS 才会询问密码。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أثناء اتصال V2Mac، تشير وكلاء الويب والويب الآمن وSOCKS لكل خدمة شبكة إلى 127.0.0.1:%@، وتُوقف عند قطع الاتصال أو الإنهاء. تستخدم التطبيقات التي تتبع إعدادات النظام مثل Safari الاتصال حينها. يُحفظ وضع هذا المفتاح. لا يطلب macOS كلمة مرور إلا مع حساب عادي، أو عندما يشترطها هذا الـ Mac لإعدادات النظام العامة."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi V2Mac kết nối, proxy web, web bảo mật và SOCKS của mọi dịch vụ mạng trỏ đến 127.0.0.1:%@ và được tắt lại khi bạn ngắt kết nối hoặc thoát. Các ứng dụng theo thiết lập hệ thống, như Safari, sẽ dùng kết nối đó. Lựa chọn này được ghi nhớ. macOS chỉ hỏi mật khẩu với tài khoản tiêu chuẩn, hoặc khi máy Mac này yêu cầu mật khẩu cho thiết lập toàn hệ thống."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac 連線期間，每個網路服務的網頁代理、安全網頁代理和 SOCKS 代理都會指向 127.0.0.1:%@，斷開或退出時再關閉。遵循系統設定的應用（如 Safari）會使用該連線。此開關會被記住。只有使用一般帳號，或這台 Mac 要求為全系統設定輸入密碼時，macOS 才會詢問密碼。"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac ချိတ်ဆက်ထားစဉ် ကွန်ရက်ဝန်ဆောင်မှုတိုင်း၏ web၊ secure web နှင့် SOCKS ပရောက်စီများသည် 127.0.0.1:%@ သို့ ညွှန်ပြီး ချိတ်ဆက်မှုဖြတ်လျှင် သို့မဟုတ် ထွက်လျှင် ပြန်ပိတ်မည်။ ထို့နောက် Safari ကဲ့သို့ စနစ်ဆက်တင်များကို လိုက်သုံးသော အက်ပ်များက ဤချိတ်ဆက်မှုကို သုံးမည်။ ဤခလုတ်၏ အခြေအနေကို မှတ်ထားသည်။ သာမန်အကောင့်ဖြစ်လျှင် သို့မဟုတ် ဤ Mac က စနစ်တစ်ခုလုံးဆိုင်ရာ ဆက်တင်များအတွက် စကားဝှက်လိုအပ်လျှင်သာ macOS က စကားဝှက်တောင်းသည်။"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac bağlıyken her ağ hizmetinin web, güvenli web ve SOCKS proxy'leri 127.0.0.1:%@ adresine yönelir; bağlantıyı kestiğinizde veya çıktığınızda yeniden kapatılır. Safari gibi sistem ayarlarını izleyen uygulamalar böylece bağlantıyı kullanır. Bu anahtarın durumu hatırlanır. macOS yalnızca standart bir hesapta veya bu Mac sistem genelindeki ayarlar için parola istiyorsa parola sorar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant la connexion de V2Mac, les proxys web, web sécurisé et SOCKS de chaque service réseau pointent vers 127.0.0.1:%@. Ils sont désactivés à la déconnexion ou lorsque vous quittez l’app. Les apps qui suivent les réglages système, comme Safari, utilisent alors la connexion. Ce choix est mémorisé. macOS ne demande un mot de passe que sur un compte standard, ou si ce Mac en exige un pour les réglages système."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V2Mac کے منسلک ہونے کے دوران ہر نیٹ ورک سروس کی ویب، محفوظ ویب اور SOCKS پراکسیز 127.0.0.1:%@ کی طرف اشارہ کرتی ہیں، اور منقطع ہونے یا ایپ سے نکلنے پر دوبارہ بند ہو جاتی ہیں۔ پھر سسٹم کی ترتیبات پر عمل کرنے والی ایپس، جیسے Safari، یہ کنکشن استعمال کرتی ہیں۔ یہ انتخاب یاد رکھا جاتا ہے۔ macOS پاس ورڈ صرف عام اکاؤنٹ پر، یا جب یہ Mac پورے سسٹم کی ترتیبات کے لیے پاس ورڈ مانگتا ہو، طلب کرتا ہے۔"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enquanto o V2Mac está ligado, os proxies web, web seguro e SOCKS de todos os serviços de rede apontam para 127.0.0.1:%@ e são desativados quando se desliga ou sai. As aplicações que seguem as definições do sistema, como o Safari, passam então a usar a ligação. Esta opção é memorizada. O macOS só pede a palavra-passe numa conta padrão, ou quando este Mac a exige para definições de todo o sistema."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während V2Mac verbunden ist, zeigen Web-, Secure-Web- und SOCKS-Proxys aller Netzwerkdienste auf 127.0.0.1:%@. Beim Trennen oder Beenden werden sie wieder deaktiviert. Apps, die den Systemeinstellungen folgen, etwa Safari, verwenden dann die Verbindung. Die Einstellung bleibt gespeichert. macOS fragt nur bei einem Standardaccount nach einem Passwort, oder wenn dieser Mac es für systemweite Einstellungen verlangt."
           }
         }
       }
@@ -95666,82 +95894,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bei bestehender Verbindung erscheinen Upload- und Downloadrate neben dem Menüleistensymbol."
-          }
-        }
-      }
-    },
-    "While V2Mac is connected, the web, secure web and SOCKS proxies of every network service point at 127.0.0.1:%@, and they are turned off again when you disconnect or quit. Apps that follow the system settings, such as Safari, then use the connection. Changing them needs administrator access once each time V2Mac opens." : {
-      "localizations" : {
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تا وقتی V2Mac متصل است، پروکسی‌های وب، وب امن و SOCKS همه سرویس‌های شبکه روی ‎127.0.0.1:%@‎ قرار می‌گیرند و با قطع اتصال یا خروج دوباره خاموش می‌شوند. برنامه‌هایی که از تنظیمات سیستم پیروی می‌کنند، مثل Safari، از اتصال استفاده می‌کنند. تغییر آن‌ها هر بار که V2Mac باز شود یک بار دسترسی مدیر لازم دارد."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пока V2Mac подключён, веб-прокси, защищённый веб-прокси и SOCKS-прокси всех сетевых служб указывают на 127.0.0.1:%@ и выключаются при отключении или выходе. Приложения, следующие системным настройкам, например Safari, используют подключение. Для этого нужен доступ администратора один раз при каждом запуске V2Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V2Mac 连接期间，每个网络服务的网页代理、安全网页代理和 SOCKS 代理都会指向 127.0.0.1:%@，断开或退出时再关闭。遵循系统设置的应用（如 Safari）会使用该连接。更改这些设置在每次打开 V2Mac 时需要一次管理员授权。"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أثناء اتصال V2Mac، تشير وكلاء الويب والويب الآمن وSOCKS لكل خدمة شبكة إلى 127.0.0.1:%@، وتُوقف عند قطع الاتصال أو الإنهاء. تستخدم التطبيقات التي تتبع إعدادات النظام مثل Safari الاتصال حينها. يتطلب تغييرها صلاحية المسؤول مرة كلما فُتح V2Mac."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khi V2Mac kết nối, proxy web, web bảo mật và SOCKS của mọi dịch vụ mạng trỏ đến 127.0.0.1:%@ và được tắt lại khi bạn ngắt kết nối hoặc thoát. Các ứng dụng theo thiết lập hệ thống, như Safari, sẽ dùng kết nối đó. Thay đổi này cần quyền quản trị viên một lần mỗi khi mở V2Mac."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V2Mac 連線期間，每個網路服務的網頁代理、安全網頁代理和 SOCKS 代理都會指向 127.0.0.1:%@，斷開或退出時再關閉。遵循系統設定的應用（如 Safari）會使用該連線。更改這些設定在每次打開 V2Mac 時需要一次管理員授權。"
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V2Mac ချိတ်ဆက်ထားစဉ် ကွန်ရက်ဝန်ဆောင်မှုတိုင်း၏ web၊ secure web နှင့် SOCKS ပရောက်စီများသည် 127.0.0.1:%@ သို့ ညွှန်ပြီး ချိတ်ဆက်မှုဖြတ်လျှင် သို့မဟုတ် ထွက်လျှင် ပြန်ပိတ်မည်။ ထို့နောက် Safari ကဲ့သို့ စနစ်ဆက်တင်များကို လိုက်သုံးသော အက်ပ်များက ဤချိတ်ဆက်မှုကို သုံးမည်။ ပြောင်းလဲရန် V2Mac ဖွင့်သည့်အကြိမ်တိုင်း စီမံခန့်ခွဲသူခွင့်ပြုချက် တစ်ကြိမ်လိုအပ်သည်။"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V2Mac bağlıyken her ağ hizmetinin web, güvenli web ve SOCKS proxy'leri 127.0.0.1:%@ adresine yönelir; bağlantıyı kestiğinizde veya çıktığınızda yeniden kapatılır. Safari gibi sistem ayarlarını izleyen uygulamalar böylece bağlantıyı kullanır. Değiştirmek için V2Mac her açıldığında bir kez yönetici erişimi gerekir."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pendant la connexion de V2Mac, les proxys web, web sécurisé et SOCKS de chaque service réseau pointent vers 127.0.0.1:%@. Ils sont désactivés à la déconnexion ou lorsque vous quittez l’app. Les apps qui suivent les réglages système, comme Safari, utilisent alors la connexion. Leur modification nécessite une autorisation administrateur à chaque ouverture de V2Mac."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V2Mac کے منسلک ہونے کے دوران ہر نیٹ ورک سروس کی ویب، محفوظ ویب اور SOCKS پراکسیز 127.0.0.1:%@ کی طرف اشارہ کرتی ہیں، اور منقطع ہونے یا ایپ سے نکلنے پر دوبارہ بند ہو جاتی ہیں۔ پھر سسٹم کی ترتیبات پر عمل کرنے والی ایپس، جیسے Safari، یہ کنکشن استعمال کرتی ہیں۔ انہیں بدلنے کے لیے V2Mac کے ہر بار کھلنے پر ایک مرتبہ منتظم کی رسائی درکار ہوتی ہے۔"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enquanto o V2Mac está ligado, os proxies web, web seguro e SOCKS de todos os serviços de rede apontam para 127.0.0.1:%@ e são desativados quando se desliga ou sai. As aplicações que seguem as definições do sistema, como o Safari, passam então a usar a ligação. A alteração requer acesso de administrador uma vez por abertura do V2Mac."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Während V2Mac verbunden ist, zeigen Web-, Secure-Web- und SOCKS-Proxys aller Netzwerkdienste auf 127.0.0.1:%@. Beim Trennen oder Beenden werden sie wieder deaktiviert. Apps, die den Systemeinstellungen folgen, etwa Safari, verwenden dann die Verbindung. Die Änderung benötigt einmal pro V2Mac-Start Administratorzugriff."
           }
         }
       }

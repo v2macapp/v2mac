@@ -78,6 +78,7 @@ struct SystemProxyToggle: View {
         HStack(spacing: 6) {
             if showsLabel { Text("Proxy").font(.caption) }
             SystemProxyBadge(connection: connection)
+            SystemProxyAccessButton(connection: connection)
             Toggle("System proxy", isOn: Binding(
                 get: { connection.systemProxy.isEnabled },
                 set: { on in connection.setSystemProxyEnabled(on) }
@@ -88,6 +89,22 @@ struct SystemProxyToggle: View {
         }
         .fixedSize()
         .help("Set the system proxy to V2Mac while connected. The dot is green when the system proxy is V2Mac, red when it is something else, and grey when none is set.")
+    }
+}
+
+/// Shown only while macOS wants an administrator for the system proxy and was not asked yet.
+struct SystemProxyAccessButton: View {
+    let connection: ConnectionController
+
+    var body: some View {
+        if connection.systemProxy.needsAccess {
+            Button("Give Access") {
+                let port = connection.port
+                Task { await connection.systemProxy.giveAccess(port: port) }
+            }
+            .controlSize(.small)
+            .help("Setting the system proxy needs administrator access on this Mac.")
+        }
     }
 }
 

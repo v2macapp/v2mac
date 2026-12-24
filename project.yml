@@ -160,6 +160,7 @@ targets:
       - App/Support/SecretStore.swift
       - App/State/KillSwitchController.swift
       - App/State/SystemProxyController.swift
+      - App/State/UserProxyAgent.swift
       - App/Support/ServerName.swift
       - App/Features/CLI/CommandLineToolInstaller.swift
       - App/Models/Profile.swift

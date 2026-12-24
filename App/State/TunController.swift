@@ -150,6 +150,9 @@ final class TunController {
         }
     }
 
+    /// Root is at hand without the administrator prompt.
+    var startsWithoutAsking: Bool { isSessionAlive }
+
     var isSessionAlive: Bool { port != nil && helperIsAlive(rootDirectory) }
 
     /// One root session serves TUN, proxy and firewall. Signed builds use SMAppService;

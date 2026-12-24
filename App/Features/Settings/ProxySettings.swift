@@ -38,12 +38,15 @@ struct ProxySettings: View {
                     Text(systemProxyStatus).font(.caption).foregroundStyle(.secondary)
                 }
                 if let failure = model.connection.systemProxy.failure {
-                    Text(failure).font(.caption).foregroundStyle(.red)
+                    HStack {
+                        Text(failure).font(.caption).foregroundStyle(.red)
+                        SystemProxyAccessButton(connection: model.connection)
+                    }
                 }
             } header: {
                 Text("System proxy")
             } footer: {
-                note("While V2Mac is connected, the web, secure web and SOCKS proxies of every network service point at 127.0.0.1:\(String(port)), and they are turned off again when you disconnect or quit. Apps that follow the system settings, such as Safari, then use the connection. Changing them needs administrator access once each time V2Mac opens.")
+                note("While V2Mac is connected, the web, secure web and SOCKS proxies of every network service point at 127.0.0.1:\(String(port)), and they are turned off again when you disconnect or quit. Apps that follow the system settings, such as Safari, then use the connection. The switch is remembered. macOS asks for a password only on a standard account, or when this Mac requires one for system-wide settings.")
             }
             Section {
                 Picker("Apps using the proxy port", selection: $proxyClientsRoute) {
