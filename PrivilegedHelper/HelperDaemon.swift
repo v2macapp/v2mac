@@ -39,6 +39,16 @@ final class HelperCoordinator: @unchecked Sendable {
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     }
 
+    /// A session script outlives a helper that crashed. This one has no session, so it ends the script,
+    /// which puts the network settings back. The pattern keeps a reused PID safe.
+    private static func endOrphan(_ root: URL) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/pkill")
+        process.arguments = ["-TERM", "-U", "0", "-F", root.appendingPathComponent("pid").path, "-f", "V2Mac root helper"]
+        guard (try? process.run()) != nil else { return }
+        process.waitUntilExit()
+    }
+
     func connected(_ token: UUID) { queue.async { self.clients.insert(token) } }
 
     func disconnected(uid: uid_t, token: UUID) {
@@ -69,6 +79,7 @@ final class HelperCoordinator: @unchecked Sendable {
                 guard !NetworkInterfaces.exists(interface) else { throw CocoaError(.coderInvalidValue) }
                 let fm = FileManager.default
                 let root = TunHelper.rootDirectory(name: PrivilegedHelperIdentity.dataFolderName, uid: uid)
+                if TunHelper.isAlive(rootDirectory: root) { Self.endOrphan(root) }
                 let deadline = Date.now.addingTimeInterval(5)
                 while TunHelper.isAlive(rootDirectory: root), Date.now < deadline { Thread.sleep(forTimeInterval: 0.1) }
                 guard !TunHelper.isAlive(rootDirectory: root) else { throw CocoaError(.executableLoad) }
@@ -231,7 +242,10 @@ final class HelperListener: NSObject, NSXPCListenerDelegate {
 }
 
 @main enum PrivilegedHelperMain {
-    static func main() {
+    static func main() { run() }
+
+    /// `nonisolated`: the handlers below run on global queues, and as main-actor code they would trap.
+    private nonisolated static func run() {
         guard geteuid() == 0, let team = PeerCodeSigning.teamIdentifier() else { exit(EXIT_FAILURE) }
         let coordinator = HelperCoordinator(team: team)
         let delegate = HelperListener(coordinator: coordinator)

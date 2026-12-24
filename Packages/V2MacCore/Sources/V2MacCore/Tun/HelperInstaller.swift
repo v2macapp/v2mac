@@ -7,7 +7,7 @@ public enum HelperInstaller {
     /// change with app updates, so raise this when anything it runs changes: `HelperDaemon`, its XPC
     /// protocol, `PrivilegedSessionState`, `TunHelper.script`, the forwarder's config or the
     /// firewall rules. Users are then asked for the password once more.
-    public static let version = 1
+    public static let version = 2
 
     static let toolDirectory = "/Library/PrivilegedHelperTools"
     static let daemonDirectory = "/Library/LaunchDaemons"

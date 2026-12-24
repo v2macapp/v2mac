@@ -1106,6 +1106,9 @@ When the install fails, or the helper does not answer (turned off in Login Items
 back to the prompt per session; a version macOS refused is not tried again by itself
 (`helperRefusedVersion`).
 
+A session script outlives a helper that crashed. The next helper has no session of its own, so it
+ends that script (matched by its PID file and command line) before it starts a new one.
+
 No caller-supplied command, executable path, configuration JSON, UID or PID is accepted.
 The UID and PID come from the authenticated connection; the PID is used only for
 session lifetime, never for code-signing authorization.
