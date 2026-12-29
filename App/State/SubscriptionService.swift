@@ -19,18 +19,6 @@ enum AddSubscriptionError: LocalizedError {
     }
 }
 
-/// A fetched subscription plus the User-Agent that produced it.
-struct FetchOutcome: Sendable {
-    var result: SubscriptionResult
-    var userAgent: String?
-    var probed: Bool
-}
-
-extension SubscriptionMetadata {
-    /// The provider sent traffic or expiry information.
-    var hasUsageInfo: Bool { usedBytes != nil || totalBytes != nil || expiresAt != nil }
-}
-
 @MainActor @Observable
 final class SubscriptionService {
     /// Client names many panels recognise before they send usage headers. Tried only when the
