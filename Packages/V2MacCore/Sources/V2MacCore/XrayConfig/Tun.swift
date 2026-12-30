@@ -57,10 +57,30 @@ extension ConfigBuilder {
         default: break
         }
         if let address = serverAddress(of: outbound), isLoopback(address) { return outbound }
-        let stream = outbound["streamSettings"] ?? [:]
-        let sockopt = stream["sockopt"] ?? [:]
-        if let existing = sockopt["interface"]?.stringValue, !existing.isEmpty { return outbound }
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("interface", to: .string(interface))))
+        return settingSocketOption("interface", to: interface, on: outbound)
+    }
+
+    /// XHTTP's separate download stream can have its own destination and socket settings.
+    private static func download(in stream: JSONValue) -> (key: String, settings: JSONValue)? {
+        guard let network = stream["network"]?.stringValue?.lowercased(), ["xhttp", "splithttp"].contains(network) else { return nil }
+        let key = stream["xhttpSettings"] != nil ? "xhttpSettings" : "splithttpSettings"
+        guard let transport = stream[key], let settings = (transport["extra"] ?? transport)["downloadSettings"],
+              let address = settings["address"]?.stringValue, !address.isEmpty, !isLoopback(address) else { return nil }
+        return (key, settings)
+    }
+
+    static func settingSocketOption(_ key: String, to value: String, on outbound: JSONValue) -> JSONValue {
+        func applying(to stream: JSONValue) -> JSONValue {
+            let sockopt = stream["sockopt"] ?? [:]
+            if let old = sockopt[key]?.stringValue, !old.isEmpty, !(key == "domainStrategy" && old == "AsIs") { return stream }
+            return stream.setting("sockopt", to: sockopt.setting(key, to: .string(value)))
+        }
+        var stream = applying(to: outbound["streamSettings"] ?? [:])
+        if let download = download(in: stream), let transport = stream[download.key] {
+            let updated = (transport["extra"] ?? transport).setting("downloadSettings", to: applying(to: download.settings))
+            stream = stream.setting(download.key, to: transport["extra"] == nil ? updated : transport.setting("extra", to: updated))
+        }
+        return outbound.setting("streamSettings", to: stream)
     }
 
     /// `binding` applied to every outbound of a full config.
@@ -191,6 +211,9 @@ extension ConfigBuilder {
     static func dialedHosts(_ outbound: JSONValue) -> [String] {
         let settings = outbound["settings"]
         var hosts = [settings?["address"]?.stringValue]
+        if let stream = outbound["streamSettings"], let download = download(in: stream) {
+            hosts.append(download.settings["address"]?.stringValue)
+        }
         for list in ["vnext", "servers"] { hosts += (settings?[list]?.arrayValue ?? []).map { $0["address"]?.stringValue } }
         // WireGuard: "host:port" or "[v6]:port".
         hosts += (settings?["peers"]?.arrayValue ?? []).map { peer in
@@ -204,9 +227,6 @@ extension ConfigBuilder {
 
     /// Makes an outbound resolve the names it dials with the core's resolver (IPv4 first).
     static func resolvingWithCore(_ outbound: JSONValue) -> JSONValue {
-        let stream = outbound["streamSettings"] ?? [:]
-        let sockopt = stream["sockopt"] ?? [:]
-        if let existing = sockopt["domainStrategy"]?.stringValue, existing != "AsIs" { return outbound }
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("domainStrategy", to: "UseIPv4v6")))
+        settingSocketOption("domainStrategy", to: "UseIPv4v6", on: outbound)
     }
 }

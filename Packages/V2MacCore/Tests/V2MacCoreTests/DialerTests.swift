@@ -76,6 +76,26 @@ import Testing
         #expect(c["outbounds"]?[0]?["streamSettings"]?["sockopt"]?["dialerProxy"]?.stringValue == "v2mac-dialer")
     }
 
+    @Test(arguments: [true, false])
+    func xhttpSeparateDownloadUsesTheSameNetworkAndDialer(extra: Bool) throws {
+        let download: JSONValue = ["downloadSettings": ["address": "down.example", "port": 443, "sockopt": ["tcpNoDelay": true]]]
+        let transport: JSONValue = extra ? ["extra": download] : download
+        let outbound: JSONValue = [
+            "protocol": "vless", "settings": ["address": "up.example"],
+            "streamSettings": ["network": "xhttp", "xhttpSettings": transport],
+        ]
+        #expect(KillSwitch.hosts(in: outbound, kind: .outbound) == ["down.example", "up.example"])
+        let tun = TunLink(port: 30000, outboundInterface: "en7")
+        let c = try ConfigBuilder.buildGlobal(outbound: outbound, options: options(dialer: both, tun: tun))
+        #expect(c["dns"]?["servers"]?[0]?["domains"] == ["full:down.example", "full:up.example"])
+        let settings = try #require(c["outbounds"]?[0]?["streamSettings"]?["xhttpSettings"])
+        let socket = (settings["extra"] ?? settings)["downloadSettings"]?["sockopt"]
+        #expect(socket?["interface"] == "en7")
+        #expect(socket?["domainStrategy"] == "UseIPv4v6")
+        #expect(socket?["dialerProxy"] == "v2mac-dialer")
+        #expect(socket?["tcpNoDelay"] == true)
+    }
+
     @Test func customConfigGetsTheHelperOnlyWhereItHasNoDialer() throws {
         let own = try vless().setting("tag", to: "a").setting("streamSettings", to: ["sockopt": ["dialerProxy": "frag"]])
         let plain = try vless().setting("tag", to: "b")

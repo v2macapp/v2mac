@@ -1062,6 +1062,11 @@ Developer ID) ask for the administrator password once, to install the helper. Ad
 in every app session. `AdminConsent` explains the macOS dialog first, links to the source, and offers Not Now and
 "Don't show this again" (`adminConsentShown`). Neither path collects a password.
 
+If a signed helper is installed but fails its initial XPC probe, Settings → General shows
+"Installed, unavailable". After allowing the helper in Login Items, Retry Helper checks a fresh
+connection without ending an active prompted session. A successful probe enables managed startup
+on the next session.
+
 Off by default. A switch in the connection bar and in the menu bar panel turns
 it on; the choice is remembered (`tunEnabled`). Changing it while connected
 restarts the core.
@@ -1362,7 +1367,10 @@ seconds, shows as an error under the toggle.
 **Allowed servers.** Before each connect and switch the app resolves the server
 addresses the core dials (every outbound's, for a full config) and writes the
 addresses to `run/killswitch.allow`; latency, speed and TCP tests and automatic
-selection add the servers they test. The list only grows during a session. The
+selection add the servers they test. A separate XHTTP download address is included in the server
+list and gets the same interface binding, name resolution and dialer options. While armed, active
+names are resolved every 30 seconds and after a failed exit lookup. Re-arming keeps the firewall
+watch running. Late results from prior sessions are ignored. The list only grows during a session. The
 helper copies only lines that look like an address into a root-only file and replaces
 the table with it. A server behind a CDN may answer the core with an address the app
 did not see; that connection is then refused, not leaked.

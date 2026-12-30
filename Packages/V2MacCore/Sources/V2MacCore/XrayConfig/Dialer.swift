@@ -258,7 +258,7 @@ extension ConfigBuilder {
         let sockopt = stream["sockopt"] ?? [:]
         if let existing = sockopt["dialerProxy"]?.stringValue, !existing.isEmpty { return outbound }
         let target = settings.upstream == nil ? dialerTag : upstreamTag
-        return outbound.setting("streamSettings", to: stream.setting("sockopt", to: sockopt.setting("dialerProxy", to: .string(target))))
+        return settingSocketOption("dialerProxy", to: target, on: outbound)
     }
 
     /// A server's outbound as it runs: tagged `proxy`, dialled as the settings say, and bound to

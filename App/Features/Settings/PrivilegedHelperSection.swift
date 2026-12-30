@@ -10,7 +10,18 @@ struct PrivilegedHelperSection: View {
         Section {
             if helper.isSupported {
                 LabeledContent("Status") { Text(status) }
-                if helper.status != .installed {
+                if helper.status == .unavailable {
+                    Text("Allow V2Mac in System Settings → General → Login Items & Extensions, then retry. Until then, macOS may ask for your password each session.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Button("Retry Helper") {
+                        working = true
+                        Task {
+                            await helper.retry()
+                            working = false
+                        }
+                    }
+                    .disabled(working)
+                } else if helper.status != .installed {
                     Button(helper.status == .outdated ? "Update Helper…" : "Enable Helper…") {
                         working = true
                         Task {
@@ -49,6 +60,7 @@ struct PrivilegedHelperSection: View {
     private var status: LocalizedStringKey {
         switch helper.status {
         case .installed: "Enabled"
+        case .unavailable: "Installed, unavailable"
         case .outdated: "Needs an update"
         case .notInstalled: "Not enabled"
         }

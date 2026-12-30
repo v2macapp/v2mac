@@ -113033,6 +113033,234 @@
           }
         }
       }
+    },
+    "Retry Helper" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة محاولة الاتصال بالأداة المساعدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfsprogramm erneut versuchen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلاش دوباره برای اتصال به ابزار کمکی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer l’utilitaire"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "အကူပရိုဂရမ်ကို ပြန်စမ်းရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar o auxiliar novamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить подключение к помощнику"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yardımcıyı yeniden dene"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاون کو دوبارہ آزمائیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại trình trợ giúp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试连接辅助程序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試連接輔助程式"
+          }
+        }
+      }
+    },
+    "Installed, unavailable" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثبّتة، غير متاحة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installiert, nicht verfügbar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصب شده، در دسترس نیست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installé, indisponible"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ထည့်သွင်းထားသော်လည်း အသုံးမပြုနိုင်ပါ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalado, indisponível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлен, недоступен"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüklü, kullanılamıyor"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصب ہے، دستیاب نہیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã cài đặt, không khả dụng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装，暂不可用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安裝，無法使用"
+          }
+        }
+      }
+    },
+    "Allow V2Mac in System Settings → General → Login Items & Extensions, then retry. Until then, macOS may ask for your password each session." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح بتشغيل V2Mac في إعدادات النظام ← عام ← عناصر تسجيل الدخول والملحقات، ثم أعد المحاولة. حتى ذلك الحين، قد يطلب macOS كلمة السر في كل جلسة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube V2Mac unter „Systemeinstellungen → Allgemein → Anmeldeobjekte & Erweiterungen“ und versuche es erneut. Bis dahin fragt macOS eventuell bei jeder Sitzung nach deinem Passwort."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در تنظیمات سیستم ← عمومی ← موارد ورود و افزونه‌ها، به V2Mac اجازهٔ اجرا بدهید و دوباره تلاش کنید. تا آن زمان ممکن است macOS در هر نشست از شما رمز عبور بخواهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez V2Mac dans Réglages Système → Général → Ouverture et extensions, puis réessayez. En attendant, macOS peut vous demander votre mot de passe à chaque session."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Settings → General → Login Items & Extensions တွင် V2Mac ကို ခွင့်ပြုပြီး ပြန်စမ်းပါ။ ထိုသို့ မလုပ်မီတွင် macOS က အသုံးပြုသည့်အကြိမ်တိုင်း သင့်စကားဝှက်ကို တောင်းနိုင်ပါသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o V2Mac em Ajustes do Sistema → Geral → Itens de Início e Extensões e tente novamente. Até lá, o macOS poderá pedir sua senha a cada sessão."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите V2Mac в разделе «Системные настройки → Основные → Объекты входа и расширения» и повторите попытку. До этого macOS может запрашивать пароль при каждом запуске."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları → Genel → Giriş Öğeleri ve Genişletmeler bölümünde V2Mac’e izin verip yeniden deneyin. O zamana kadar macOS her oturumda parolanızı isteyebilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سسٹم کی ترتیبات ← عمومی ← لاگ ان آئٹمز اور ایکسٹینشنز میں V2Mac کو اجازت دیں اور دوبارہ کوشش کریں۔ تب تک macOS ہر سیشن میں آپ کا پاس ورڈ مانگ سکتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép V2Mac trong Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập & Phần mở rộng, rồi thử lại. Trước khi bạn làm vậy, macOS có thể hỏi mật khẩu mỗi phiên."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“系统设置 → 通用 → 登录项与扩展”中允许 V2Mac，然后重试。在此之前，macOS 可能会在每次会话时要求输入密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「系統設定 → 一般 → 登入項目與延伸功能」中允許 V2Mac，然後再試一次。在此之前，macOS 可能會在每次工作階段要求輸入密碼。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

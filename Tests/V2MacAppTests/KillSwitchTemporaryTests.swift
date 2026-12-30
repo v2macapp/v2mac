@@ -66,4 +66,50 @@ import V2MacCore
             #expect(killSwitch.allowTemporarily(["203.0.113.4"], token: new))
         }
     }
+
+    @Test func rearmKeepsMonitoringAndAcceptsRotatedAddresses() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("v2mac-ks-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let status = directory.appendingPathComponent(KillSwitch.statusFile)
+        let tun = TunController(logs: LogStore(), stateDirectory: directory, rootDirectory: directory,
+                                authorize: { _ in
+                                    do { try Data("armed".utf8).write(to: status); return .started }
+                                    catch { return .failed(error.localizedDescription) }
+                                }, helperIsAlive: { _ in true }, core: { URL(fileURLWithPath: #filePath) })
+        var answer = "192.0.2.1"
+        var duringLookup: (@MainActor () async -> Void)?
+        let controller = KillSwitchController(session: tun, marker: directory.appendingPathComponent("marker")) { hosts in
+            let callback = duringLookup
+            duringLookup = nil
+            await callback?()
+            return hosts == ["cdn.example"] ? [answer] : hosts
+        }
+        defer { controller.endSession() }
+        #expect(await controller.arm(allowing: ["cdn.example"], resolvers: []) == true)
+        answer = "192.0.2.2"
+        await controller.refreshAddresses()
+        #expect(tun.privilegedState.allowedAddresses == ["192.0.2.1", "192.0.2.2"])
+
+        // A proxy lookup remains valid across a re-arm. The previous arm's DNS refresh does not.
+        duringLookup = { #expect(await controller.arm(allowing: ["cdn.example"], resolvers: []) == true) }
+        await controller.allow(["192.0.2.3"])
+        answer = "192.0.2.4"
+        duringLookup = { #expect(await controller.arm(allowing: ["192.0.2.5"], resolvers: []) == true) }
+        await controller.refreshAddresses()
+        #expect(tun.privilegedState.allowedAddresses == ["192.0.2.1", "192.0.2.2", "192.0.2.3", "192.0.2.5"])
+
+        try Data("unavailable".utf8).write(to: status)
+        let deadline = ContinuousClock.now + .seconds(5)
+        while controller.state == .armed && ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(50)) }
+        guard case .failed = controller.state else { Issue.record("Firewall status watch stopped"); return }
+
+        duringLookup = { await controller.lift() }
+        await controller.allow(["192.0.2.6"])
+        #expect(tun.privilegedState.allowedAddresses.isEmpty)
+        duringLookup = { await controller.lift() }
+        #expect(await controller.arm(allowing: ["192.0.2.7"], resolvers: []) == nil)
+        #expect(!tun.privilegedState.killSwitchEnabled)
+        #expect(tun.privilegedState.allowedAddresses.isEmpty)
+    }
 }

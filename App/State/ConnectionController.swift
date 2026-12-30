@@ -20,7 +20,7 @@ final class ConnectionController {
         case unknown
         case checking
         case known(ExitInfo)
-        /// Nothing answered through the proxy: the core runs but traffic is not passing.
+        /// The exit services did not provide an address. Other traffic may still work.
         case failed
     }
     private(set) var exit: ExitState = .unknown
@@ -269,7 +269,10 @@ final class ConnectionController {
         } else if userWantsRunning, let server = activeServer {
             let via = running?.custom.viaHosts ?? []
             let resolvers = KillSwitch.resolvers(on: chosenInterface())
-            Task { _ = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + via + Prefs.dialer.hosts, resolvers: resolvers) }
+            Task {
+                guard Prefs.killSwitch, userWantsRunning else { return }
+                _ = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + via + Prefs.dialer.hosts, resolvers: resolvers)
+            }
         }
     }
 
@@ -455,6 +458,7 @@ final class ConnectionController {
         cancelAutomation()
         cancelRecovery()
         await systemProxy.shutdown()
+        killSwitch.endSession()
         await tun.endSession()
         await queue?.value
         await runner.stop()
@@ -492,7 +496,8 @@ final class ConnectionController {
             }
             self?.exit = .failed
             self?.onTrouble()
-            self?.logs.append("[v2mac] Nothing answered through the server: traffic is not passing")
+            self?.logs.append("[v2mac] Exit address lookup failed through the local proxy")
+            await self?.killSwitch.refreshAddresses()
             #if DEBUG
             print("[v2mac-debug] exit: failed")
             #endif
@@ -733,14 +738,16 @@ final class ConnectionController {
         skippedPortProxies = skipped
         let outboundInterface = chosenInterface()
         // Before anything connects, so nothing leaves around the connection meanwhile (spec 9.8).
-        if Prefs.killSwitch {
+        while Prefs.killSwitch {
             let armed = await killSwitch.arm(allowing: KillSwitch.hosts(in: server.config, kind: server.kind) + custom.viaHosts + Prefs.dialer.hosts,
                                              resolvers: KillSwitch.resolvers(on: outboundInterface))
             guard commandGeneration == generation, userWantsRunning else { return }
+            guard let armed else { continue }
             guard armed else {
                 stopForKillSwitchFailure()
                 return
             }
+            break
         }
         // Before the running core stops: the administrator prompt can stay open for a while.
         let requestedTun = tun.isEnabled

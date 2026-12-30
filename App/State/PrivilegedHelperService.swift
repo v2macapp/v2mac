@@ -9,7 +9,7 @@ import V2MacCore
 @MainActor @Observable
 final class PrivilegedHelperService {
     static let shared = PrivilegedHelperService()
-    enum Status { case notInstalled, outdated, installed }
+    enum Status { case notInstalled, outdated, installed, unavailable }
     private(set) var status: Status = .notInstalled
     private(set) var errorMessage: String?
     let teamIdentifier = PeerCodeSigning.teamIdentifier()
@@ -18,8 +18,6 @@ final class PrivilegedHelperService {
     @ObservationIgnored private var synchronizer: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var stopError: String?
-    /// The installed helper did not answer: this app session goes on with the prompted one.
-    @ObservationIgnored private var unreachable = false
     /// The version macOS did not accept, so the next launch does not ask for a password in vain.
     @ObservationIgnored private var refusedVersion: Int {
         get { UserDefaults.standard.integer(forKey: "helperRefusedVersion") }
@@ -31,13 +29,42 @@ final class PrivilegedHelperService {
         let label = PrivilegedHelperIdentity.serviceName
         guard let teamIdentifier, let version = HelperInstaller.installedVersion(label: label) else { status = .notInstalled; return }
         let valid = (try? PeerCodeSigning.validate(HelperInstaller.tool(label: label), identifier: label, team: teamIdentifier)) != nil
-        status = valid && version == HelperInstaller.version ? .installed : .outdated
+        if !valid || version != HelperInstaller.version { status = .outdated }
+        else if status != .unavailable { status = .installed }
     }
 
     /// True when a session starts without a password.
     var isReady: Bool {
         refresh()
-        return !unreachable && status == .installed
+        return status == .installed
+    }
+
+    private func openConnection() throws -> NSXPCConnection {
+        guard let teamIdentifier else { throw CocoaError(.executableNotLoadable) }
+        let connection = NSXPCConnection(machServiceName: PrivilegedHelperIdentity.serviceName, options: .privileged)
+        connection.remoteObjectInterface = NSXPCInterface(with: PrivilegedHelperProtocol.self)
+        connection.setCodeSigningRequirement(try PeerCodeSigning.requirement(identifier: PrivilegedHelperIdentity.serviceName, team: teamIdentifier))
+        connection.resume()
+        return connection
+    }
+
+    /// stopSession only affects its own XPC token. A fresh probe cannot stop an existing session.
+    @discardableResult
+    func retry() async -> Bool {
+        refresh()
+        guard status == .unavailable else { return status == .installed }
+        let current = generation
+        do {
+            let probe = try openConnection()
+            defer { probe.invalidate() }
+            let error = await call({ $0.stopSession(withReply: $1) }, on: probe)
+            guard current == generation, status == .unavailable else { return status == .installed }
+            errorMessage = error
+            if error == nil { status = .installed }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        return status == .installed
     }
 
     /// Asks for the administrator password; macOS shows the dialog and V2Mac never sees it.
@@ -59,7 +86,7 @@ final class PrivilegedHelperService {
         } catch { result = .failed(error.localizedDescription) }
         refresh()
         switch result {
-        case .started: refusedVersion = 0; unreachable = false
+        case .started: refusedVersion = 0
         case .cancelled: break
         case .failed(let message): refusedVersion = HelperInstaller.version; errorMessage = message
         }
@@ -80,8 +107,9 @@ final class PrivilegedHelperService {
                       onFailure: @escaping @MainActor (String) -> Void) async -> TunController.LaunchResult? {
         generation += 1
         let current = generation
-        guard isSupported, !unreachable else { return nil }
+        guard isSupported else { return nil }
         refresh()
+        guard status != .unavailable else { return nil }
         if status != .installed {
             guard refusedVersion != HelperInstaller.version else { return nil }
             switch await install() {
@@ -92,21 +120,17 @@ final class PrivilegedHelperService {
         }
         guard generation == current else { return .cancelled }
         do {
-            guard let teamIdentifier else { throw CocoaError(.executableNotLoadable) }
             try PrivilegedSessionState.validate(port: port, interfaceName: interfaceName)
             let state = try JSONEncoder().encode(snapshot())
             connection?.invalidate()
-            let connection = NSXPCConnection(machServiceName: PrivilegedHelperIdentity.serviceName, options: .privileged)
-            connection.remoteObjectInterface = NSXPCInterface(with: PrivilegedHelperProtocol.self)
-            connection.setCodeSigningRequirement(try PeerCodeSigning.requirement(identifier: PrivilegedHelperIdentity.serviceName, team: teamIdentifier))
-            connection.resume()
+            let connection = try openConnection()
             self.connection = connection
             // It answers this at once, or launchd has no helper to start (it was turned off in Login Items).
             if await call({ $0.stopSession(withReply: $1) }) != nil {
                 connection.invalidate()
                 guard generation == current else { return .cancelled }
                 self.connection = nil
-                unreachable = true
+                status = .unavailable
                 errorMessage = String(localized: "The privileged helper did not answer.")
                 return nil
             }
@@ -164,8 +188,9 @@ final class PrivilegedHelperService {
     }
 
     /// Reply, transport error and timeout compete to resume exactly one continuation.
-    private func call(_ operation: (PrivilegedHelperProtocol, @escaping @Sendable (String?) -> Void) -> Void) async -> String? {
-        guard let connection else { return String(localized: "The privileged helper connection is unavailable.") }
+    private func call(_ operation: (PrivilegedHelperProtocol, @escaping @Sendable (String?) -> Void) -> Void,
+                      on probe: NSXPCConnection? = nil) async -> String? {
+        guard let connection = probe ?? connection else { return String(localized: "The privileged helper connection is unavailable.") }
         return await withCheckedContinuation { continuation in
             let pending = OSAllocatedUnfairLock<CheckedContinuation<String?, Never>?>(initialState: continuation)
             let finish: @Sendable (String?) -> Void = { error in

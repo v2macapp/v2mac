@@ -20,6 +20,7 @@ final class KillSwitchController {
     private(set) var state: State = .off
     private let session: TunController
     private let marker: URL
+    private let lookup: @MainActor ([String]) async -> [String]
     /// Addresses handed to the helper this session. The list only grows, so a server used or
     /// tested earlier stays reachable.
     @ObservationIgnored private var allowed: Set<String> = []
@@ -32,6 +33,10 @@ final class KillSwitchController {
     @ObservationIgnored private var temporaryToken: UUID?
     /// Bumped by every arm and lift, so a slower earlier one does not set the state.
     @ObservationIgnored private var generation = 0
+    /// A new arm supersedes the server lookup, but other proxies' lookups last until disconnect.
+    @ObservationIgnored private var sessionGeneration = 0
+    @ObservationIgnored private var activeNames: [String] = []
+    @ObservationIgnored private var addressRefresh: Task<Void, Never>?
     @ObservationIgnored private var watch: Task<Void, Never>?
     /// Spec 9.8: the block covers the local network too. Takes effect at once while it is up.
     var blocksLAN = false {
@@ -45,9 +50,11 @@ final class KillSwitchController {
     /// Traffic outside the connection is refused right now.
     var isBlocking: Bool { state == .armed || state == .leftOver }
 
-    init(session: TunController, marker: URL = KillSwitch.marker(name: AppPaths.dataFolderName)) {
+    init(session: TunController, marker: URL = KillSwitch.marker(name: AppPaths.dataFolderName),
+         lookup: @escaping @MainActor ([String]) async -> [String] = { await KillSwitch.addresses(of: $0) }) {
         self.session = session
         self.marker = marker
+        self.lookup = lookup
         if FileManager.default.fileExists(atPath: marker.path) { state = .leftOver }
     }
 
@@ -65,22 +72,33 @@ final class KillSwitchController {
     }
 
     /// Puts the block up with `hosts` reachable and port 53 open only to `resolvers`; true once
-    /// the helper reads it back from pf. Already up, it only adds the hosts.
-    func arm(allowing hosts: [String], resolvers: [String]) async -> Bool {
+    /// the helper reads it back from pf. A newer arm or lift supersedes the request (nil).
+    func arm(allowing hosts: [String], resolvers: [String]) async -> Bool? {
         generation += 1
         let current = generation
-        await add(hosts)
+        addressRefresh?.cancel()
+        activeNames = []
+        let addresses = await lookup(hosts)
+        guard current == generation else { return nil }
+        activeNames = hosts.filter { KillSwitch.usable([$0]).isEmpty }
+        allowed.formUnion(addresses)
         // Even with no new host: the lists may have been cleared with the last session.
         publish()
         self.resolvers = resolvers
         publishResolvers()
-        if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) { return true }
+        if state == .armed, session.isSessionAlive, FileManager.default.fileExists(atPath: flag.path) {
+            watchStatus()
+            return true
+        }
+        watch?.cancel()
         state = .arming
         // A block left from before is replaced; the helper's read-back of the new one is newer than this.
         let start = Date()
         FileManager.default.createFile(atPath: flag.path, contents: nil)
         session.requestKillSwitch(true)
-        switch await session.startSession() {
+        let result = await session.startSession()
+        guard current == generation else { return nil }
+        switch result {
         case .started: break
         case .cancelled: return fail(String(localized: "Administrator access was cancelled."), current)
         case .failed(let message): return fail(message, current)
@@ -89,7 +107,7 @@ final class KillSwitchController {
         while ContinuousClock.now < deadline, current == generation {
             if let status = status(), status.date >= start, status.text == "armed" {
                 state = .armed
-                watchStatus(current)
+                watchStatus()
                 return true
             }
             // The helper takes the request back when the rules cannot be loaded.
@@ -100,14 +118,26 @@ final class KillSwitchController {
             }
             try? await Task.sleep(for: .milliseconds(100))
         }
-        return current == generation ? fail(String(localized: "The firewall did not answer."), current) : false
+        return current == generation ? fail(String(localized: "The firewall did not answer."), current) : nil
     }
 
     /// Lets the core reach these servers while the block is up, for tests and new servers.
     func allow(_ hosts: [String]) async {
         // Also while `.failed` from the watch: the request stands and the helper re-arms.
         guard FileManager.default.fileExists(atPath: flag.path) else { return }
-        await add(hosts)
+        let current = sessionGeneration
+        let addresses = await lookup(hosts)
+        guard current == sessionGeneration else { return }
+        add(addresses)
+    }
+
+    /// DNS rotation can change where the core connects while the firewall is already armed.
+    func refreshAddresses() async {
+        guard !activeNames.isEmpty, FileManager.default.fileExists(atPath: flag.path) else { return }
+        let current = generation
+        let addresses = await lookup(activeNames)
+        guard current == generation, !Task.isCancelled else { return }
+        add(addresses)
     }
 
     /// Starts a sign-in check or window; what an earlier one let through ends.
@@ -152,19 +182,8 @@ final class KillSwitchController {
     /// Lifts the block. A helper is needed for that: when the one that put it up is gone, a new
     /// one is started without the request, and it takes the rules away.
     func lift() async {
-        generation += 1
+        endSession()
         let current = generation
-        watch?.cancel()
-        try? FileManager.default.removeItem(at: flag)
-        try? FileManager.default.removeItem(at: allowFile)
-        try? FileManager.default.removeItem(at: resolverFile)
-        allowed = []
-        temporary = []
-        resolvers = []
-        temporaryResolvers = []
-        session.requestKillSwitch(false)
-        session.requestAllowedAddresses([])
-        session.requestResolvers([])
         guard FileManager.default.fileExists(atPath: marker.path) else {
             state = .off
             return
@@ -183,8 +202,27 @@ final class KillSwitchController {
         state = FileManager.default.fileExists(atPath: marker.path) ? .leftOver : .off
     }
 
-    private func add(_ hosts: [String]) async {
-        let new = Set(await KillSwitch.addresses(of: hosts)).subtracting(allowed)
+    func endSession() {
+        generation += 1
+        sessionGeneration += 1
+        watch?.cancel()
+        addressRefresh?.cancel()
+        activeNames = []
+        temporaryToken = nil
+        try? FileManager.default.removeItem(at: flag)
+        try? FileManager.default.removeItem(at: allowFile)
+        try? FileManager.default.removeItem(at: resolverFile)
+        allowed = []
+        temporary = []
+        resolvers = []
+        temporaryResolvers = []
+        session.requestKillSwitch(false)
+        session.requestAllowedAddresses([])
+        session.requestResolvers([])
+    }
+
+    private func add(_ addresses: [String]) {
+        let new = Set(addresses).subtracting(allowed)
         guard !new.isEmpty else { return }
         allowed.formUnion(new)
         publish()
@@ -204,12 +242,12 @@ final class KillSwitchController {
 
     /// Follows the helper's read-back while the block is up: the helper checks pf every few
     /// seconds and puts the rules back when they were changed, so `.failed` can turn back into `.armed`.
-    private func watchStatus(_ current: Int) {
+    private func watchStatus() {
         watch?.cancel()
         watch = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(2))
-                guard let self, current == self.generation else { return }
+                guard let self, !Task.isCancelled else { return }
                 let status = self.status()
                 if let status, status.date.timeIntervalSinceNow > -15 {
                     // The helper's English reasons are catalog keys.
@@ -217,6 +255,15 @@ final class KillSwitchController {
                 } else {
                     self.state = .failed(String(localized: "The firewall did not answer."))
                 }
+            }
+        }
+        // Slow DNS responses must never delay the independent firewall check.
+        guard !activeNames.isEmpty else { return }
+        addressRefresh = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(30))
+                guard let self, !Task.isCancelled else { return }
+                await self.refreshAddresses()
             }
         }
     }
