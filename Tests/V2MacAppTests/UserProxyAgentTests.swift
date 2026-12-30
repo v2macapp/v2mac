@@ -22,7 +22,13 @@ import V2MacCore
             if [ -f retry ] && [ "$3" = old.example ]; then rm retry; exit 14; fi
             if [ -f refuse ] && [ "$1" = -setsecurewebproxy ]; then exit 14; fi
             printf 'Enabled: Yes\nServer: %s\nPort: %s\n' "$3" "$4" > "$key" ;;
-          -set*proxystate) echo 'Enabled: No' > "${key%state}" ;;
+          -set*proxystate)
+            if [ -f retryOff ] && [ "$1" = -setwebproxystate ]; then
+              [ ! -s retryOff ] || cat retryOff > webproxy
+              rm retryOff
+              exit 14
+            fi
+            echo 'Enabled: No' > "${key%state}" ;;
           -getproxybypassdomains) cat bypass 2>/dev/null || echo "There aren't any bypass domains set on Demo Wi-Fi." ;;
           -setproxybypassdomains) shift 2; printf '%s\n' "$@" > bypass ;;
         esac
@@ -73,6 +79,20 @@ import V2MacCore
             #expect(try String(contentsOf: web, encoding: .utf8) == prior)
             #expect(try String(contentsOf: secure, encoding: .utf8) == external)
             #expect(try String(contentsOf: bypass, encoding: .utf8) == "*.example\nlocal.test\n")
+        }
+    }
+
+    @Test(arguments: ["", "Enabled: Yes\nServer: changed.example\nPort: 8888\n"])
+    func retriesDisablingASavedProxyOnlyWhileUnchanged(external: String) async throws {
+        try await withFake { agent, path, _ in
+            let directory = URL(fileURLWithPath: String(path.prefix { $0 != ":" }))
+            let web = directory.appendingPathComponent("webproxy")
+            try "Enabled: No\nServer: old.example\nPort: 3128\n".write(to: web, atomically: true, encoding: .utf8)
+            #expect(await agent.set(port: 10818) == .set)
+            try Data(external.utf8).write(to: directory.appendingPathComponent("retryOff"))
+            await agent.stop()
+            let restored = try String(contentsOf: web, encoding: .utf8)
+            #expect(restored == (external.isEmpty ? "Enabled: No\n" : external))
         }
     }
 

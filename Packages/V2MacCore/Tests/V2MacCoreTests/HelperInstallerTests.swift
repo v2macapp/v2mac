@@ -114,6 +114,6 @@ import Testing
     @Test func theVersionFollowsWhatTheHelperRuns() {
         #expect(HelperInstaller.version == 3)
         let actual = digest(TunHelper.script + KillSwitch.rules(tunInterface: "utun100"))
-        #expect(actual == "088705570489c0b716ddf934b6b58fcd51b985d9a99a894cbe11e52305616c42")
+        #expect(actual == "1d8611a5c8a0282c635c264fe141b7ecee981e636a88d28b4cde1334f2180ec6")
     }
 }

@@ -16,7 +16,7 @@ public enum SystemProxy {
     public static let flag = "proxy.on"
 
     /// Sets the proxies as the user (spec 9.9). Each line of input is a port or `off`, answered with
-    /// `set`, `protected` or `denied`; the end of the input, also after a crash of the app, restores them.
+    /// `set`, `changed`, `protected` or `denied`; the end of the input, also after a crash of the app, restores them.
     public static let agentScript = #"""
     # Only the end of the input stops it, so it always gets to clean up.
     trap '' HUP INT TERM
@@ -30,8 +30,7 @@ public enum SystemProxy {
     fi
     while IFS= read -r want; do
       if [ "$want" = off ]; then
-        proxy_clear
-        echo set
+        proxy_clear && echo set || echo changed
       elif [ "$want" = "$proxy_port" ] && [ "$proxy_restore_failed" != 1 ]; then
         ok=set
         while IFS= read -r svc; do

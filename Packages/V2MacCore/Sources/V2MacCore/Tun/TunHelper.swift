@@ -220,15 +220,27 @@ public enum TunHelper {
       while IFS= read -r svc; do
         i=$((i + 1))
         for kind in $proxy_kinds; do
-          proxy_ours "$kind" "$svc" || { [ "$?" = 2 ] && proxy_restore_failed=1; continue; }
           saved="$proxy_dir/$i.$kind"
-          host=$(sed -n 's/^Server: //p' "$saved")
-          port=$(sed -n 's/^Port: //p' "$saved")
-          if [ -n "$host" ] && [ "$port" -gt 0 ]; then
-            networksetup "-set$kind" "$svc" "$host" "$port" off || { proxy_restore_failed=1; continue; }
-            grep -q '^Enabled: Yes$' "$saved" && continue
+          if proxy_ours "$kind" "$svc"; then
+            host=$(sed -n 's/^Server: //p' "$saved")
+            port=$(sed -n 's/^Port: //p' "$saved")
+            if [ -n "$host" ] && [ "$port" -gt 0 ]; then
+              networksetup "-set$kind" "$svc" "$host" "$port" off || { proxy_restore_failed=1; continue; }
+              grep -q '^Enabled: Yes$' "$saved" && continue
+            fi
+          elif [ "$?" = 2 ]; then
+            proxy_restore_failed=1
+            continue
+          else
+            # Writing a saved address enables it. Retry only our exact intermediate state.
+            [ -f "$saved.disabling" ] && printf '%s\n' "$current" | cmp -s - "$saved.disabling" || continue
           fi
-          networksetup "-set${kind}state" "$svc" off || proxy_restore_failed=1
+          if ! networksetup "-set${kind}state" "$svc" off; then
+            proxy_restore_failed=1
+            sed 's/^Enabled: No$/Enabled: Yes/' "$saved" > "$saved.disabling"
+          elif [ -f "$saved.disabling" ]; then
+            rm -f "$saved.disabling"
+          fi
         done
         [ -f "$proxy_dir/$i.applied" ] || continue
         networksetup -getproxybypassdomains "$svc" > "$proxy_dir/current" || { proxy_restore_failed=1; continue; }
