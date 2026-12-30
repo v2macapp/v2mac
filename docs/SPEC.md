@@ -417,10 +417,14 @@ skipped, include the totals in the error and keep the existing servers.
 
 Given the new ordered list for a group:
 
-1. Index existing profiles by fingerprint (keeping duplicates in order).
-2. For each new entry, in order: reuse the first unused existing profile with
-   the same fingerprint (update `name`, `sortIndex`, `originalLink`, `warnings`,
-   clear `isStale`; keep `id` and delay fields); otherwise insert a new one.
+1. Fetch profiles by group ID and reserve exact fingerprint matches in feed order,
+   keeping duplicate rows in their original order.
+2. For unmatched entries with a unique incoming name, allow a REALITY short ID
+   change when the name, kind, protocol and remaining config match. Ignore address
+   changes only for members of a common balancer selecting at least two tagged
+   single-node VLESS/REALITY outbounds with public keys and user IDs. Prefer the
+   active row, then favorites, for these rotation matches. Reuse the ID and save
+   the complete incoming config and fingerprint. Insert other entries as new rows.
 3. Existing profiles not reused are deleted, except the active one and the
    favorites (6.6), which are kept with `isStale = true`, sorted last and
    badged "Removed from subscription". The active one is deleted as soon as

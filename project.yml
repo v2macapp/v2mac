@@ -167,6 +167,7 @@ targets:
       - App/Models/Profile.swift
       - App/Models/LatencyStore.swift
       - App/Models/ServerGroup.swift
+      - App/Models/SubscriptionStore.swift
       - App/Models/GroupColor.swift
       - Packages/V2MacCore/Tests/V2MacCoreTests/TestHTTPServer.swift
     dependencies:
