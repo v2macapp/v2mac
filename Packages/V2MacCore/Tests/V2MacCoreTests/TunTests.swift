@@ -532,6 +532,12 @@ import Testing
         }
         networksetup() {
           echo "networksetup $*" >> "$CALLS"
+          key="$CALLS.${2##* }.${1#-???}"
+          case "$1" in
+            -get*proxy) cat "$key" 2>/dev/null || echo 'Enabled: No' ;;
+            -set*proxy) printf 'Enabled: Yes\\nServer: %s\\nPort: %s\\n' "$3" "$4" > "$key" ;;
+            -set*proxystate) echo 'Enabled: No' > "${key%state}" ;;
+          esac
           [ "$1" = -listnetworkserviceorder ] && printf '%s\\n' 'An asterisk (*) denotes that a network service is disabled.' \\
             '(1) Wi-Fi' '(Hardware Port: Wi-Fi, Device: en0)' '' '(2) VPN (Work)' '(Hardware Port: com.example.vpn, Device: )' '' \\
             '(*) Bluetooth PAN' '(Hardware Port: Bluetooth PAN, Device: en9)' '' '(3) USB 10/100 LAN' '(Hardware Port: USB 10/100 LAN, Device: en7)'

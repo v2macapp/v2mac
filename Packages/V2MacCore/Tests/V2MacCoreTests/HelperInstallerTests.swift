@@ -112,7 +112,8 @@ import Testing
     /// Fails when what the installed helper runs changed: raise `HelperInstaller.version`, then put
     /// the new digest here. Without the new version, users keep running the old script.
     @Test func theVersionFollowsWhatTheHelperRuns() {
-        #expect(HelperInstaller.version == 2)
-        #expect(digest(TunHelper.script + KillSwitch.rules(tunInterface: "utun100")) == "b99140c0513c6f5ffbf5d507d32a06607ba4b28146f61573a4c3ed9f011942d4")
+        #expect(HelperInstaller.version == 3)
+        let actual = digest(TunHelper.script + KillSwitch.rules(tunInterface: "utun100"))
+        #expect(actual == "088705570489c0b716ddf934b6b58fcd51b985d9a99a894cbe11e52305616c42")
     }
 }

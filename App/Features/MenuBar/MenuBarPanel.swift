@@ -8,7 +8,7 @@ struct MenuBarIcon: View {
     @AppStorage("menuBarCountry") private var showsCountry = true
     @AppStorage("menuBarSpeed") private var showsSpeed = false
 
-    private var phase: ConnectionController.Phase { connection.phase }
+    private var status: ConnectionController.DisplayStatus { connection.displayStatus }
 
     /// The exit country, shown as two letters over the icon while connected.
     private var countryCode: String? {
@@ -17,35 +17,32 @@ struct MenuBarIcon: View {
     }
 
     var body: some View {
-        if phase == .connected, showsSpeed {
-            Image(nsImage: MenuBarSpeed.image(code: countryCode, glyph: glyph("Filled"), up: connection.upRate, down: connection.downRate))
-                .accessibilityLabel("V2Mac, connected, \(Format.steadyRate(connection.downRate)) down, \(Format.steadyRate(connection.upRate)) up")
-        } else if phase == .connected, let countryCode, let image = MenuBarBadge.image(code: countryCode, glyph: glyph("Filled")) {
-            Image(nsImage: image).accessibilityLabel("V2Mac, connected, exit in \(countryCode)")
-        } else {
-            glyph
-        }
-    }
-
-    /// The asset for `variant` (Outline or Filled) with the update badge, if any.
-    private func glyph(_ variant: String) -> String {
-        "MenuBarGlyph" + variant + (badge.map { $0 == .ready ? "Ready" : "Available" } ?? "")
-    }
-
-    @ViewBuilder
-    private var glyph: some View {
-        switch phase {
+        switch status {
+        case .blocked:
+            Image(systemName: "lock.fill").accessibilityLabel(status.title)
+        case .firewallFailed, .failed, .tunnelUnavailable:
+            Image(systemName: "exclamationmark.triangle.fill").accessibilityLabel(status.title)
         case .off:
-            Image(glyph("Outline")).accessibilityLabel("V2Mac, off")
-        case .connecting, .switching:
+            Image(glyph("Outline")).accessibilityLabel(status.title)
+        case .connecting, .switching, .reconnecting:
             Image(glyph("Outline"))
                 .phaseAnimator([0.35, 1.0]) { image, opacity in image.opacity(opacity) } animation: { _ in .easeInOut(duration: 0.7) }
-                .accessibilityLabel("V2Mac, connecting")
-        case .connected:
-            Image(glyph("Filled")).accessibilityLabel("V2Mac, connected")
-        case .failed:
-            Image(systemName: "exclamationmark.triangle.fill").accessibilityLabel("V2Mac, connection failed")
+                .accessibilityLabel(status.title)
+        case .local, .tunnel:
+            let icon = glyph(status == .tunnel ? "Tunnel" : "Filled")
+            if showsSpeed {
+                Image(nsImage: MenuBarSpeed.image(code: countryCode, glyph: icon, up: connection.upRate, down: connection.downRate))
+                    .accessibilityLabel(status.title + ", " + Format.steadyRate(connection.downRate) + " ↓ " + Format.steadyRate(connection.upRate) + " ↑")
+            } else if let countryCode, let image = MenuBarBadge.image(code: countryCode, glyph: icon) {
+                Image(nsImage: image).accessibilityLabel(status.title + " · " + countryCode)
+            } else {
+                Image(icon).accessibilityLabel(status.title)
+            }
         }
+    }
+
+    private func glyph(_ variant: String) -> String {
+        "MenuBarGlyph" + variant + (badge.map { $0 == .ready ? "Ready" : "Available" } ?? "")
     }
 }
 
@@ -290,6 +287,9 @@ struct MenuBarPanel: View {
                     Spacer()
                     TunToggle(connection: connection, showsLabel: false)
                 }
+                if connection.displayStatus == .tunnelUnavailable {
+                    Button("Retry TUN") { connection.connectActive() }
+                }
                 if let failure = connection.tun.failureMessage {
                     Text(failure).font(.caption).foregroundStyle(.orange).lineLimit(3)
                 }
@@ -343,6 +343,9 @@ struct MenuBarPanel: View {
             HStack {
                 Button("Open V2Mac", systemImage: "macwindow") { model.openMainWindow(openWindow) }
                 Spacer()
+                Button("Connection Doctor", systemImage: "stethoscope") { ConnectionDoctor.open(openWindow) }
+                    .labelStyle(.iconOnly)
+                    .help("Connection Doctor")
                 Button("Connections", systemImage: "point.3.connected.trianglepath.dotted") { model.openConnections(openWindow) }
                     .labelStyle(.iconOnly)
                     .help("Connections")
@@ -403,7 +406,7 @@ struct MenuBarPanel: View {
                     .help("Copy exit address")
             }
         case .failed:
-            Label("No answer through this server", systemImage: "exclamationmark.triangle")
+            Label("Exit lookup unavailable", systemImage: "exclamationmark.triangle")
                 .font(.caption).foregroundStyle(.orange)
         case .checking:
             Text("Checking where traffic comes out…").font(.caption).foregroundStyle(.secondary)
@@ -469,15 +472,7 @@ struct MenuBarPanel: View {
         model.testReal(ids)
     }
 
-    private var statusTitle: String {
-        switch connection.phase {
-        case .off: String(localized: "Off")
-        case .connecting: String(localized: "Connecting…")
-        case .switching: String(localized: "Switching…")
-        case .connected: connection.connectedTitle
-        case .failed: String(localized: "Connection failed")
-        }
-    }
+    private var statusTitle: String { connection.displayStatus.title }
 
     private func serverDetail(_ server: ActiveServer, profile: Profile?) -> String {
         var parts: [String] = []

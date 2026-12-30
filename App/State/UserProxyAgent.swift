@@ -4,13 +4,14 @@ import V2MacCore
 /// Spec 9.9. Sets the system proxy without root: macOS lets an administrator's own processes change
 /// it through `networksetup`. A small shell runs beside the app and takes one line per request, a
 /// port or `off`, on standard input. The pipe closes when the app quits or crashes, and the shell
-/// then turns the proxies off, so the Mac is never left pointing at a closed port.
+/// then restores the proxies, so the Mac is never left pointing at a closed port.
 @MainActor
 final class UserProxyAgent {
     enum Reply: Sendable, Equatable {
         case set
         /// macOS refused: a standard account, or a Mac that asks for a password for such settings.
         case denied
+        case protectedSettings, changed
         case failed
     }
 
@@ -18,7 +19,8 @@ final class UserProxyAgent {
     private let timeout: Duration
     private var process: Process?
     private var input: FileHandle?
-    /// The port last set, for a new shell to clear when the one before it was killed.
+    /// A replacement shell can recover the snapshot if its predecessor was killed.
+    private let sessionID = UUID().uuidString
     private var lastPort: Int?
     private var sent = 0
     private var answered = 0
@@ -51,7 +53,7 @@ final class UserProxyAgent {
         lastPort = nil
     }
 
-    /// Turns the proxies off and waits for it; used on quit.
+    /// Restores the proxies and waits for it; used on quit.
     func stop() async {
         if process == nil, lastPort != nil { clear() }
         guard let process else { return }
@@ -73,7 +75,7 @@ final class UserProxyAgent {
         ended(process)
         let process = Process(), stdin = Pipe(), stdout = Pipe()
         process.executableURL = URL(fileURLWithPath: "/bin/sh")
-        process.arguments = ["-c", SystemProxy.agentScript, "v2mac-proxy", lastPort.map(String.init) ?? ""]
+        process.arguments = ["-c", SystemProxy.agentScript, "v2mac-proxy", sessionID]
         process.environment = ["PATH": path, "LC_ALL": "C"]
         process.standardInput = stdin
         process.standardOutput = stdout
@@ -103,7 +105,13 @@ final class UserProxyAgent {
         while let end = buffer.firstIndex(of: "\n") {
             let line = buffer[..<end]
             answered += 1
-            finish(answered, line == "set" ? .set : .denied)
+            switch line {
+            case "set": finish(answered, .set)
+            case "changed": finish(answered, .changed)
+            case "protected": finish(answered, .protectedSettings)
+            case "denied": finish(answered, .denied)
+            default: finish(answered, .failed)
+            }
             buffer.removeSubrange(...end)
         }
     }

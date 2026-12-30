@@ -79,6 +79,7 @@ import Testing
     }
 
     @Test func directRoutesAreNeverUsedForHealthChecks() async throws {
+        #expect(await ProxyHealthProbe.checkDNS(route: .direct, timeout: 1) == false)
         let result = await ProxyHealthProbe.measure(route: .direct, url: try #require(URL(string: "https://example.com")), timeout: 1)
         guard case .invalid = result else { Issue.record("health probe must reject direct routes"); return }
     }

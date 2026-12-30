@@ -198,10 +198,13 @@ import Testing
         #expect(SystemProxy.state(of: [:], port: 10808) == .none)
         #expect(SystemProxy.state(of: ["HTTPEnable": 0, "SOCKSEnable": 0], port: 10808) == .none)
         let ours: [String: Any] = ["HTTPEnable": 1, "HTTPProxy": "127.0.0.1", "HTTPPort": 10808,
+                                   "HTTPSEnable": 1, "HTTPSProxy": "127.0.0.1", "HTTPSPort": 10808,
                                    "SOCKSEnable": 1, "SOCKSProxy": "localhost", "SOCKSPort": 10808]
         #expect(SystemProxy.state(of: ours, port: 10808) == .ours)
         #expect(SystemProxy.state(of: ours, port: 10809) == .other)
         var mixed = ours
+        mixed["HTTPSEnable"] = 0
+        #expect(SystemProxy.state(of: mixed, port: 10808) == .other)
         mixed["HTTPSEnable"] = 1
         mixed["HTTPSProxy"] = "10.0.0.2"
         mixed["HTTPSPort"] = 3128

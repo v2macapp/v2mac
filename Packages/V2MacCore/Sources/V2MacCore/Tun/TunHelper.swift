@@ -167,32 +167,106 @@ public enum TunHelper {
     }
     """#
 
-    /// System proxy (spec 9.9): `proxy.on` holds the port. Web, secure web and SOCKS proxies of
-    /// every network service with a device point at it while the file is there, and are turned
-    /// off again when it goes and when the session ends.
+    /// Both the user agent and root helper save per-service settings before the first write.
+    /// The snapshot is private to the process. Never read restoration commands from app flags.
     static let proxyFunctions = #"""
     proxy_port=""
+    proxy_dir=""
+    agent_snapshot=""
+    proxy_kinds="webproxy securewebproxy socksfirewallproxy"
     proxy_services() {
-      networksetup -listnetworkserviceorder | awk '/^\(\*\) / { name = ""; next } /^\([0-9]+\) / { sub(/^\([0-9]+\) /, ""); name = $0; next } /Device: [^)]/ { if (name != "") print name; name = "" }'
+      services=$(networksetup -listnetworkserviceorder) || return 1
+      printf '%s\n' "$services" | awk '/^\(\*\) / { name = ""; next } /^\([0-9]+\) / { sub(/^\([0-9]+\) /, ""); name = $0; next } /Device: [^)]/ { if (name != "") print name; name = "" }'
     }
-    proxy_set() {
-      proxy_services | while IFS= read -r svc; do
-        networksetup -setwebproxy "$svc" 127.0.0.1 "$1" off
-        networksetup -setsecurewebproxy "$svc" 127.0.0.1 "$1" off
-        networksetup -setsocksfirewallproxy "$svc" 127.0.0.1 "$1" off
-        networksetup -setproxybypassdomains "$svc" localhost 127.0.0.1 ::1 '*.local' 169.254/16 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
-      done > /dev/null 2>&1
-      proxy_port=$1
+    proxy_ours() {
+      current=$(networksetup "-get$1" "$2") || return 2
+      printf '%s\n' "$current" | awk -v port="$proxy_port" '
+        /^Enabled: Yes$/ { on = 1 } /^Server: 127\.0\.0\.1$/ { host = 1 } $1 == "Port:" && $2 == port { same = 1 }
+        /Authenticated Proxy Enabled: (1|Yes)/ { auth = 1 }
+        END { exit !(on && host && same && !auth) }'
+    }
+    proxy_snapshot() {
+      # networksetup cannot return a password. Leave authenticated configurations intact.
+      proxy_services > "$proxy_dir/services" || return 1
+      i=0
+      while IFS= read -r svc; do
+        i=$((i + 1))
+        for kind in $proxy_kinds; do
+          saved="$proxy_dir/$i.$kind"
+          networksetup "-get$kind" "$svc" > "$saved" || return 1
+          grep -Eq '^Enabled: (Yes|No)$' "$saved" || return 1
+          if grep -q '^Enabled: Yes$' "$saved"; then
+            grep -q '^Server: .' "$saved" && grep -Eq '^Port: [1-9][0-9]*$' "$saved" || return 2
+          fi
+          if grep -Eq 'Authenticated Proxy Enabled: (1|Yes)' "$saved"; then return 2; fi
+        done
+        networksetup -getproxybypassdomains "$svc" > "$proxy_dir/$i.bypass" || return 1
+      done < "$proxy_dir/services"
+    }
+    proxy_apply() {
+      i=0
+      while IFS= read -r svc; do
+        i=$((i + 1))
+        for kind in $proxy_kinds; do
+          networksetup "-set$kind" "$svc" 127.0.0.1 "$proxy_port" off && proxy_ours "$kind" "$svc" || return 1
+        done
+        networksetup -setproxybypassdomains "$svc" localhost 127.0.0.1 ::1 '*.local' 169.254/16 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 || return 1
+        networksetup -getproxybypassdomains "$svc" > "$proxy_dir/$i.applied" || return 1
+      done < "$proxy_dir/services"
+    }
+    proxy_restore() {
+      proxy_restore_failed=0
+      i=0
+      while IFS= read -r svc; do
+        i=$((i + 1))
+        for kind in $proxy_kinds; do
+          proxy_ours "$kind" "$svc" || { [ "$?" = 2 ] && proxy_restore_failed=1; continue; }
+          saved="$proxy_dir/$i.$kind"
+          host=$(sed -n 's/^Server: //p' "$saved")
+          port=$(sed -n 's/^Port: //p' "$saved")
+          if [ -n "$host" ] && [ "$port" -gt 0 ]; then
+            networksetup "-set$kind" "$svc" "$host" "$port" off || { proxy_restore_failed=1; continue; }
+            grep -q '^Enabled: Yes$' "$saved" && continue
+          fi
+          networksetup "-set${kind}state" "$svc" off || proxy_restore_failed=1
+        done
+        [ -f "$proxy_dir/$i.applied" ] || continue
+        networksetup -getproxybypassdomains "$svc" > "$proxy_dir/current" || { proxy_restore_failed=1; continue; }
+        cmp -s "$proxy_dir/current" "$proxy_dir/$i.applied" || continue
+        set --
+        while IFS= read -r domain; do
+          case "$domain" in ""|"There aren't any bypass domains"*) continue ;; esac
+          set -- "$@" "$domain"
+        done < "$proxy_dir/$i.bypass"
+        [ "$#" -gt 0 ] || set -- Empty
+        networksetup -setproxybypassdomains "$svc" "$@" || proxy_restore_failed=1
+      done < "$proxy_dir/services"
+      return "$proxy_restore_failed"
     }
     proxy_clear() {
-      [ -n "$proxy_port" ] || return 0
-      proxy_services | while IFS= read -r svc; do
-        networksetup -setwebproxystate "$svc" off
-        networksetup -setsecurewebproxystate "$svc" off
-        networksetup -setsocksfirewallproxystate "$svc" off
-      done > /dev/null 2>&1
+      [ -n "$proxy_dir" ] || return 0
+      if [ -n "$proxy_port" ]; then
+        proxy_restore > /dev/null 2>&1 || proxy_restore > /dev/null 2>&1 || return 1
+      fi
+      rm -rf "$proxy_dir"
+      proxy_dir=""
       proxy_port=""
+      proxy_restore_failed=0
     }
+    proxy_set() {
+      proxy_clear || return 3
+      if [ -n "$agent_snapshot" ]; then
+        mkdir -m 700 "$agent_snapshot" || return 1
+        proxy_dir="$agent_snapshot"
+      else
+        proxy_dir=$(mktemp -d /private/tmp/v2mac-proxy.XXXXXXXX) || return 1
+      fi
+      proxy_snapshot || { result=$?; proxy_clear; return "$result"; }
+      printf '%s\n' "$1" > "$proxy_dir/port" || { proxy_clear; return 1; }
+      proxy_port=$1
+      proxy_apply > /dev/null 2>&1 || { proxy_clear || return 3; return 1; }
+    }
+    proxy_retry=0
     # Shell builtins only: it runs on every turn of the loop.
     proxy_sync() {
       want=""
@@ -203,10 +277,13 @@ public enum TunHelper {
           *) want="" ;;
         esac
       fi
-      if [ -n "$want" ]; then
-        [ "$want" = "$proxy_port" ] || proxy_set "$want"
-      else
+      if [ -z "$want" ]; then
+        proxy_retry=0
         proxy_clear
+      elif [ "$proxy_retry" -gt 0 ]; then
+        proxy_retry=$((proxy_retry - 1))
+      elif [ "$want" != "$proxy_port" ] || [ "$proxy_restore_failed" = 1 ]; then
+        proxy_set "$want" || proxy_retry=10
       fi
     }
     """#

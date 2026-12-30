@@ -3,7 +3,7 @@ import Observation
 import V2MacCore
 
 /// Spec 9.9. While the switch is on and a connection is wanted, the system's web, secure web and
-/// SOCKS proxies point at the local port; they are turned off again on disconnect and when the app
+/// SOCKS proxies point at the local port; they are restored on disconnect and when the app
 /// quits or stops. `UserProxyAgent` does it without administrator access; only where macOS refuses
 /// that does the root helper take over.
 @MainActor @Observable
@@ -46,6 +46,12 @@ final class SystemProxyController {
         case .set:
             failure = nil
             needsAccess = false
+        case .changed:
+            needsAccess = false
+            failure = String(localized: "Another app changed the proxy settings. V2Mac left them unchanged.")
+        case .protectedSettings:
+            needsAccess = false
+            failure = String(localized: "An authenticated proxy is already configured. Its settings were left unchanged.")
         case .failed:
             failure = String(localized: "The system proxy could not be set: \(String(localized: "macOS did not answer."))")
         case .denied:
@@ -82,17 +88,17 @@ final class SystemProxyController {
         await apply(port: port)
     }
 
-    /// The proxies are off within a moment.
+    /// Previous settings are restored within a moment.
     func clear() {
         wanted = nil
-        if needsAccess { failure = nil }
+        failure = nil
         needsAccess = false
         agent.clear()
         session.requestSystemProxy(port: nil)
         try? FileManager.default.removeItem(at: flag)
     }
 
-    /// Turns the proxies off and waits for it; used on quit.
+    /// Restores the proxies and waits for it; used on quit.
     func shutdown() async {
         clear()
         await agent.stop()

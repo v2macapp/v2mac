@@ -1262,14 +1262,22 @@ would be the user's own address.
 - **Answer:** the connection bar's status line becomes flag, city, country and address; the menu
   bar panel shows the same with a copy button; the menu bar icon gets the two-letter country code
   in a green capsule over its lower edge (`MenuBarBadge`).
-- **No answer from any source:** the core is running but traffic is not passing. The bar and the
-  panel say "No answer through this server" and the log records it.
+- **No answer from any source:** show "Exit lookup unavailable" and record the lookup failure.
+  This alone says nothing about other traffic.
 - Settings → Connection: "Show where traffic comes out" (on) and "Country badge on the menu bar
   icon" (on). Nothing is stored; the result is dropped when the core stops.
 
 The badge has a colour, so the menu bar image cannot be a template image. It is one `NSImage`
 whose drawing handler picks a black or a white glyph from the appearance it is drawn in.
 Checked 2026-10-10 on a dark menu bar; a light one was not available to check.
+
+**Connection Doctor.** Available from Window, the menu bar stethoscope and General → Diagnostics.
+Show the core, local listener, system proxy, TUN, firewall read-back and last exit lookup independently.
+Offer actions for a failed tunnel, unavailable helper, busy port, Wi-Fi sign-in and failed exit lookup.
+Test through proxy is explicit and unavailable while disconnected or in Direct mode. Use the local
+SOCKS listener and current rules to test the configured HTTP latency URL and independently ask
+Cloudflare DNS over HTTPS for an A record for example.com. This measures that resolver through the
+proxy, not the Mac's resolver. Never retry directly. Discard stale results when the connection changes.
 
 ### 9.7 Optional automatic server selection
 
@@ -1398,24 +1406,27 @@ Settings → Proxy, off by default and remembered. While it is on and the core r
 secure web and SOCKS proxies of every enabled network service that has a device (Wi-Fi,
 Ethernet, …; VPN services are left alone) point at `127.0.0.1:<port>`, set with `networksetup`,
 with local addresses and `*.local` bypassed. Disconnecting, turning the switch off and quitting
-turn the three proxies off again. With credentials set (section 13) apps must send them too;
-browsers ask once.
+restore previous settings. Snapshot each service's three proxies, enabled states and bypass list
+in a private directory before writing. Leave authenticated proxies alone because their passwords
+cannot be read back. Verify each protocol and roll back partial writes. Restore only values that still
+match V2Mac, including the bypass list. A proxy that was unset returns to disabled. Retry failed
+restores before discarding a snapshot. Helper version 3 requires one administrator approval on upgrade.
 
 **Without root first.** macOS lets an administrator account run `networksetup` without a
 password, so `UserProxyAgent` starts a shell as the user that takes one line per request on
-standard input (a port or `off`), reads the setting back and answers `set` or `denied`. The end
-of its input, also when the app crashes, turns the proxies off.
+standard input (a port or `off`). It reads back settings and answers `set`, `denied`, `protected`
+or `changed`. The end of input, including an app crash, restores previous settings.
 
 **Root where macOS refuses** (a standard account, or a Mac that requires a password for
 system-wide settings): the root helper (9.5) does the same. The app asks for it by writing the
 port to `run/proxy.on`; the helper reads it with shell builtins on each turn of its loop, takes
-only a port between 1024 and 65535, and turns the proxies off when it ends. The administrator
+only a port between 1024 and 65535, and restores the settings when it ends. The administrator
 prompt comes up only after the user's own click in this app session. A remembered switch at
 launch, or a prompt that was closed, shows **Give Access** instead (`needsAccess`).
 
 Beside each switch a dot shows where the system's settings point now
 (`SCDynamicStoreCopyProxies`, read every two seconds while it is on screen): green when
-every enabled proxy is this app's port, red for anything else (another address or port,
+all three proxies are enabled at this app's port, red for anything else (another address or port,
 automatic configuration), grey when none is set.
 
 ### 9.10 Cloudflare WARP
@@ -1695,8 +1706,10 @@ says `auto_updates true`). Debug builds never stage or swap.
 
 ### 12.2 Menu bar item
 
-Icon by state: outline (stopped), animated (starting / switching), filled
-(running), filled with warning badge (failed). An app update adds a badge in
+Icon by state: outline (stopped), animated (connecting, switching or recovering), filled
+(local proxy), shield (active TUN), lock (blocking after failure or an unclean exit), warning
+(connection failure, unavailable firewall or requested TUN unavailable). A local-only fallback
+still leaves the running proxy controllable. The panel and connection bar name the actual state. An app update adds a badge in
 the top right corner of the glyph (outline or filled, with or without the exit
 country): an open ring when one is available (found, not yet downloaded, or
 automatic install off), a solid dot when it is ready and installs on quit

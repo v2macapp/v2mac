@@ -167,7 +167,7 @@ struct ConnectionAutomationTests {
             controller.connectActive()
             #expect(await wait { controller.isRunning })
             #expect(!controller.tun.isOn)
-            #expect(controller.connectedTitle == "Local proxy connected")
+            #expect(controller.displayStatus == .tunnelUnavailable)
             #expect(controller.tun.failureMessage != nil)
             #expect(controller.tun.statusNote == "System tunnel unavailable")
         }

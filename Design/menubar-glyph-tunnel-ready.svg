@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22.74pt" height="18pt" viewBox="-30 -30 1090 863">
+  <defs>
+    <mask id="badge" maskUnits="userSpaceOnUse" x="-30" y="-30" width="1090" height="863">
+      <rect x="-30" y="-30" width="1090" height="863" fill="white"/>
+      <circle cx="890" cy="150" r="250" fill="black"/>
+    </mask>
+  </defs>
+  <path mask="url(#badge)" fill-rule="evenodd" d="M453 0 Q635 86 810 112 V345 Q810 625 453 803 Q96 625 96 345 V112 Q271 86 453 0 Z M229 215 H360 L453 408 L546 215 H677 L490 583 H416 Z"/>
+  <circle cx="890" cy="150" r="170" fill="black"/>
+</svg>

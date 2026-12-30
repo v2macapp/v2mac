@@ -28,6 +28,7 @@ struct DiagnosticsSection: View {
                 .onChange(of: logConnections) { model.connection.reconnectIfRunning() }
             Toggle("Log DNS queries", isOn: $logDNS)
                 .onChange(of: logDNS) { model.connection.reconnectIfRunning() }
+            Button("Connection Doctor") { ConnectionDoctor.open(openWindow) }
             Button("Show Logs") { model.openLogs(openWindow) }
             // macOS writes app and core crashes here as .ips files; users attach them to an issue.
             Button("Show Crash Reports") {

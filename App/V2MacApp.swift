@@ -31,6 +31,13 @@ struct V2MacApp: App {
         .launchSuppressed(ProcessInfo.processInfo.arguments.contains("--cli-background"))
         .commands { AppCommands(model: model) }
 
+        Window("Connection Doctor", id: ConnectionDoctor.windowID) {
+            ConnectionDoctor()
+                .environment(model)
+        }
+        .defaultSize(width: 480, height: 540)
+        .launchSuppressed()
+
         Window("Logs", id: "logs") {
             LogView()
                 .environment(model)
@@ -172,6 +179,7 @@ struct AppCommands: Commands {
             }
         }
         CommandGroup(after: .windowArrangement) {
+            Button("Connection Doctor") { ConnectionDoctor.open(openWindow) }
             Button("Show Logs") { model.openLogs(openWindow) }
                 .keyboardShortcut("l", modifiers: [.command, .shift])
         }

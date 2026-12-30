@@ -154,7 +154,7 @@ private struct InspectorLive: View {
                 Text(verbatim: (exit.flag.map { $0 + " " } ?? "") + (exit.place() ?? String(localized: "Unknown place")))
             }
         case .failed:
-            Label("No answer through this server", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+            Label("Exit lookup unavailable", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
         case .checking:
             Text("Checking where traffic comes out…").foregroundStyle(.secondary)
         case .unknown:

@@ -46,7 +46,7 @@ struct ProxySettings: View {
             } header: {
                 Text("System proxy")
             } footer: {
-                note("While V2Mac is connected, the web, secure web and SOCKS proxies of every network service point at 127.0.0.1:\(String(port)), and they are turned off again when you disconnect or quit. Apps that follow the system settings, such as Safari, then use the connection. The switch is remembered. macOS asks for a password only on a standard account, or when this Mac requires one for system-wide settings.")
+                note("Apps that follow macOS settings use 127.0.0.1:\(String(port)) while connected. V2Mac remembers this switch and restores previous proxy settings on disconnect unless they changed elsewhere.")
             }
             Section {
                 Picker("Apps using the proxy port", selection: $proxyClientsRoute) {

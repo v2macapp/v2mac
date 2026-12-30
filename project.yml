@@ -143,6 +143,7 @@ targets:
       - Tests/V2MacAppTests
       - Shared
       - App/State/ConnectionController.swift
+      - App/State/ConnectionStatus.swift
       - App/State/ConnectionWatcher.swift
       - App/Features/Connections/ConnectionGroup.swift
       - App/State/AutomaticLatencyResults.swift

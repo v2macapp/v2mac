@@ -131,7 +131,7 @@ struct ConnectionBar: View {
                 .allowsHitTesting(connection.activeServer != nil)
                 .help(connection.activeServer == nil ? "" : "Show this server in its list")
                 if connection.phase == .connected {
-                    Text(connection.connectedTitle)
+                    Text(connection.displayStatus.title)
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -226,7 +226,7 @@ struct ConnectionBar: View {
                     .help("Where your traffic comes out: \(exit.place() ?? String(localized: "unknown place")), \(exit.ip)")
             case .failed:
                 status(routingTitle)
-                Text("No answer through this server").font(.caption).foregroundStyle(.orange).lineLimit(1)
+                Text("Exit lookup unavailable").font(.caption).foregroundStyle(.orange).lineLimit(1)
                     .help("The core is running, but a test request through the server got no answer.")
             case .checking, .unknown:
                 status(routingTitle)
@@ -250,7 +250,11 @@ struct ConnectionBar: View {
         let note = connection.tun.isOn ? nil : connection.tun.statusNote
         Text(note.map { "\(text) · \($0)" } ?? text).font(.caption).foregroundStyle(.secondary).lineLimit(1)
         if let failure = connection.tun.failureMessage {
-            Text(failure).font(.caption).foregroundStyle(.orange).lineLimit(2)
+            HStack {
+                Text(failure).lineLimit(2)
+                Button("Retry TUN") { connection.connectActive() }.buttonStyle(.link)
+            }
+            .font(.caption).foregroundStyle(.orange)
         }
     }
 

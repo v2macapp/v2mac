@@ -26,6 +26,29 @@ public enum ProxyHealthProbe {
         }
     }
 
+    /// An independent DNS-over-HTTPS probe. Never ask the system resolver for the test name.
+    public static func checkDNS(route: FetchRoute, timeout: TimeInterval) async -> Bool {
+        guard case .proxy = route, let url = URL(string: SubscriptionDNS.presets[0]),
+              let query = DNSMessage.query("example.com", type: DNSMessage.a, id: 0) else { return false }
+        let session = SessionFactory.make(route: route, timeout: timeout, resourceTimeout: timeout, delegate: ResponseHeadersOnly())
+        defer { session.invalidateAndCancel() }
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.httpBody = query
+        request.setValue("application/dns-message", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/dns-message", forHTTPHeaderField: "Accept")
+        guard let (bytes, response) = try? await session.bytes(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200, response.mimeType == "application/dns-message" else { return false }
+        var data = Data()
+        do {
+            for try await byte in bytes {
+                guard data.count < 65535 else { return false }
+                data.append(byte)
+            }
+        } catch { return false }
+        return !DNSMessage.addresses(in: data, type: DNSMessage.a, id: 0).isEmpty
+    }
+
     /// URLSession bypasses SOCKS for local/private destinations; those cannot verify a proxy.
     public static func isSuitable(_ url: URL) -> Bool {
         guard ["http", "https"].contains(url.scheme?.lowercased() ?? ""),

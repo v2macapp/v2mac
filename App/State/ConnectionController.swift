@@ -150,7 +150,6 @@ final class ConnectionController {
 
     var isRunning: Bool { coreState == .running }
     var localAddress: String { "127.0.0.1:\(port)" }
-    var connectedTitle: String { tun.isOn ? String(localized: "System tunnel active") : String(localized: "Local proxy connected") }
 
     init(logs: LogStore, executable: @escaping @MainActor () -> URL = { AppPaths.coreExecutable },
          assetDirectory: URL = AppPaths.assetsDirectory, runDirectory: URL = AppPaths.runDirectory,
