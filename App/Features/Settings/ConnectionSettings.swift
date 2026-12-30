@@ -6,6 +6,7 @@ struct ConnectionSettings: View {
     @Environment(AppModel.self) private var model
     @AppStorage("liveSwitch") private var liveSwitch = true
     @AppStorage("autoSelectServer") private var autoSelectServer = false
+    @AppStorage("preferStableServers") private var preferStableServers = false
     @AppStorage("switchOnDelay") private var switchOnDelay = false
     @AppStorage("switchDelayMs") private var switchDelayMs = 1000
     @AppStorage("switchOnSlowSpeed") private var switchOnSlowSpeed = false
@@ -61,8 +62,15 @@ struct ConnectionSettings: View {
         Form {
             Section {
                 Toggle("Automatically select a working server", isOn: $autoSelectServer)
+                if autoSelectServer {
+                    Toggle("Prefer stable servers", isOn: $preferStableServers)
+                }
             } footer: {
-                note("Uses real HTTP response delay to choose the fastest server in the active group when connecting. Checks the running connection every 30 seconds and tries peers in group order after two failed responses. A server you pick stays selected while it responds. Switching can interrupt existing connections.")
+                if autoSelectServer && preferStableServers {
+                    note("Checks the connection every 30 seconds. When choosing a server, favors those with fewer failed HTTP checks, then compares delay and download speed. Only servers that respond now qualify.")
+                } else {
+                    note("Uses real HTTP response delay to choose the fastest server in the active group when connecting. Checks the running connection every 30 seconds and tries peers in group order after two failed responses. A server you pick stays selected while it responds. Switching can interrupt existing connections.")
+                }
             }
             Section {
                 Toggle("Switch when the delay is high", isOn: $switchOnDelay)
@@ -77,7 +85,7 @@ struct ConnectionSettings: View {
             } header: {
                 Text("Switch conditions")
             } footer: {
-                note("With automatic selection on, these also move to the fastest other server in the group: when two checks in a row (30 seconds apart) answer slower than the delay, or when the download never reaches the speed for that many minutes while traffic flows. An idle connection never counts as slow. A server you picked yourself is switched too.")
+                note("Switch servers after two slow checks in a row or sustained slow downloads. Idle connections never count as slow. These conditions also apply to a server you picked yourself.")
             }
             .disabled(!autoSelectServer)
             Section {

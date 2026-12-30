@@ -34,6 +34,7 @@ final class Profile {
     var delayTestedAt: Date?
     /// Top stable download speed in bytes per second; 0 means the speed test failed.
     var speedBps: Double?
+    var historyData: Data?
 
     init(parsed: ParsedProfile, sortIndex: Int, group: ServerGroup?) {
         id = UUID()
@@ -77,6 +78,7 @@ final class Profile {
 
     /// Takes what the editor made of this server (spec 12.7). It stays the same row.
     func edit(from parsed: ParsedProfile) {
+        if fingerprint != parsed.fingerprint { historyData = nil }
         kindRaw = parsed.kind.rawValue
         fingerprint = parsed.fingerprint
         update(from: parsed, sortIndex: sortIndex)
@@ -84,6 +86,11 @@ final class Profile {
 }
 
 extension Profile {
+    var history: ServerHistory {
+        get { historyData.flatMap { try? JSONDecoder().decode(ServerHistory.self, from: $0) } ?? ServerHistory() }
+        set { historyData = try? JSONEncoder().encode(newValue) }
+    }
+
     var kind: ProfileKind { ProfileKind(rawValue: kindRaw) ?? .outbound }
     var delayState: DelayState {
         get { DelayState(rawValue: delayStateRaw) ?? .untested }

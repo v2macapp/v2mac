@@ -329,6 +329,7 @@ public struct ParsedProfile: Sendable, Hashable {
     var delayStateRaw: String            // untested | ok | timeout | invalid
     var delayKindRaw: String?            // real | tcp
     var delayTestedAt: Date?
+    var historyData: Data?               // local ServerHistory, §9.7
 }
 ```
 
@@ -1284,13 +1285,24 @@ proxy, not the Mac's resolver. Never retry directly. Discard stale results when 
 Settings → Connection → "Automatically select a working server" defaults to off.
 When enabled, connecting/reconnecting tests non-stale candidates in the active
 profile's group with `RealDelayTester`. Only fresh successful HTTP responses
-qualify; TCP ping and saved row delays never influence selection. An initial
+qualify. TCP ping and saved row delays never qualify a server. By default an initial
 connection chooses the lowest real delay. Direct routing skips automation for
 both outbound and full custom profiles.
 
+**Prefer stable servers** (off by default) ranks fresh responders by the fraction of failed
+HTTP checks. It next considers the mean of the current delay and historical average in 100 ms
+bands, then faster average download and finally current delay. This ranking also applies to
+fallback and degraded connections. Cooldowns, pinning and minimum improvement still apply.
+
+**Reliability history.** Each profile stores at most 20 HTTP results (manual tests, group tests
+and live checks), five speed tests and five 10-ping samples locally. Editing the connection
+fingerprint clears the history. The inspector shows failures, mean delay, download speed and
+ICMP loss. Test Packet Loss sends direct IPv4 pings only on request for single-hop outbound
+profiles without an upstream proxy or kill switch. ICMP loss does not influence selection.
+
 Every 30 seconds a request through the actual running SOCKS proxy (including its
 credentials) checks the configured latency URL. No direct retry is allowed.
-Two consecutive failures trigger a fresh group test and ordered fallback to the
+Two consecutive failures trigger a fresh group test. By default fallback takes the
 first responding peer in group order. Exhausted core crash recovery also tries
 fallback. If no peer responds, show a failure and retry while the user still
 wants a connection; port conflicts retain their explicit user fix.
@@ -2362,6 +2374,7 @@ is in one list or the other).
 | | Concurrency | 32 |
 | Connection | Switch servers without restarting | On |
 | | Automatically select a working server | Off |
+| | Prefer stable servers | Off |
 | | Switch conditions: delay over (ms); download under (KB/s) for (min) (section 9.7) | Off; 1000 ms; 100 KB/s for 2 min |
 | | If TUN fails: Keep local proxy running / Stop connection | Keep local proxy running |
 | | Kill switch (section 9.8) | Off |

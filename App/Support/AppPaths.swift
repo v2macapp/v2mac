@@ -124,7 +124,7 @@ enum Prefs {
         case .proxy: ["proxyPort", "allowLAN", "proxyUsername", "proxyClientsRoute", "proxyClientsKeepVia", "systemProxy"]
         case .routing: ["routingMode", "unmatchedRoute", "scenes"]
         case .connection:
-            ["liveSwitch", "autoSelectServer", "switchOnDelay", "switchDelayMs", "switchOnSlowSpeed", "switchSpeedKBps",
+            ["liveSwitch", "autoSelectServer", "preferStableServers", "switchOnDelay", "switchDelayMs", "switchOnSlowSpeed", "switchSpeedKBps",
              "switchSpeedMinutes", "tunFailurePolicy", "killSwitch", "killSwitchBlocksLAN", "detectSignIn", "allowInsecure", "checkExit", "menuBarCountry",
              "menuBarSpeed", "fragmentEnabled", "fragmentPackets", "fragmentLength", "fragmentInterval", "noiseEnabled",
              "noisePacket", "noiseDelay", "dnsEnabled", "dnsServers", "dnsQueryStrategy", "outboundInterface",
@@ -178,6 +178,7 @@ enum Prefs {
             "speedTestURL": Prefs.defaultSpeedURL,
             "liveSwitch": true,
             "autoSelectServer": false,
+            "preferStableServers": false,
             "switchOnDelay": false,
             "switchDelayMs": 1000,
             "switchOnSlowSpeed": false,
@@ -377,6 +378,7 @@ enum Prefs {
     static var liveSwitch: Bool { defaults.bool(forKey: "liveSwitch") }
 
     static var autoSelectServer: Bool { defaults.bool(forKey: "autoSelectServer") }
+    static var preferStableServers: Bool { defaults.bool(forKey: "preferStableServers") }
 
     /// Spec 9.7, conditions: switch when two checks in a row answer slower than this (ms).
     static var switchDelayLimit: Int? {

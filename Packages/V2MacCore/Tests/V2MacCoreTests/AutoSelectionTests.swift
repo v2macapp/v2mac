@@ -68,6 +68,63 @@ import Testing
         #expect(policy.choose(results: [.init(id: first, outcome: .timeout)], currentID: current,
                               reason: .fallback, now: now) == nil)
     }
+
+    @Test func stabilityRanksOnlyFreshRespondersAndPreservesManualChoice() {
+        let results = [LatencyResult(id: current, outcome: .timeout),
+                       LatencyResult(id: first, outcome: .ok(ms: 250)),
+                       LatencyResult(id: fastest, outcome: .ok(ms: 60))]
+        var unreliable = ServerHistory()
+        unreliable.recordProbe(.timeout)
+        unreliable.recordProbe(.ok(ms: 60))
+        var reliable = ServerHistory()
+        reliable.recordProbe(.ok(ms: 250))
+        reliable.recordPacketLoss(10)
+        let histories = [first: reliable, fastest: unreliable, current: ServerHistory()]
+        var policy = AutoSelectionPolicy()
+        #expect(policy.choose(results: results, currentID: current, reason: .initial, now: now, histories: histories) == first)
+        policy.selectManually()
+        #expect(policy.choose(results: results, currentID: current, reason: .initial, now: now, histories: histories) == nil)
+        #expect(policy.choose(results: Array(results.reversed()), currentID: current,
+                              reason: .fallback, now: now, histories: histories) == first)
+    }
+
+    @Test func stabilityUsesRecentDelayAndSpeedWithoutOverridingSwitchThresholds() {
+        var policy = AutoSelectionPolicy()
+        let results = [LatencyResult(id: current, outcome: .ok(ms: 140)),
+                       LatencyResult(id: first, outcome: .ok(ms: 130)),
+                       LatencyResult(id: fastest, outcome: .ok(ms: 30))]
+        var fastDownload = ServerHistory()
+        fastDownload.recordSpeed(.ok(bytesPerSecond: 80_000))
+        var slow = ServerHistory()
+        slow.recordProbe(.ok(ms: 800))
+        let histories = [first: fastDownload, fastest: slow]
+        #expect(policy.choose(results: results, currentID: current, reason: .initial, now: now, histories: histories) == first)
+        #expect(policy.choose(results: results, currentID: current, reason: .faster, now: now, histories: histories) == nil)
+    }
+
+    @Test func historyKeepsBoundedMeasurementsAndDropsErrorDetails() throws {
+        var history = ServerHistory()
+        history.recordProbe(.timeout)
+        history.recordSpeed(.ok(bytesPerSecond: 100))
+        history.recordPacketLoss(10)
+        for _ in 0..<19 { history.recordProbe(.ok(ms: 120)) }
+        history.recordProbe(.timeout)
+        history.recordProbe(.invalid("not for storage"))
+        for _ in 0..<4 {
+            history.recordSpeed(.ok(bytesPerSecond: 200))
+            history.recordPacketLoss(0)
+        }
+        history.recordSpeed(.failed)
+        history.recordPacketLoss(5)
+        #expect(history.delays.count == 20)
+        #expect(history.failures == 1)
+        #expect(history.meanDelay == 120)
+        #expect(history.meanSpeed == 160)
+        #expect(history.packetLoss == 0.1)
+        let encoded = try JSONEncoder().encode(history)
+        #expect(!String(decoding: encoded, as: UTF8.self).contains("not for storage"))
+        #expect(try JSONDecoder().decode(ServerHistory.self, from: encoded) == history)
+    }
 }
 
 @Suite struct ProxyHealthProbeTests {

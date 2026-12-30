@@ -22,7 +22,7 @@ final class LatencyService {
     }
 
     private let container: ModelContainer
-    private let store: LatencyStore
+    let store: LatencyStore
     private var task: Task<Void, Never>?
     @ObservationIgnored private var queue: [@MainActor (Int) async -> Void] = []
     /// Bumped by `cancel`, so results arriving late from a stopped run change nothing.
@@ -189,7 +189,8 @@ final class LatencyService {
     }
 
     private func record(_ result: LatencyResult, kind: String, expectsSpeed: Bool = false, generation: Int) async {
-        try? await store.apply(id: result.id, outcome: result.outcome, kind: kind)
+        guard generation == self.generation else { return }
+        _ = try? await store.apply(id: result.id, outcome: result.outcome, kind: kind)
         guard generation == self.generation else { return }
         settle(result.id, in: &delayPending)
         testingIDs = Set(delayPending.keys)
@@ -206,6 +207,7 @@ final class LatencyService {
     }
 
     private func recordSpeed(_ result: SpeedResult, generation: Int) async {
+        guard generation == self.generation else { return }
         try? await store.applySpeed(id: result.id, outcome: result.outcome)
         guard generation == self.generation else { return }
         settle(result.id, in: &speedPending)
@@ -220,7 +222,7 @@ final class LatencyService {
     }
 
     private func recordNotApplicable(_ id: UUID, generation: Int) async {
-        try? await store.apply(id: id, outcome: nil, kind: "tcp")
+        _ = try? await store.apply(id: id, outcome: nil, kind: "tcp")
         guard generation == self.generation else { return }
         settle(id, in: &delayPending)
         testingIDs = Set(delayPending.keys)

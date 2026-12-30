@@ -114553,6 +114553,994 @@
           }
         }
       }
+    },
+    "Reliability history" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجل الاستقرار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuverlässigkeitsverlauf"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سابقهٔ پایداری"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique de fiabilité"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "တည်ငြိမ်မှု မှတ်တမ်း"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico de fiabilidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История стабильности"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kararlılık geçmişi"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استحکام کی تاریخ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lịch sử độ ổn định"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稳定性历史记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "穩定性記錄"
+          }
+        }
+      }
+    },
+    "HTTP failures" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمليات التحقق الفاشلة عبر HTTP"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagene HTTP-Tests"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بررسی‌های ناموفق HTTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échecs HTTP"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "မအောင်မြင်သော HTTP စစ်ဆေးမှုများ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falhas HTTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбои HTTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başarısız HTTP kontrolleri"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ناکام HTTP جانچیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lỗi HTTP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP 失败次数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTP 失敗次數"
+          }
+        }
+      }
+    },
+    "%lld / %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        }
+      }
+    },
+    "Average delay" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسط التأخير"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittlere Latenz"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میانگین تأخیر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latence moyenne"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပျမ်းမျှ ကြန့်ကြာချိန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latência média"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средняя задержка"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortalama gecikme"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اوسط تاخیر"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Độ trễ trung bình"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均延迟"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均延遲"
+          }
+        }
+      }
+    },
+    "Average download" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسط سرعة التنزيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittlere Downloadrate"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میانگین سرعت دانلود"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débit descendant moyen"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပျမ်းမျှ ဒေါင်းလုဒ်အမြန်နှုန်း"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidade média de transferência"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средняя скорость загрузки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortalama indirme hızı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ڈاؤن لوڈ کی اوسط رفتار"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ tải xuống trung bình"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均下载速度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均下載速度"
+          }
+        }
+      }
+    },
+    "ICMP packet loss" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فقدان حزم ICMP"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ICMP-Paketverlust"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتلاف بسته‌های ICMP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perte de paquets ICMP"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ICMP ပက်ကတ်ဆုံးရှုံးမှု"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perda de pacotes ICMP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потеря пакетов ICMP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ICMP paket kaybı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ICMP پیکٹ کا ضیاع"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tỷ lệ mất gói ICMP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ICMP 丢包率"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ICMP 封包遺失率"
+          }
+        }
+      }
+    },
+    "Up to 20 HTTP checks, 5 speed tests and 5 ping tests, stored on this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُحفظ على هذا الـ Mac ما يصل إلى 20 فحص HTTP و5 اختبارات للسرعة و5 اختبارات ping."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Mac werden bis zu 20 HTTP-Prüfungen, 5 Geschwindigkeits- und 5 Ping-Tests gespeichert."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نتایج حداکثر ۲۰ بررسی HTTP، ۵ تست سرعت و ۵ تست پینگ روی این مک ذخیره می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce Mac conserve jusqu’à 20 vérifications HTTP, 5 tests de débit et 5 tests de ping."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤ Mac တွင် HTTP စစ်ဆေးမှု ၂၀ ကြိမ်၊ အမြန်နှုန်းစမ်းသပ်မှု ၅ ကြိမ်နှင့် ping စမ်းသပ်မှု ၅ ကြိမ်အထိ သိမ်းထားသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este Mac guarda até 20 verificações HTTP, 5 testes de velocidade e 5 testes de ping."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом Mac хранятся результаты до 20 проверок HTTP, 5 тестов скорости и 5 тестов пинга."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’te en fazla 20 HTTP kontrolü, 5 hız testi ve 5 ping testi saklanır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس Mac پر زیادہ سے زیادہ 20 HTTP جانچوں، 5 رفتار کے ٹیسٹ اور 5 پنگ ٹیسٹ کے نتائج محفوظ رہتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy Mac này lưu tối đa 20 lần kiểm tra HTTP, 5 lần đo tốc độ và 5 lần thử ping."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这台 Mac 上最多保存 20 次 HTTP 检查、5 次测速和 5 次 ping 测试的结果。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在這台 Mac 上最多儲存 20 次 HTTP 檢查、5 次測速和 5 次 ping 測試的結果。"
+          }
+        }
+      }
+    },
+    "Test Packet Loss" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختبار فقدان الحزم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketverlust testen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تست اتلاف بسته"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester la perte de paquets"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ပက်ကတ်ဆုံးရှုံးမှု စမ်းသပ်ရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testar a perda de pacotes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить потерю пакетов"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket kaybını test et"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکٹ کے ضیاع کی جانچ کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra mất gói"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "测试丢包率"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測試封包遺失率"
+          }
+        }
+      }
+    },
+    "Sends 10 IPv4 pings directly from this Mac. Some servers block pings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل 10 طلبات ping عبر IPv4 مباشرةً من هذا الـ Mac. تحظر بعض الخوادم هذه الطلبات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet 10 IPv4-Pings direkt von diesem Mac. Manche Server blockieren Pings."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "۱۰ پینگ IPv4 مستقیماً از این مک ارسال می‌شود. بعضی از سرورها پینگ را مسدود می‌کنند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie 10 pings IPv4 directement depuis ce Mac. Certains serveurs bloquent les pings."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ဤ Mac မှ IPv4 ping ၁၀ ကြိမ် တိုက်ရိုက်ပို့သည်။ အချို့ဆာဗာများက ping ကို ပိတ်ထားသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia 10 pings IPv4 diretamente deste Mac. Alguns servidores bloqueiam os pings."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет 10 пинг-запросов по IPv4 напрямую с этого Mac. Некоторые серверы блокируют пинг."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrudan bu Mac’ten 10 IPv4 ping isteği gönderir. Bazı sunucular ping isteklerini engeller."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ اس Mac سے براہ راست 10 IPv4 پنگ بھیجتا ہے۔ کچھ سرور پنگ کو روک دیتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi trực tiếp 10 yêu cầu ping IPv4 từ máy Mac này. Một số máy chủ chặn ping."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从这台 Mac 直接发送 10 次 IPv4 ping。部分服务器会阻止 ping。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從這台 Mac 直接傳送 10 次 IPv4 ping。部分伺服器會封鎖 ping。"
+          }
+        }
+      }
+    },
+    "Could not complete the IPv4 ping test." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر إكمال اختبار ping عبر IPv4."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der IPv4-Ping-Test konnte nicht abgeschlossen werden."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تست پینگ IPv4 کامل نشد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de terminer le test de ping IPv4."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPv4 ping စမ်းသပ်မှု မပြီးဆုံးနိုင်ပါ။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível concluir o teste de ping IPv4."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось завершить проверку пинга по IPv4."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPv4 ping testi tamamlanamadı."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPv4 پنگ ٹیسٹ مکمل نہیں ہو سکا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể hoàn tất kiểm tra ping IPv4."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法完成 IPv4 ping 测试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法完成 IPv4 ping 測試。"
+          }
+        }
+      }
+    },
+    "Prefer stable servers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيل الخوادم المستقرة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabile Server bevorzugen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اولویت با سرورهای پایدار"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privilégier les serveurs stables"
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "တည်ငြိမ်သော ဆာဗာများကို ဦးစားပေးရန်"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferir servidores estáveis"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предпочитать стабильные серверы"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kararlı sunucuları tercih et"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مستحکم سرورز کو ترجیح دیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ưu tiên máy chủ ổn định"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先选择稳定的服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "優先選擇穩定的伺服器"
+          }
+        }
+      }
+    },
+    "Checks the connection every 30 seconds. When choosing a server, favors those with fewer failed HTTP checks, then compares delay and download speed. Only servers that respond now qualify." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتحقق من الاتصال كل 30 ثانية. عند اختيار خادم، يفضّل الخوادم ذات العدد الأقل من فحوص HTTP الفاشلة ثم يقارن التأخير وسرعة التنزيل. يقتصر الاختيار على الخوادم التي تستجيب الآن."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüft die Verbindung alle 30 Sekunden. Bevorzugt Server mit weniger fehlgeschlagenen HTTP-Prüfungen und vergleicht dann Latenz und Downloadrate. Nur Server, die jetzt antworten, kommen infrage."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال را هر ۳۰ ثانیه بررسی می‌کند. هنگام انتخاب، سرورهای با بررسی‌های ناموفق کمتر HTTP اولویت دارند. سپس تأخیر و سرعت دانلود مقایسه می‌شود. فقط سرورهایی که اکنون پاسخ می‌دهند در نظر گرفته می‌شوند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifie la connexion toutes les 30 secondes. Privilégie les serveurs qui échouent le moins souvent aux vérifications HTTP, puis compare la latence et le débit descendant. Seuls les serveurs qui répondent maintenant sont retenus."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ချိတ်ဆက်မှုကို စက္ကန့် ၃၀ တိုင်း စစ်ဆေးသည်။ ဆာဗာရွေးရာတွင် HTTP စစ်ဆေးမှု မအောင်မြင်သည့်အကြိမ် နည်းသောဆာဗာကို ဦးစားပေးပြီး ကြန့်ကြာချိန်နှင့် ဒေါင်းလုဒ်အမြန်နှုန်းကို နှိုင်းယှဉ်သည်။ ယခုတုံ့ပြန်သော ဆာဗာများကိုသာ ရွေးသည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica a ligação a cada 30 segundos. Dá prioridade aos servidores com menos falhas nas verificações HTTP e depois compara a latência e a velocidade de transferência. Só considera os servidores que respondem agora."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверяет соединение каждые 30 секунд. Предпочитает серверы с меньшей долей неудачных проверок HTTP, затем сравнивает задержку и скорость загрузки. Учитываются только серверы, которые отвечают сейчас."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantıyı 30 saniyede bir kontrol eder. HTTP kontrollerinde daha az hata veren sunuculara öncelik verir, ardından gecikme ve indirme hızını karşılaştırır. Yalnızca şu anda yanıt veren sunucular değerlendirilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ہر 30 سیکنڈ بعد کنکشن کی جانچ ہوتی ہے۔ انتخاب میں ایسے سرورز کو ترجیح دی جاتی ہے جن کی HTTP جانچ کم بار ناکام ہوئی ہو، پھر تاخیر اور ڈاؤن لوڈ کی رفتار کا موازنہ کیا جاتا ہے۔ صرف ابھی جواب دینے والے سرورز منتخب ہو سکتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra kết nối mỗi 30 giây. Ưu tiên máy chủ có tỷ lệ kiểm tra HTTP thất bại thấp, sau đó so sánh độ trễ và tốc độ tải xuống. Chỉ xét các máy chủ đang phản hồi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每 30 秒检查一次连接。优先选择 HTTP 检查失败率较低的服务器，再比较延迟和下载速度。仅考虑当前有响应的服务器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每 30 秒檢查一次連線。優先選擇 HTTP 檢查失敗率較低的伺服器，再比較延遲和下載速度。只考慮目前有回應的伺服器。"
+          }
+        }
+      }
+    },
+    "Switch servers after two slow checks in a row or sustained slow downloads. Idle connections never count as slow. These conditions also apply to a server you picked yourself." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبدّل الخادم بعد فحصين بطيئين متتاليين أو عند استمرار بطء التنزيل. لا تُعدّ الاتصالات الخاملة بطيئة. تنطبق هذه الشروط أيضًا على الخوادم التي تختارها بنفسك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechselt den Server nach zwei langsamen Prüfungen in Folge oder anhaltend langsamen Downloads. Inaktive Verbindungen gelten nie als langsam. Das gilt auch für selbst gewählte Server."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پس از دو بررسی کند پیاپی یا کندی مداوم دانلود، سرور عوض می‌شود. اتصال بدون ترافیک کُند محسوب نمی‌شود. این شرایط برای سروری که خودتان انتخاب کرده‌اید هم اعمال می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change de serveur après deux réponses lentes consécutives ou si les téléchargements restent lents. Une connexion inactive ne compte jamais comme lente. Ces conditions s’appliquent aussi aux serveurs choisis manuellement."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "နှစ်ကြိမ်ဆက်တိုက် တုံ့ပြန်မှုနှေးလျှင် သို့မဟုတ် ဒေါင်းလုဒ်ဆက်တိုက်နှေးနေလျှင် ဆာဗာပြောင်းသည်။ အသုံးမပြုသည့် ချိတ်ဆက်မှုကို နှေးသည်ဟု မယူဆပါ။ မိမိရွေးထားသော ဆာဗာတွင်လည်း ဤသတ်မှတ်ချက်များ အကျုံးဝင်သည်။"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muda de servidor após duas respostas lentas consecutivas ou se as transferências continuarem lentas. As ligações inativas nunca contam como lentas. Estas condições aplicam-se também aos servidores escolhidos manualmente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Меняет сервер после двух медленных ответов подряд или при длительной низкой скорости загрузки. Простаивающее соединение не считается медленным. Условия действуют и для серверов, выбранных вручную."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art arda iki yavaş yanıt alındığında veya indirme hızı uzun süre düşük kaldığında sunucuyu değiştirir. Boştaki bağlantılar yavaş sayılmaz. Bu koşullar elle seçtiğiniz sunucular için de geçerlidir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لگاتار دو سست جوابات یا مسلسل سست ڈاؤن لوڈ پر سرور بدلیں۔ غیر فعال کنکشن کو سست نہیں سمجھا جاتا۔ یہ شرائط آپ کے منتخب کردہ سرور پر بھی لاگو ہوتی ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi máy chủ sau hai lần kiểm tra chậm liên tiếp hoặc khi tốc độ tải xuống thấp kéo dài. Kết nối không hoạt động không bị tính là chậm. Các điều kiện này cũng áp dụng cho máy chủ bạn chọn thủ công."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续两次响应缓慢或下载速度持续过低时切换服务器。空闲连接不会被判定为缓慢。手动选择的服务器也适用这些条件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續兩次回應緩慢或下載速度持續過低時切換伺服器。閒置連線不會被判定為緩慢。手動選擇的伺服器也適用這些條件。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

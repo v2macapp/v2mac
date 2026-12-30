@@ -43,7 +43,8 @@ final class ConnectionController {
     /// The network changed or nothing passes: it may want a sign-in first (spec 9.11).
     @ObservationIgnored var onTrouble: @MainActor () -> Void = {}
     @ObservationIgnored var automaticCandidates: @MainActor (UUID) -> [ActiveServer] = { _ in [] }
-    @ObservationIgnored var onAutomaticResults: @MainActor ([LatencyResult]) async -> Void = { _ in }
+    @ObservationIgnored var onAutomaticResults: @MainActor ([LatencyResult]) async -> [UUID: ServerHistory]? = { _ in nil }
+    @ObservationIgnored var onLiveProbe: @MainActor (UUID, LatencyOutcome) async -> Void = { _, _ in }
     private(set) var isSelectingAutomatically = false
     private(set) var healthFailed = false
     @ObservationIgnored private var selectionTask: Task<[LatencyResult], Never>?
@@ -579,14 +580,15 @@ final class ConnectionController {
                selection == .fallback || selection == .degraded || !self.selectionPolicy.manualOverride {
                 self.isSelectingAutomatically = true
                 let candidates = self.automaticCandidates(server.id)
-                let results = await self.measureCandidates(candidates, activeID: server.id)
+                let (results, histories) = await self.measureCandidates(candidates, activeID: server.id)
                 guard self.commandGeneration == generation, self.userWantsRunning else { return }
                 self.isSelectingAutomatically = false
-                if let id = self.selectionPolicy.choose(results: results, currentID: server.id, reason: selection, now: .now),
+                if let id = self.selectionPolicy.choose(results: results, currentID: server.id, reason: selection,
+                                                        now: .now, histories: histories),
                    let chosen = self.automaticCandidates(server.id).first(where: { $0.id == id }) {
                     target = chosen
                     self.selectionPolicy.didSwitch(at: .now)
-                    self.logs.append("[v2mac] Automatically selected \(chosen.name) using real response delay")
+                    self.logs.append("[v2mac] Automatically selected \(chosen.name) using \(histories == nil ? "real response delay" : "reliability history")")
                     self.setActive(chosen)
                 } else if selection == .degraded {
                     // Nothing better answered: the connection stays as it is.
@@ -612,7 +614,7 @@ final class ConnectionController {
         }
     }
 
-    private func measureCandidates(_ candidates: [ActiveServer], activeID: UUID) async -> [LatencyResult] {
+    private func measureCandidates(_ candidates: [ActiveServer], activeID: UUID) async -> ([LatencyResult], [UUID: ServerHistory]?) {
         let tester = RealDelayTester(executable: executable(), assetDirectory: assetDirectory,
                                      options: Prefs.latencyOptions, outboundInterface: testInterface,
                                      dialer: Prefs.dialer, allowInsecure: Prefs.allowInsecure)
@@ -625,16 +627,16 @@ final class ConnectionController {
         }
         selectionTask = task
         let results = await task.value
-        guard !task.isCancelled else { return [] }
+        guard !task.isCancelled else { return ([], nil) }
         // Subscriptions or editing can replace/remove a config while its request is in flight.
         let current = automaticCandidates(activeID)
         let validIDs = Set(current.filter { candidate in
             candidates.contains { $0.id == candidate.id && $0.kind == candidate.kind && $0.config == candidate.config }
         }.map(\.id))
         let validResults = results.filter { validIDs.contains($0.id) }
-        await onAutomaticResults(validResults)
+        let histories = await onAutomaticResults(validResults)
         let byID = Dictionary(uniqueKeysWithValues: validResults.map { ($0.id, $0) })
-        return current.compactMap { byID[$0.id] }
+        return (current.compactMap { byID[$0.id] }, histories)
     }
 
     private func startHealthChecks() {
@@ -658,6 +660,8 @@ final class ConnectionController {
                     url: Prefs.latencyOptions.url, timeout: Prefs.latencyOptions.timeout
                 )
                 guard !Task.isCancelled, commandGeneration == generation else { return }
+                await onLiveProbe(server.id, outcome)
+                guard !Task.isCancelled, commandGeneration == generation else { return }
                 let needsFallback = selectionPolicy.recordHealth(outcome)
                 healthFailed = needsFallback
                 if case .ok = outcome, localError == Self.noWorkingServer { localError = nil }
@@ -675,12 +679,13 @@ final class ConnectionController {
                 guard !selectionPolicy.manualOverride, Date.now >= nextOptimization, !ProcessInfo.processInfo.isLowPowerModeEnabled else { continue }
                 nextOptimization = Date.now.addingTimeInterval(180)
                 let candidates = automaticCandidates(server.id)
-                var results = await measureCandidates(candidates, activeID: server.id)
+                let (measured, histories) = await measureCandidates(candidates, activeID: server.id)
                 guard !Task.isCancelled, commandGeneration == generation else { return }
                 // Use the response from the actual live connection for the hysteresis comparison.
-                results.removeAll { $0.id == server.id }
+                var results = measured.filter { $0.id != server.id }
                 results.append(LatencyResult(id: server.id, outcome: outcome))
-                if let id = selectionPolicy.choose(results: results, currentID: server.id, reason: .faster, now: .now),
+                if let id = selectionPolicy.choose(results: results, currentID: server.id, reason: .faster,
+                                                   now: .now, histories: histories),
                    let chosen = automaticCandidates(server.id).first(where: { $0.id == id }) {
                     selectionPolicy.didSwitch(at: .now)
                     setActive(chosen)

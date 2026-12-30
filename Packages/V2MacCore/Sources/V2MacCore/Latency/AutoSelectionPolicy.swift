@@ -1,6 +1,6 @@
 import Foundation
 
-/// Decisions use only fresh HTTP response measurements, never persisted delays or TCP pings.
+/// Only a fresh HTTP response qualifies. Optional history ranks the qualifying peers.
 public struct AutoSelectionPolicy: Sendable {
     /// `degraded`: a switch condition the user set was met (spec 9.7, conditions); the
     /// fastest other server that answers is taken.
@@ -49,9 +49,10 @@ public struct AutoSelectionPolicy: Sendable {
         consecutiveSlow = 0
     }
 
-    /// `results` is in group order; fallback takes the first responding peer in that order.
+    /// With history off, fallback takes the first responding peer in group order.
     public mutating func choose(
-        results: [LatencyResult], currentID: UUID, reason: Reason, now: Date
+        results: [LatencyResult], currentID: UUID, reason: Reason, now: Date,
+        histories: [UUID: ServerHistory]? = nil
     ) -> UUID? {
         unavailableUntil = unavailableUntil.filter { $0.value > now }
         if reason == .fallback || reason == .degraded {
@@ -64,7 +65,15 @@ public struct AutoSelectionPolicy: Sendable {
             guard unavailableUntil[result.id] == nil, case .ok(let ms) = result.outcome, ms > 0 else { return nil }
             return (result.id, ms)
         }
-        let candidate = reason == .fallback ? responding.first : responding.min { $0.ms < $1.ms }
+        let candidate: (id: UUID, ms: Int)?
+        if let histories {
+            candidate = responding.min {
+                (histories[$0.id] ?? ServerHistory()).rank(liveDelay: $0.ms) <
+                (histories[$1.id] ?? ServerHistory()).rank(liveDelay: $1.ms)
+            }
+        } else {
+            candidate = reason == .fallback ? responding.first : responding.min { $0.ms < $1.ms }
+        }
         guard let candidate, candidate.id != currentID else { return nil }
         if reason == .faster {
             guard let current = responding.first(where: { $0.id == currentID }),

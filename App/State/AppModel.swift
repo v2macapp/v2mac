@@ -186,10 +186,19 @@ final class AppModel {
             Dictionary(uniqueKeysWithValues: targets.map { t in (t, viaProfiles(t).compactMap { p in p.runnable.map { ViaServer(config: $0.config, kind: $0.kind) } }) })
         }
         connection.viaServerNames = { target in viaProfiles(target).map(\.name) }
-        let latencyStore = LatencyStore(modelContainer: container)
+        let latencyStore = latency.store
         connection.onAutomaticResults = { results in
-            for result in results { try? await latencyStore.apply(id: result.id, outcome: result.outcome, kind: "real") }
+            var histories: [UUID: ServerHistory]?
+            if Prefs.preferStableServers { histories = [:] }
+            for result in results {
+                let history = try? await latencyStore.apply(id: result.id, outcome: result.outcome, kind: "real")
+                histories?[result.id] = history
+            }
             try? await latencyStore.flush()
+            return histories
+        }
+        connection.onLiveProbe = { id, outcome in
+            try? await latencyStore.recordLiveProbe(id: id, outcome: outcome)
         }
         let routes: () -> [FetchRoute] = {
             NetworkPolicy.routes(proxyPort: connection.isRunning ? connection.port : nil,
@@ -916,10 +925,10 @@ final class AppModel {
         await latency.beforeTesting(targets.flatMap { KillSwitch.hosts(in: $0.config, kind: $0.kind) })
         let collector = AutomaticLatencyResults()
         await latency.tester(options: Prefs.latencyOptions).run(targets) { await collector.append($0) }
-        let store = LatencyStore(modelContainer: container)
+        let store = latency.store
         var answered: [(id: UUID, ms: Int)] = []
         for result in await collector.results {
-            try? await store.apply(id: result.id, outcome: result.outcome, kind: "real")
+            _ = try? await store.apply(id: result.id, outcome: result.outcome, kind: "real")
             if case .ok(let ms) = result.outcome { answered.append((result.id, ms)) }
         }
         try? await store.flush()

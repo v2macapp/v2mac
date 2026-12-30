@@ -1,6 +1,7 @@
 import CoreImage.CIFilterBuiltins
 import SwiftData
 import SwiftUI
+import V2MacCore
 
 struct InspectorView: View {
     @Environment(AppModel.self) private var model
@@ -204,6 +205,87 @@ private struct InspectorPerformance: View {
         Button(isTesting ? "Testing…" : "Test Now", systemImage: "speedometer") { model.testReal([profile.id]) }
             .disabled(isTesting)
             .frame(maxWidth: .infinity)
+        DisclosureGroup("Reliability history") {
+            let history = profile.history
+            if !history.delays.isEmpty {
+                LabeledContent("HTTP failures") {
+                    Text("\(history.failures) / \(history.delays.count)")
+                }
+                if let ms = history.meanDelay {
+                    LabeledContent("Average delay") { Text("\(ms) ms") }
+                }
+                // The last twenty checks in time order, latest on the right.
+                HStack(alignment: .bottom, spacing: 3) {
+                    let peak = max(history.delays.compactMap { $0 }.max() ?? 0, 50)
+                    ForEach(0..<20, id: \.self) { index in
+                        let delay = index < history.delays.count ? history.delays[index] : nil
+                        Capsule()
+                            .fill(index >= history.delays.count ? Color.secondary.opacity(0.15) : delay == nil ? Color.red : Color.accentColor)
+                            .frame(height: max(3, 24 * CGFloat(delay ?? 0) / CGFloat(peak)))
+                    }
+                }
+                .accessibilityHidden(true)
+            }
+            if let speed = history.meanSpeed {
+                LabeledContent("Average download", value: Format.rate(speed))
+            }
+            if let loss = history.packetLoss {
+                LabeledContent("ICMP packet loss") { Text(loss, format: .percent) }
+            }
+            Text("Up to 20 HTTP checks, 5 speed tests and 5 ping tests, stored on this Mac.")
+                .font(.caption).foregroundStyle(.secondary)
+            if profile.kind == .outbound, !profile.address.isEmpty, profile.chainHopID == nil {
+                ServerPingTest(id: profile.id, host: profile.address, fingerprint: profile.fingerprint)
+                    .id(profile.id)
+            }
+        }
+    }
+}
+
+private struct ServerPingTest: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage("killSwitch") private var killSwitch = false
+    @AppStorage("upstreamEnabled") private var upstream = false
+    @State private var testing = false
+    @State private var failed = false
+    let id: UUID
+    let host: String
+    let fingerprint: String
+
+    private var allowed: Bool { !killSwitch && !upstream && model.connection.killSwitch.state == .off }
+
+    var body: some View {
+        if allowed {
+            Button(testing ? "Stop" : "Test Packet Loss", systemImage: testing ? "stop.circle" : "waveform.path.ecg") {
+                testing.toggle()
+            }
+            .task(id: testing) { if testing { await run() } }
+            .onDisappear { testing = false }
+            Text("Sends 10 IPv4 pings directly from this Mac. Some servers block pings.")
+                .font(.caption).foregroundStyle(.secondary)
+            if failed { Text("Could not complete the IPv4 ping test.").font(.caption).foregroundStyle(.orange) }
+        }
+    }
+
+    private func run() async {
+        failed = false
+        defer { if !Task.isCancelled { testing = false } }
+        guard allowed, let interface = model.connection.testInterface ?? NetworkInterfaces.primary(),
+              let address = await KillSwitch.addresses(of: [host]).first(where: { !$0.contains(":") }) else {
+            failed = true
+            return
+        }
+        var missed = 0
+        for _ in 0..<ServerHistory.pingsPerTest {
+            guard !Task.isCancelled, allowed, let profile = model.profile(id: id),
+                  profile.fingerprint == fingerprint, profile.chainHopID == nil else { return }
+            let start = ContinuousClock.now
+            if await ICMPPing.ping(address, interface: interface, timeout: 1) == nil { missed += 1 }
+            try? await Task.sleep(until: start + .seconds(1))
+        }
+        guard !Task.isCancelled, allowed else { return }
+        do { try await model.latency.store.recordPacketLoss(id: id, fingerprint: fingerprint, missed: missed) }
+        catch { failed = true }
     }
 }
 
