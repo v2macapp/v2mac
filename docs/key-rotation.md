@@ -52,3 +52,27 @@ Nothing can be signed for copies in the field any more. In-app updates stop; not
 A copy that never ran a build with the new key keeps only the old one. After the switch it reports
 "not signed" for every update and never installs one. The fix is a manual install of the current DMG.
 Keep the dual-key window (planned rotation, step 2) at least one release long.
+
+## Notarizing the app DMGs
+
+Release CI can use a Developer ID Application identity in the existing signing certificate
+secrets and an App Store Connect team API key. Configure the following GitHub Actions
+secrets together. Never commit the certificate or key.
+
+| Secret | Value |
+|---|---|
+| `SIGNING_CERT_P12`, `SIGNING_CERT_PASSWORD` | Base64 PKCS#12 with the Developer ID Application identity and its export password |
+| `NOTARY_KEY_P8` | Base64 of the team's private .p8 key |
+| `NOTARY_KEY_ID` | App Store Connect key ID |
+| `NOTARY_ISSUER` | Team issuer ID |
+
+Keep the same signing team as the installed helper. Missing or partial notary credentials
+have different outcomes. With all three notary secrets unset the existing signing workflow
+continues. With any set, CI requires all three and a Developer ID Application identity.
+Both tag and manual builds then submit each signed DMG to Apple, wait for acceptance,
+staple the ticket and validate it before computing checksums and signing the update.
+A manual run does not publish a GitHub release. For a local build use `SIGN_IDENTITY`
+and `NOTARY_PROFILE` as described in `Scripts/make-dmg.sh`.
+
+Before announcing notarization, test each downloaded DMG on a clean Mac with quarantine
+intact. The V2Mac update signature and the separate plugin catalog signature remain required.

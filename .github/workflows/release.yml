@@ -56,6 +56,9 @@ jobs:
           # lets Shortcuts run the app's actions; without it the app is ad-hoc signed and they fail.
           SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
           SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
         run: |
           # Without the signature, every installed copy would refuse this release as an update.
           if [[ -z "$UPDATE_SIGNING_KEY" && "$GITHUB_REF_TYPE" == "tag" ]]; then
@@ -75,6 +78,19 @@ jobs:
             [[ -n "$SIGN_IDENTITY" ]] || { echo "::error::SIGNING_CERT_P12 holds no code signing identity"; exit 1; }
           else
             echo "::warning::SIGNING_CERT_P12 is not set: ad-hoc signed, Shortcuts actions will not run"
+          fi
+          # A partial setup must never silently produce an unnotarized release.
+          if [[ -n "$NOTARY_KEY_P8$NOTARY_KEY_ID$NOTARY_ISSUER" ]]; then
+            : "${NOTARY_KEY_P8:?Missing base64 App Store Connect team key}" "${NOTARY_KEY_ID:?Missing key ID}" "${NOTARY_ISSUER:?Missing issuer ID}"
+            : "${SIGN_IDENTITY:?Notarization needs a Developer ID Application certificate}"
+            security find-identity -v -p codesigning "$KEYCHAIN" | grep -F "$SIGN_IDENTITY" | grep -q 'Developer ID Application:' || {
+              echo "::error::Notarization requires a Developer ID Application identity"; exit 1
+            }
+            NOTARY_KEY_PATH="$(mktemp "$RUNNER_TEMP/notary.XXXXXXXX")"
+            export NOTARY_KEY_PATH
+            trap 'rm -f "$NOTARY_KEY_PATH"' EXIT
+            printf %s "$NOTARY_KEY_P8" | base64 --decode > "$NOTARY_KEY_PATH"
+            unset NOTARY_KEY_P8
           fi
           Scripts/make-dmg.sh
           ARCH=x86_64 Scripts/fetch-core.sh

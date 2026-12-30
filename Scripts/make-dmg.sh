@@ -7,7 +7,8 @@
 #                                           Developer ID signing + notarization
 #
 # Parameters (environment): ARCH (arm64 default, or x86_64), SIGN_IDENTITY (default "-", ad-hoc), NOTARY_PROFILE
-# (a `notarytool store-credentials` profile; skipped when empty), OUT_DIR (default dist).
+# (a `notarytool store-credentials` profile), OUT_DIR (default dist). CI can supply
+# NOTARY_KEY_PATH, NOTARY_KEY_ID and NOTARY_ISSUER instead of a profile.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -67,9 +68,15 @@ hdiutil create -quiet -volname "V2Mac" -srcfolder "$STAGE" -format UDZO -ov "$DM
 
 if [[ "$SIGN_IDENTITY" != "-" ]]; then
   /usr/bin/codesign --force --sign "$SIGN_IDENTITY" --timestamp "$DMG"
-  if [[ -n "$NOTARY_PROFILE" ]]; then
-    xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+  if [[ -n "$NOTARY_PROFILE" || -n "${NOTARY_KEY_PATH:-}" ]]; then
+    if [[ -n "$NOTARY_PROFILE" ]]; then
+      auth=(--keychain-profile "$NOTARY_PROFILE")
+    else
+      auth=(--key "$NOTARY_KEY_PATH" --key-id "${NOTARY_KEY_ID:?}" --issuer "${NOTARY_ISSUER:?}")
+    fi
+    xcrun notarytool submit "$DMG" "${auth[@]}" --wait
     xcrun stapler staple "$DMG"
+    xcrun stapler validate "$DMG"
   fi
 fi
 
