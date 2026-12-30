@@ -18,7 +18,7 @@ actor SubscriptionStore {
 
     /// Appends pasted configs to the one group without a subscription URL, creating it on first use.
     /// Configs the group already has are left alone. Returns the group and how many were new.
-    func addManual(_ parsed: [ParsedProfile], groupName: String) throws -> (groupID: UUID, added: Int) {
+    func addManual(_ parsed: [ParsedProfile], groupName: String, skipped: [SkippedEntry] = []) throws -> (groupID: UUID, added: Int) {
         let all = try modelContext.fetch(FetchDescriptor<ServerGroup>())
         let group: ServerGroup
         if let existing = all.first(where: \.isManual) {
@@ -37,6 +37,7 @@ actor SubscriptionStore {
             nextIndex += 1
             added += 1
         }
+        if added > 0 { group.recordSkipped(skipped) }
         try modelContext.save()
         return (group.id, added)
     }
@@ -128,7 +129,7 @@ actor SubscriptionStore {
         group.webPageURL = m.webPageURL?.absoluteString ?? group.webPageURL
         group.lastUpdatedAt = Date()
         group.lastUpdateViaProxy = viaProxy
-        group.lastSkippedCount = result.skipped.count
+        group.recordSkipped(result.skipped)
         group.lastUpdateError = nil
         return summary
     }

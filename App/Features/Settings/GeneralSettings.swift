@@ -2,6 +2,9 @@ import ServiceManagement
 import SwiftUI
 
 struct GeneralSettings: View {
+    var simple = false
+    @Environment(AppModel.self) private var model
+    @Environment(\.openWindow) private var openWindow
     @AppStorage("reconnectOnLaunch") private var reconnectOnLaunch = true
     @AppStorage("restartOnWakeOrNetwork") private var restartOnWake = true
     @AppStorage("checkAppUpdates") private var checkUpdates = true
@@ -13,6 +16,13 @@ struct GeneralSettings: View {
     var body: some View {
         Form {
             LanguagePicker()
+            if simple {
+                Section("Connection") {
+                    LabeledContent("System Proxy") { SystemProxyToggle(connection: model.connection, showsLabel: false) }
+                    LabeledContent("TUN Mode") { TunToggle(connection: model.connection, showsLabel: false) }
+                    Button("Connection Doctor") { ConnectionDoctor.open(openWindow) }
+                }
+            }
             Toggle("Launch at login", isOn: Binding(get: { loginEnabled }, set: { setLogin($0) }))
             if SMAppService.mainApp.status == .requiresApproval {
                 HStack {
@@ -38,12 +48,16 @@ struct GeneralSettings: View {
             }
             .disabled(!checkUpdates)
             AppUpdateRow().flashTarget("appUpdate")
-            PrivilegedHelperSection()
-            SecretStorageSection()
+            if !simple {
+                PrivilegedHelperSection()
+                SecretStorageSection()
+            }
             BackupSection()
-            DiagnosticsSection()
-            ResetSettingsSection(tab: .general)
-            ResetSettingsSection(tab: nil)
+            if !simple {
+                DiagnosticsSection()
+                ResetSettingsSection(tab: .general)
+                ResetSettingsSection(tab: nil)
+            }
         }
         .formStyle(.grouped)
         .onAppear { loginEnabled = SMAppService.mainApp.status == .enabled }

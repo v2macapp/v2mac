@@ -69,6 +69,7 @@ On macOS 14 and 15 the app uses standard controls in place of Liquid Glass.
 
 ## Features
 
+- **Setup Guide** walks you through adding servers and connecting. Choose Simple or Advanced settings and click the skipped count to see why entries could not be imported.
 - **Reliability history** shows recent failed requests, delay, download speed and optional packet-loss tests. Turn on **Prefer stable servers** to use recent performance when choosing among servers that respond now.
 - **Connection Doctor** checks the local proxy, TUN and kill switch. Test HTTP and DNS through the proxy from the menu bar and retry a failed tunnel.
 - **Protocols:** VLESS (REALITY, XTLS Vision), VMess, Trojan, Shadowsocks, Hysteria2, WireGuard, SOCKS, HTTP and full Xray JSON configs.

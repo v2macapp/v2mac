@@ -117,7 +117,7 @@ final class SubscriptionService {
         } catch SubscriptionError.unrecognisedFormat {
             throw AddSubscriptionError.notAConfig
         }
-        let (groupID, added) = try await store.addManual(result.profiles, groupName: ServerGroup.manualName)
+        let (groupID, added) = try await store.addManual(result.profiles, groupName: ServerGroup.manualName, skipped: result.skipped)
         guard added > 0 else { throw AddSubscriptionError.alreadyAdded }
         onUpdated()
         return groupID

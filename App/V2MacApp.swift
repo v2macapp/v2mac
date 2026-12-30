@@ -189,5 +189,11 @@ struct AppCommands: Commands {
             }
             .keyboardShortcut("i")
         }
+        CommandGroup(before: .help) {
+            Button("Setup Guide") {
+                UserDefaults.standard.set(true, forKey: "showSetupGuide")
+                model.openMainWindow(openWindow)
+            }
+        }
     }
 }

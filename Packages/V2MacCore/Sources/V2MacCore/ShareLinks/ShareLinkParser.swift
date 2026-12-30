@@ -21,7 +21,7 @@ public enum ShareLinkParser {
     public static func parse(_ link: String) throws -> ParsedProfile {
         let trimmed = link.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let scheme = knownScheme(of: trimmed) else {
-            throw LinkSkip(String(localized: "unsupported scheme"))
+            throw LinkSkip(String(localized: "unsupported scheme"), category: .unsupportedProtocol)
         }
         var profile: ParsedProfile
         switch scheme {
@@ -33,7 +33,7 @@ public enum ShareLinkParser {
         case "socks", "socks5": profile = try parseSocks(trimmed)
         case "http", "https": profile = try parseHTTP(trimmed)
         case "wireguard": profile = try parseWireguard(trimmed)
-        default: throw LinkSkip(String(localized: "unsupported scheme"))
+        default: throw LinkSkip(String(localized: "unsupported scheme"), category: .unsupportedProtocol)
         }
         profile.originalLink = trimmed
         return profile
@@ -84,7 +84,7 @@ public enum ShareLinkParser {
         let u = try url(link)
         let address = try u.validatedHost()
         let port = try u.port()
-        guard let id = u.decodedUserinfo, !id.isEmpty else { throw LinkSkip(String(localized: "missing UUID")) }
+        guard let id = u.decodedUserinfo, !id.isEmpty else { throw LinkSkip(String(localized: "missing UUID"), category: .credentials) }
         let stream = try StreamBuilder.build(StreamParams(query: u.query), defaultSecurity: "none")
         let settings = compact([
             "address": .string(address),
@@ -116,7 +116,7 @@ public enum ShareLinkParser {
     private static func parseVmessURL(_ u: RawURL) throws -> ParsedProfile {
         let address = try u.validatedHost()
         let port = try u.port()
-        guard var id = u.decodedUserinfo, !id.isEmpty else { throw LinkSkip(String(localized: "missing UUID")) }
+        guard var id = u.decodedUserinfo, !id.isEmpty else { throw LinkSkip(String(localized: "missing UUID"), category: .credentials) }
         if let colon = id.firstIndex(of: ":") { id = String(id[..<colon]) }
         let stream = try StreamBuilder.build(StreamParams(query: u.query), defaultSecurity: "none")
         let settings: JSONValue = [
@@ -151,9 +151,9 @@ public enum ShareLinkParser {
 
         guard let address = string("add") else { throw LinkSkip(String(localized: "missing server address")) }
         guard let portText = string("port"), let port = Int(portText), (1...65535).contains(port) else {
-            throw LinkSkip(String(localized: "invalid or missing port"))
+            throw LinkSkip(String(localized: "invalid or missing port"), category: .port)
         }
-        guard let id = string("id") else { throw LinkSkip(String(localized: "missing UUID")) }
+        guard let id = string("id") else { throw LinkSkip(String(localized: "missing UUID"), category: .credentials) }
 
         var p = StreamParams()
         p.network = string("net") ?? ""
@@ -198,7 +198,7 @@ public enum ShareLinkParser {
         let u = try url(link)
         let address = try u.validatedHost()
         let port = try u.port()
-        guard let password = u.decodedUserinfo, !password.isEmpty else { throw LinkSkip(String(localized: "missing password")) }
+        guard let password = u.decodedUserinfo, !password.isEmpty else { throw LinkSkip(String(localized: "missing password"), category: .credentials) }
         let stream = try StreamBuilder.build(StreamParams(query: u.query), defaultSecurity: "tls")
         let settings: JSONValue = [
             "address": .string(address),
@@ -230,9 +230,9 @@ public enum ShareLinkParser {
             } else if let b = Base64Tolerant.decodeString(info.removingPercentEncoding ?? info) {
                 decoded = b
             } else {
-                throw LinkSkip(String(localized: "invalid shadowsocks credentials"))
+                throw LinkSkip(String(localized: "invalid shadowsocks credentials"), category: .credentials)
             }
-            guard let colon = decoded.firstIndex(of: ":") else { throw LinkSkip(String(localized: "invalid shadowsocks credentials")) }
+            guard let colon = decoded.firstIndex(of: ":") else { throw LinkSkip(String(localized: "invalid shadowsocks credentials"), category: .credentials) }
             method = String(decoded[..<colon])
             password = String(decoded[decoded.index(after: colon)...])
         } else {
@@ -256,7 +256,7 @@ public enum ShareLinkParser {
             port = try hp.port()
         }
 
-        guard !method.isEmpty, !password.isEmpty else { throw LinkSkip(String(localized: "invalid shadowsocks credentials")) }
+        guard !method.isEmpty, !password.isEmpty else { throw LinkSkip(String(localized: "invalid shadowsocks credentials"), category: .credentials) }
         var params = StreamParams(query: query)
         if let plugin = query["plugin"] { try applyShadowsocksPlugin(plugin, to: &params) }
 
@@ -298,7 +298,7 @@ public enum ShareLinkParser {
                 p.network = "grpc"
                 p.serviceName = options["servicename"] ?? "GunService"
             default:
-                throw LinkSkip(String(localized: "shadowsocks plugin mode \"\(mode)\" is not supported"))
+                throw LinkSkip(String(localized: "shadowsocks plugin mode \"\(mode)\" is not supported"), category: .unsupportedOption)
             }
             p.host = options["host"]
             if options["tls"] != nil {
@@ -307,13 +307,13 @@ public enum ShareLinkParser {
             }
         case "obfs-local", "simple-obfs":
             let obfs = options["obfs"]?.lowercased() ?? ""
-            guard obfs == "http" else { throw LinkSkip(String(localized: "shadowsocks plugin obfs \"\(obfs)\" is not supported")) }
+            guard obfs == "http" else { throw LinkSkip(String(localized: "shadowsocks plugin obfs \"\(obfs)\" is not supported"), category: .unsupportedOption) }
             p.network = "raw"
             p.headerType = "http"
             p.host = options["obfs-host"]
             p.path = options["obfs-uri"]
         default:
-            throw LinkSkip(String(localized: "shadowsocks plugin \"\(name)\" is not supported"))
+            throw LinkSkip(String(localized: "shadowsocks plugin \"\(name)\" is not supported"), category: .unsupportedOption)
         }
     }
 
@@ -324,9 +324,9 @@ public enum ShareLinkParser {
         let address = try u.validatedHost()
 
         // Authority port may be "443", "443,5000-6000" or "20000-30000".
-        guard let portText = u.portText else { throw LinkSkip(String(localized: "invalid or missing port")) }
+        guard let portText = u.portText else { throw LinkSkip(String(localized: "invalid or missing port"), category: .port) }
         var segments = csv(portText)
-        guard !segments.isEmpty else { throw LinkSkip(String(localized: "invalid or missing port")) }
+        guard !segments.isEmpty else { throw LinkSkip(String(localized: "invalid or missing port"), category: .port) }
         let first = segments.removeFirst()
         let port: Int
         if let single = Int(first) {
@@ -335,9 +335,9 @@ public enum ShareLinkParser {
             port = start
             segments.insert(first, at: 0)
         } else {
-            throw LinkSkip(String(localized: "invalid or missing port"))
+            throw LinkSkip(String(localized: "invalid or missing port"), category: .port)
         }
-        guard (1...65535).contains(port) else { throw LinkSkip(String(localized: "invalid or missing port")) }
+        guard (1...65535).contains(port) else { throw LinkSkip(String(localized: "invalid or missing port"), category: .port) }
         if let mport = u.query["mport"] { segments += csv(mport) }
 
         // Hysteria's pin is the leaf certificate's SHA-256 in hex, usually written with colons.
@@ -373,7 +373,7 @@ public enum ShareLinkParser {
             "hysteriaSettings": .object(hysteria),
         ]
         if let obfs = u.query["obfs"] {
-            guard obfs.lowercased() == "salamander" else { throw LinkSkip(String(localized: "unsupported obfs \"\(obfs)\"")) }
+            guard obfs.lowercased() == "salamander" else { throw LinkSkip(String(localized: "unsupported obfs \"\(obfs)\""), category: .unsupportedOption) }
             let pw = u.query["obfs-password"] ?? ""
             stream["finalmask"] = ["udp": [["type": "salamander", "settings": ["password": .string(pw)]]]]
         }
@@ -464,8 +464,8 @@ public enum ShareLinkParser {
         let u = try url(link)
         let address = try u.validatedHost()
         let port = try u.port()
-        guard let secret = u.decodedUserinfo, !secret.isEmpty else { throw LinkSkip(String(localized: "missing WireGuard private key")) }
-        guard let publicKey = u.query["publickey"] else { throw LinkSkip(String(localized: "missing WireGuard public key")) }
+        guard let secret = u.decodedUserinfo, !secret.isEmpty else { throw LinkSkip(String(localized: "missing WireGuard private key"), category: .credentials) }
+        guard let publicKey = u.query["publickey"] else { throw LinkSkip(String(localized: "missing WireGuard public key"), category: .credentials) }
 
         let addresses = csv(u.query["address"]).map { entry -> String in
             if entry.contains("/") { return entry }

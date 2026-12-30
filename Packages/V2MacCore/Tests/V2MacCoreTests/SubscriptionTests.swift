@@ -45,7 +45,30 @@ import Testing
 
     @Test func allSkippedIsFailure() {
         let body = "tuic://x@y.com:1#z\nvless://\(Fixtures.uuid)@a.com:443?type=h2&security=tls#x"
-        #expect(throws: SubscriptionError.noServers(skipped: 2)) { try SubscriptionParser.parse(text: body) }
+        #expect(throws: SubscriptionError.noServers(skipped: [.unsupportedProtocol: 1, .unsupportedOption: 1])) {
+            try SubscriptionParser.parse(text: body)
+        }
+    }
+
+    @Test func summaryCountsReasonsWithoutIncludingImportedValues() throws {
+        let unknown = "tuic://private@example.invalid:1"
+        let option = "vless://\(Fixtures.uuid)@example.invalid:443?type=private-option"
+        let invalidPort = "trojan://private@example.invalid:0"
+        let result = try SubscriptionParser.parse(text: links([Fixtures.vlessWS, unknown, unknown, option, invalidPort]))
+        #expect(SkippedEntry.counts(result.skipped) == [.unsupportedProtocol: 2, .unsupportedOption: 1, .port: 1])
+        let summary = SkipReason.summary(SkippedEntry.counts(result.skipped))
+        #expect(!summary.contains("private") && !summary.contains("example.invalid"))
+        #expect(throws: SubscriptionError.noServers(skipped: [.unsupportedProtocol: 1])) {
+            try SubscriptionParser.parse(text: unknown)
+        }
+        let foreign = #"{"outbounds":[{"type":"private-name"},{"type":"private-name"}]}"#
+        do {
+            _ = try SubscriptionParser.parse(text: foreign)
+            Issue.record("All skipped entries must fail the import")
+        } catch let error as SubscriptionError {
+            #expect(error == .noServers(skipped: [.unsupportedProtocol: 2]))
+            #expect(!error.localizedDescription.contains("private-name"))
+        }
     }
 
     @Test func garbageIsUnrecognised() {
@@ -137,7 +160,9 @@ import Testing
 
     @Test func singBoxJSONIsRejectedPerEntry() {
         let body = #"[{"outbounds":[{"type":"vless","tag":"a"}]}]"#
-        #expect(throws: SubscriptionError.noServers(skipped: 1)) { try SubscriptionParser.parse(text: body) }
+        #expect(throws: SubscriptionError.noServers(skipped: [.unsupportedProtocol: 1])) {
+            try SubscriptionParser.parse(text: body)
+        }
     }
 
     @Test func base64WrappedJSON() throws {

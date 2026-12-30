@@ -300,6 +300,7 @@ public struct ParsedProfile: Sendable, Hashable {
     var lastUpdateViaProxy: Bool?
     var lastUpdateError: String?
     var lastSkippedCount: Int
+    var lastSkippedData: Data?             // per-category counts only
     var usedBytes: Int64?                // upload + download
     var totalBytes: Int64?
     var expiresAt: Date?
@@ -405,6 +406,12 @@ servers becomes a share link (`ForeignConfig`) and goes through `ShareLinkParser
 kinds without a link form (TUIC, WireGuard, …) are skipped and counted.
 
 A response that yields zero profiles is a failure, not an empty group.
+
+**Skipped entries.** The group header shows a clickable skipped count after an import,
+including pasted configurations. Show localized totals for unsupported protocols and options,
+bad ports, missing or invalid credentials and other invalid configurations. Save only category
+counts for these diagnostics. Clear them when a new import has no skips. If every entry is
+skipped, include the totals in the error and keep the existing servers.
 
 ### 6.4 Reconcile (in a `@ModelActor`)
 
@@ -1716,6 +1723,11 @@ says `auto_updates true`). Debug builds never stage or swap.
   activation policy to `.regular` (Dock icon, ⌘Tab, normal menus) and activates
   the app; closing the last window switches back to `.accessory`.
 
+**Setup Guide.** On first opening an empty store (including just the default empty Custom
+Configs group), offer to add a subscription or paste configs. After import, suggest a real
+delay test and double-click to connect. Once connected, explain proxy and TUN choices
+and offer Connection Doctor. Skip Setup or Done dismisses it. Help → Setup Guide reopens it.
+
 ### 12.2 Menu bar item
 
 Icon by state: outline (stopped), animated (connecting, switching or recovering), filled
@@ -2331,6 +2343,11 @@ Off**. A proxy that fails sends a notification (12.6), once per failure.
 Proxy Servers from 1.14 and earlier were never saved, so there is nothing to migrate.
 
 ## 13. Settings
+
+Simple settings show language, system proxy, TUN, Connection Doctor, login and reconnect,
+traffic counting, updates and backup. Advanced retains all tabs. Start in Simple for a fresh
+empty store, keep Advanced for existing users, and remember explicit choices. A link to a
+specific settings tab shows Advanced temporarily without changing the saved preference.
 
 **Reset.** Every tab with settings ends with "Reset to Defaults…", and General also has
 "Reset All Settings…"; both ask first. A reset removes the tab's keys

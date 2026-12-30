@@ -59,7 +59,7 @@ enum StreamBuilder {
             stream["security"] = "tls"
             stream["tlsSettings"] = tlsSettings(p, transport: transport)
         case "reality":
-            guard let pbk = p.pbk else { throw LinkSkip(String(localized: "REALITY link has no public key (pbk)")) }
+            guard let pbk = p.pbk else { throw LinkSkip(String(localized: "REALITY link has no public key (pbk)"), category: .credentials) }
             stream["security"] = "reality"
             stream["realitySettings"] = compact([
                 "serverName": p.sni.map { .string($0) },
@@ -138,8 +138,8 @@ enum StreamBuilder {
         case "grpc", "gun": return "grpc"
         case "httpupgrade": return "httpupgrade"
         case "xhttp", "splithttp": return "xhttp"
-        case "h2", "http", "quic": throw LinkSkip(String(localized: "transport removed from Xray"))
-        default: throw LinkSkip(String(localized: "unsupported transport \"\(raw)\""))
+        case "h2", "http", "quic": throw LinkSkip(String(localized: "transport removed from Xray"), category: .unsupportedOption)
+        default: throw LinkSkip(String(localized: "unsupported transport \"\(raw)\""), category: .unsupportedOption)
         }
     }
 
@@ -149,7 +149,7 @@ enum StreamBuilder {
         case "none": return "none"
         case "tls", "xtls": return "tls"
         case "reality": return "reality"
-        default: throw LinkSkip(String(localized: "unsupported security \"\(raw)\""))
+        default: throw LinkSkip(String(localized: "unsupported security \"\(raw)\""), category: .unsupportedOption)
         }
     }
 

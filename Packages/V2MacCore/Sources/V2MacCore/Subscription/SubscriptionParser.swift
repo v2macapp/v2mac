@@ -15,15 +15,15 @@ public enum SubscriptionParser {
         let content: String
         if isClash(normalised) {
             let (profiles, skipped) = ForeignConfig.clashProxies(MiniYAML.parse(normalised))
-            guard !profiles.isEmpty else { throw SubscriptionError.noServers(skipped: skipped.count) }
+            guard !profiles.isEmpty else { throw SubscriptionError.noServers(skipped: SkippedEntry.counts(skipped)) }
             return SubscriptionResult(profiles: profiles, skipped: skipped, metadata: metadata)
         }
         if looksStructured(normalised) {
             content = normalised
-        } else if hasKnownScheme(normalised) {
+        } else if hasShareLink(normalised) {
             content = normalised
         } else if let decoded = Base64Tolerant.decodeString(normalised).map(normalise),
-                  looksStructured(decoded) || hasKnownScheme(decoded) {
+                  looksStructured(decoded) || hasShareLink(decoded) {
             content = decoded
         } else {
             throw SubscriptionError.unrecognisedFormat
@@ -38,7 +38,7 @@ public enum SubscriptionParser {
         } else {
             (profiles, skipped) = parseLinks(content)
         }
-        guard !profiles.isEmpty else { throw SubscriptionError.noServers(skipped: skipped.count) }
+        guard !profiles.isEmpty else { throw SubscriptionError.noServers(skipped: SkippedEntry.counts(skipped)) }
         return SubscriptionResult(profiles: profiles, skipped: skipped, metadata: metadata)
     }
 
@@ -55,8 +55,12 @@ public enum SubscriptionParser {
         s.hasPrefix("[") || s.hasPrefix("{")
     }
 
-    static func hasKnownScheme(_ s: String) -> Bool {
-        s.split(separator: "\n").contains { ShareLinkParser.knownScheme(of: $0.trimmingCharacters(in: .whitespaces)) != nil }
+    static func hasShareLink(_ s: String) -> Bool {
+        s.split(separator: "\n").contains { line in
+            guard line.contains("://") else { return false }
+            let text = line.trimmingCharacters(in: .whitespaces)
+            return ShareLinkParser.knownScheme(of: text) != nil || RawURL(text) != nil
+        }
     }
 
     static func isClash(_ s: String) -> Bool {
@@ -82,7 +86,7 @@ public enum SubscriptionParser {
             do {
                 profiles.append(try ShareLinkParser.parse(line))
             } catch let skip as LinkSkip {
-                skipped.append(SkippedEntry(index: offset + 1, reason: skip.reason))
+                skipped.append(SkippedEntry(index: offset + 1, reason: skip.reason, category: skip.category))
             } catch {
                 skipped.append(SkippedEntry(index: offset + 1, reason: error.localizedDescription))
             }
@@ -103,7 +107,7 @@ public enum SubscriptionParser {
                 do {
                     profiles.append(try JSONProfile.make(from: try JSONValue.parse(Data(part.utf8)), number: i + 1))
                 } catch let skip as LinkSkip {
-                    skipped.append(SkippedEntry(index: i + 1, reason: skip.reason))
+                    skipped.append(SkippedEntry(index: i + 1, reason: skip.reason, category: skip.category))
                 } catch {
                     skipped.append(SkippedEntry(index: i + 1, reason: String(localized: "invalid JSON")))
                 }
@@ -115,7 +119,7 @@ public enum SubscriptionParser {
             do {
                 profiles.append(try JSONProfile.make(from: value, number: number))
             } catch let skip as LinkSkip {
-                skipped.append(SkippedEntry(index: number, reason: skip.reason))
+                skipped.append(SkippedEntry(index: number, reason: skip.reason, category: skip.category))
             } catch {
                 skipped.append(SkippedEntry(index: number, reason: error.localizedDescription))
             }
@@ -260,7 +264,7 @@ enum JSONProfile {
         guard case .object = value else { throw LinkSkip(String(localized: "not a JSON object")) }
         if let outbounds = value["outbounds"]?.arrayValue {
             if outbounds.contains(where: { $0["type"] != nil && $0["protocol"] == nil }) {
-                throw LinkSkip(String(localized: "sing-box configs are not supported"))
+                throw LinkSkip(String(localized: "sing-box configs are not supported"), category: .unsupportedProtocol)
             }
             return custom(value, outbounds: outbounds, number: number)
         }

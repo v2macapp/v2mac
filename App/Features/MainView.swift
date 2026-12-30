@@ -6,6 +6,7 @@ struct MainView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \ServerGroup.sortIndex) private var groups: [ServerGroup]
     @State private var isDropTargeted = false
+    @AppStorage("showSetupGuide") private var showSetupGuide: Bool?
 
     private func profile(for request: ServerEditorRequest) -> Profile? {
         switch request.target {
@@ -16,11 +17,14 @@ struct MainView: View {
 
     var body: some View {
         @Bindable var model = model
+        let needsSetup = ServerGroup.needsSetup(groups)
         NavigationSplitView {
             SidebarView()
                 .navigationSplitViewColumnWidth(min: 190, ideal: 220, max: 320)
         } detail: {
-            if groups.isEmpty {
+            if needsSetup, showSetupGuide != false {
+                SetupGuide(needsServers: true)
+            } else if groups.isEmpty {
                 ContentUnavailableView {
                     Image(nsImage: NSApp.applicationIconImage)
                         .resizable()
@@ -29,11 +33,25 @@ struct MainView: View {
                 } description: {
                     Text("Add a subscription URL, or paste configs with ⌘V.")
                 } actions: {
-                    Button("Add Subscription") { model.showAddSheet = true }
-                        .prominentButtonStyle()
+                    Button("Add Subscription") {
+                        model.addDraft = AddDraft(kind: .subscription)
+                        model.showAddSheet = true
+                    }
+                    .prominentButtonStyle()
                 }
             } else {
                 ServerListView(selection: model.sidebarSelection)
+                    .safeAreaInset(edge: .top, spacing: 0) {
+                        if showSetupGuide == true { SetupGuide(needsServers: false) }
+                    }
+            }
+        }
+        .onAppear {
+            if showSetupGuide == nil {
+                showSetupGuide = needsSetup
+                if needsSetup, UserDefaults.standard.object(forKey: "simpleSettings") == nil {
+                    UserDefaults.standard.set(true, forKey: "simpleSettings")
+                }
             }
         }
         .frame(minWidth: 760, minHeight: 440)

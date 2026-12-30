@@ -60,7 +60,7 @@ struct ServerListView: View {
         let isUpdating = !model.subscriptions.updatingGroupIDs.isEmpty
         // Looked up once: it is a database fetch.
         let selectedGroup = selectedGroup
-        let showsHeader = selectedGroup.map { !$0.isManual } ?? false
+        let showsHeader = selectedGroup.map { !$0.isManual || $0.lastSkippedCount > 0 } ?? false
         let showsFavorites = model.sidebarSelection == .favorites
         let showsEmptyState = rows.isEmpty && (!model.searchText.isEmpty || model.sidebarSelection != .all)
         HStack(spacing: 0) {
@@ -791,6 +791,7 @@ private struct BadgeLabelStyle: LabelStyle {
 
 private struct GroupHeader: View {
     let group: ServerGroup
+    @State private var showsDetails = false
 
     var body: some View {
         // Falls back to a shorter row instead of wrapping when the column is narrow.
@@ -802,6 +803,14 @@ private struct GroupHeader: View {
         .foregroundStyle(.secondary)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
+        .popover(isPresented: $showsDetails) {
+            Text(group.lastUpdateError ?? group.lastSkippedSummary ?? "")
+                .frame(maxWidth: 320)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding()
+        }
+        .onChange(of: group.id) { showsDetails = false }
+        .onChange(of: group.lastUpdatedAt) { showsDetails = false }
     }
 
     private func row(compact: Bool) -> some View {
@@ -888,14 +897,28 @@ private struct GroupHeader: View {
     @ViewBuilder
     private func updateStatus(compact: Bool) -> some View {
         if let error = group.lastUpdateError {
-            Label(compact ? String(localized: "Update failed") : error, systemImage: "exclamationmark.triangle.fill")
-                .labelStyle(CompactLabelStyle())
-                .foregroundStyle(.orange)
-                .help(error)
-        } else if let updated = group.lastUpdatedAt {
-            Text(updated.formatted(.relative(presentation: .named)))
-                .foregroundStyle(.tertiary)
-                .help(updateHelp(updated))
+            Button { showsDetails = true } label: {
+                Label("Update failed", systemImage: "exclamationmark.triangle.fill")
+                    .labelStyle(BadgeLabelStyle(iconOnly: compact))
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.orange)
+            .help(error)
+            .accessibilityHint(error)
+        } else {
+            if let summary = group.lastSkippedSummary {
+                Button { showsDetails = true } label: {
+                    Label("\(group.lastSkippedCount) skipped", systemImage: "info.circle")
+                        .labelStyle(CompactLabelStyle())
+                }
+                .buttonStyle(.borderless)
+                .help(summary)
+            }
+            if let updated = group.lastUpdatedAt {
+                Text(updated.formatted(.relative(presentation: .named)))
+                    .foregroundStyle(.tertiary)
+                    .help(updateHelp(updated))
+            }
         }
     }
 

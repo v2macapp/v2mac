@@ -40,6 +40,32 @@ public struct SkippedEntry: Sendable, Equatable {
     /// 1-based line (link lists) or element number (JSON arrays).
     public var index: Int
     public var reason: String
+    var category: SkipReason = .invalid
+
+    public static func counts(_ entries: [Self]) -> [SkipReason: Int] {
+        entries.reduce(into: [:]) { $0[$1.category, default: 0] += 1 }
+    }
+}
+
+/// Parser errors can quote imported text. Only the fixed categories and counts belong in diagnostics.
+public enum SkipReason: String, Codable, Sendable, CaseIterable {
+    case unsupportedProtocol, unsupportedOption, port, credentials, invalid
+
+    private var title: String {
+        switch self {
+        case .unsupportedProtocol: String(localized: "Unsupported protocol")
+        case .unsupportedOption: String(localized: "Unsupported option")
+        case .port: String(localized: "Invalid or missing port")
+        case .credentials: String(localized: "Invalid or missing credentials")
+        case .invalid: String(localized: "Invalid configuration")
+        }
+    }
+
+    public static func summary(_ counts: [Self: Int]) -> String {
+        allCases.compactMap { reason in
+            counts[reason].map { "\(reason.title) (\($0.formatted()))" }
+        }.joined(separator: " · ")
+    }
 }
 
 public struct SubscriptionResult: Sendable {
@@ -55,7 +81,7 @@ public enum SubscriptionError: Error, Sendable, Equatable, LocalizedError {
     case network(String)
     case unrecognisedFormat
     case unsupportedFormat(String)
-    case noServers(skipped: Int)
+    case noServers(skipped: [SkipReason: Int])
 
     public var errorDescription: String? {
         switch self {
@@ -65,8 +91,12 @@ public enum SubscriptionError: Error, Sendable, Equatable, LocalizedError {
         case .network(let message): message
         case .unrecognisedFormat: String(localized: "Unrecognised subscription format.")
         case .unsupportedFormat(let name): String(localized: "\(name) subscriptions are not supported.")
-        case .noServers(let skipped):
-            skipped > 0 ? String(localized: "No usable servers (\(skipped) skipped).") : String(localized: "The subscription contains no servers.")
+        case .noServers(let reasons):
+            if reasons.isEmpty {
+                String(localized: "The subscription contains no servers.")
+            } else {
+                String(localized: "No usable servers (\(reasons.values.reduce(0, +)) skipped).") + " " + SkipReason.summary(reasons)
+            }
         }
     }
 }

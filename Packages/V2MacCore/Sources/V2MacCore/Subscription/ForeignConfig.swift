@@ -21,7 +21,7 @@ enum ForeignConfig {
             do {
                 profiles.append(try ShareLinkParser.parse(try link(item)))
             } catch let skip as LinkSkip {
-                skipped.append(SkippedEntry(index: i + 1, reason: skip.reason))
+                skipped.append(SkippedEntry(index: i + 1, reason: skip.reason, category: skip.category))
             } catch {
                 skipped.append(SkippedEntry(index: i + 1, reason: error.localizedDescription))
             }
@@ -87,7 +87,7 @@ enum ForeignConfig {
                     q.append(("plugin", "v2ray-plugin;mode=\(text(opts["mode"]).isEmpty ? "websocket" : text(opts["mode"]))"
                               + optional("host", opts["host"]) + optional("path", opts["path"]) + (opts["tls"]?.boolValue == true ? ";tls" : "")))
                 default:
-                    throw LinkSkip(String(localized: "shadowsocks plugin \"\(plugin)\" is not supported"))
+                    throw LinkSkip(String(localized: "shadowsocks plugin \"\(plugin)\" is not supported"), category: .unsupportedOption)
                 }
             }
         case "hysteria2":
@@ -99,7 +99,7 @@ enum ForeignConfig {
             let name = text(p["username"])
             user = name.isEmpty ? "" : "\(name):\(text(p["password"]))"
         default:
-            throw LinkSkip(String(localized: "\(type.isEmpty ? "unknown" : type) servers are not supported"))
+            throw LinkSkip(String(localized: "\(type.isEmpty ? "unknown" : type) servers are not supported"), category: .unsupportedProtocol)
         }
         return try build(scheme: scheme, user: user, host: text(p["server"]), port: text(p["port"]), query: q, name: text(p["name"]))
     }
@@ -154,7 +154,7 @@ enum ForeignConfig {
             let name = text(o["username"])
             user = name.isEmpty ? "" : "\(name):\(text(o["password"]))"
         default:
-            throw LinkSkip(String(localized: "\(type.isEmpty ? "unknown" : type) servers are not supported"))
+            throw LinkSkip(String(localized: "\(type.isEmpty ? "unknown" : type) servers are not supported"), category: .unsupportedProtocol)
         }
         return try build(scheme: scheme, user: user, host: text(o["server"]), port: text(o["server_port"]), query: q, name: text(o["tag"]))
     }
@@ -205,7 +205,7 @@ enum ForeignConfig {
             let name = text(p["user"])
             user = name.isEmpty ? "" : "\(name):\(text(p["password"]))"
         default:
-            throw LinkSkip(String(localized: "\(type.isEmpty ? "unknown" : type) servers are not supported"))
+            throw LinkSkip(String(localized: "\(type.isEmpty ? "unknown" : type) servers are not supported"), category: .unsupportedProtocol)
         }
         return try build(scheme: scheme, user: user, host: text(p["host"]), port: text(p["port"]), query: q, name: text(p["title"]))
     }
@@ -223,7 +223,7 @@ enum ForeignConfig {
     }
 
     private static func build(scheme: String, user: String, host: String, port: String, query: [(String, String?)], name: String) throws -> String {
-        guard !host.isEmpty, !port.isEmpty else { throw LinkSkip(String(localized: "invalid or missing port")) }
+        guard !host.isEmpty, !port.isEmpty else { throw LinkSkip(String(localized: "invalid or missing port"), category: .port) }
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._~"))
         func esc(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: allowed) ?? s }
         let pairs = query.compactMap { key, value in value.flatMap { $0.isEmpty ? nil : "\(key)=\(esc($0))" } }

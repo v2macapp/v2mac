@@ -4,7 +4,11 @@ import Foundation
 /// A skipped or rejected share link. Never fails a whole subscription.
 public struct LinkSkip: Error, Sendable, Equatable, LocalizedError {
     public var reason: String
-    public init(_ reason: String) { self.reason = reason }
+    var category: SkipReason
+    public init(_ reason: String, category: SkipReason = .invalid) {
+        self.reason = reason
+        self.category = category
+    }
     public var errorDescription: String? { reason }
 }
 
@@ -101,7 +105,7 @@ struct RawURL: Sendable {
     /// Validated TCP/UDP port from `portText`.
     func port() throws -> Int {
         guard let text = portText, let p = Int(text), (1...65535).contains(p) else {
-            throw LinkSkip(String(localized: "invalid or missing port"))
+            throw LinkSkip(String(localized: "invalid or missing port"), category: .port)
         }
         return p
     }

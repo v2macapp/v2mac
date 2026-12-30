@@ -42,6 +42,8 @@ final class AppModel {
     var showRegionsSheet = false
     /// The Settings tab to show; the update buttons set it before opening Settings.
     var settingsTab: SettingsTab = .general
+    /// Links from the app reveal their tab even when the user prefers simple settings.
+    var settingsFromLink = false
     /// A window a notification click asked for; `WindowRequestHandler` opens it.
     var windowRequest: WindowRequest?
     /// A spot a notification points at; the view marked with `flashTarget` of that name scrolls to it and flashes.
@@ -944,6 +946,7 @@ final class AppModel {
     }
 
     func openSettings(_ action: OpenSettingsAction, tab: SettingsTab? = nil) {
+        settingsFromLink = tab != nil
         if let tab { settingsTab = tab == .sandbox && !SandboxService.isSupported ? .general : tab }
         NSApp.setActivationPolicy(.regular)
         action()
