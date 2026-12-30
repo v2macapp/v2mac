@@ -54,9 +54,9 @@ struct SidebarGlassButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: 0) {
                 if loading {
-                    ProgressView().controlSize(.small)
+                    ProgressView().controlSize(.small).padding(.trailing, 8)
                     Text("Loading…").fontWeight(.medium).fixedSize()
                         .transition(.move(edge: .leading).combined(with: .opacity))
                 } else {
@@ -65,18 +65,20 @@ struct SidebarGlassButton: View {
                         .symbolEffect(.bounce, value: isHovering)
                     if let badge {
                         Image(systemName: badge).font(.caption.weight(.semibold)).foregroundStyle(.tint)
-                            .padding(.leading, -4).accessibilityHidden(true)
+                            .padding(.leading, 4).accessibilityHidden(true)
                     }
                     if let count {
                         Text(verbatim: "\(count)").font(.callout.weight(.semibold)).monospacedDigit()
-                            .foregroundStyle(countFailed ? .red : .green).padding(.leading, -3)
+                            .foregroundStyle(countFailed ? .red : .green).padding(.leading, 5)
                     }
-                }
-                if isHovering && !loading {
                     Text(title)
                         .fontWeight(.medium)
                         .fixedSize()
-                        .transition(.move(edge: .leading).combined(with: .opacity))
+                        .blur(radius: isHovering ? 0 : 2)
+                        .opacity(isHovering ? 1 : 0)
+                        .padding(.leading, 8)
+                        .frame(width: isHovering ? nil : 0, alignment: .trailing)
+                        .clipped()
                 }
             }
             .padding(.horizontal, 12)
